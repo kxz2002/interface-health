@@ -12,239 +12,130 @@
 
 注入对象和时段仅是受控暴露证据，不是完整 Service×Window 状态真值。主评价标签须记录 label、label_source、适用范围和证据；不把所有注入窗当异常、非目标或恢复窗当健康。Unknown 从相应训练/评价中排除，不填正常，也不新增第三个预测类别。同源指标弱标签不能冒充独立真值。注入时间、phase、故障类型、Case 名、target、probe结果只供索引/评价，不进入预测特征。Endpoint 历史注入关联评价规则不直接套用于 Service。
 
-当前入口见 [研究索引](docs/research/service-20261019/README.md)：新批 `data/tt_service_20261017_004546/` 仅加载selected17，复制与路径映射见 `_handoff/`；不混旧数据和failed27。旧四Case的 `configs/service/minimal_v1.yaml` 不适用于仅更换根路径的新批实验。下述旧Endpoint协议与历史统计保留其原适用范围，不覆盖当前Service目标。
+当前入口见 [研究索引](docs/research/service-20261019/README.md)：新批 `data/tt_service_20261017_004546/` 仅加载selected17，复制与路径映射见 `_handoff/`；不混旧数据和failed27。旧四Case的 `configs/service/minimal_v1.yaml` 不适用于新批实验。
 
-## 历史Endpoint研究背景与方向
+## 当前研究状态（2026-10-30）
 
-### 项目定位
+- **主模型**：服务先验 GRU（`configs/service/tt_temporal_prior_gpu_b_v1.json`，`src/service/modeling/temporal.py`）。entry 039–044 的约15个改进方向均未过逐seed稳定替代门槛；原型记忆/分组GRU均值更优但属已见测试集观察，不替换。
+- **主评价 v3**（entry 045）：`configs/service/tt_labels_a_v3_pool_dns_excluded.json`，排除POOL/DNS，3141窗（289正/2852负）；先验GRU三seed AUROC/AP **0.9896/0.9089**。
+- **补充 per-case v2**（entry 049）：profile `tt_per_case_balanced_v2_pool_dns_excluded`，1488窗（167正/1321负）；pooled 0.9786/0.8136，per-case宏平均 0.9835/0.9560。v3下每Case单类，per-case无定义（048）。
+- **口径隔离**：旧v2（3297窗，0.8240/0.6801）、v3、per-case v2 不混表；pooled AP 须注明正类比例；测试集已多轮探索，不称盲测。
+- **基线**：IF/OCSVM、PatchAD/KAN-AD/TimesNet（046）、MSTGAD/AnoFusion/Triple风格适配（047）。L2/Max已废案。
+- **SN 跨数据集**（050，`data/external/eadro_sn/`）：proxy AUROC/AP 4窗 0.8146/0.9460、8窗 0.8385/0.9546；标签全Unknown，正类仅受控暴露proxy。
+- **中期报告**：`docs/midterm/`，正文 `mid-report.md`，范围与字数要求见 `docs/midterm/README.md`。引用数字前按上述口径核对出处。
 
-为潜在的民航 SAT（航空票务核心系统，6000+ APIs、5 亿次调用/天）行业项目做技术储备，存在两个走向：
+## 历史Endpoint研究（摘要）
 
-- **场景 A（项目拿到）**：在 SAT 专有数据上做论文，考虑周期性、动态基线等真实业务场景
-- **场景 B（项目落空）**：在 Train-Ticket 数据集上做，专注异常检测创新
-
-历史Endpoint主数据集：`data/new_merge/`（Train-Ticket 微服务系统，27 case，2026-07-28/29 单一批次采集，不与历史批次混合——entry 017 已证实跨 run 合并会污染评估），由 `configs/data/new_merge.yaml` 声明（`roots`/`normal_source` 均为 `data/new_merge`，见 `configs/contract/v1_new_merge.yaml`）。原始采集 28 case，已剔除 `Lv_S_KILLPOD_gateway`（inject 阶段 trace 数据永久缺失导致 AUROC 无定义，见 history/entries/023）。
-
-历史数据源**已全部退出仓库**：`data/anomod/` 与 `data/anomod_v1/` 于 entry 034 物理删除（用户确认接受；anomod_v1 无 DVC 追踪，删除即永久丢失），`data/endpoint_raw2/`、`data/normal_v2/`、`data/new_ep1/` 更早即已永久丢失——磁盘、DVC cache、DVC remote 三处皆无（`endpoint_raw2` 由 `326b885` 物理删除，另两个的丢失于 entry 025 核实）。依赖它们的链路一并退役：`configs/data/anomod.yaml`/`merged_v1.yaml`/`merged_v2.yaml` 与根 `dvc.yaml` 的 v0/v1 stage（build_contract/train_v0/eval_v0/build_contract_v1/train_v1/eval_v1）已于 entry 034 删除；`dvc_reliability_gate/`、`dvc_deviation_weighted/`、`dvc_new_ep1/` 三个 pipeline 文件按惯例留树备查，但其数据与 dataset config 均已不存在，**无法从原始数据 `dvc repro` 重建，也无法通过重跑刷新其数字**——entry 014/016/018/022 的 AUROC/AUPRC/gate 权重只能标记作废（它们同时还建立在 entry 025 修掉的错误 service 级标签之上）。仅已提交的 `metrics.json` 可作为"当时如此"的历史记录查阅，不要在此基础上继续实验、不要与 entry 025 之后的数字并列比较。**历史Endpoint链确认口径正确且可重建的数据集是 `data/new_merge`；新增Service批次以当前研究索引为准**（entry 025 从异机备份恢复，字节数与 `data/new_merge.dvc` 一致；189 个 `_pipeline_out` 漂移文件已于 entry 032 `dvc commit` 承认现状——cache 已填充完整内容，`dvc checkout` 技术上安全，但数据仍 READ-ONLY、无理由执行）。
-
-数据集字段口径、pipeline 逻辑与已知问题详见 `docs/agent-docs/dataset-guide.md`（**注意**：该文档写于项目最早期，仍描述已删除的 `data/anomod/` 单批次格式（entry 034）与 `process_tt_traces.py`/`build_endpoint_health.py` 老 pipeline，未覆盖 endpoint_raw2/normal_v2/contract v1/new_ep1/new_merge 等后续所有数据集和现行 pipeline——这些以本文件和各 `configs/data/*.yaml`/`configs/contract/*.yaml` 注释为准），接触数据相关代码前必读。
-
-### 历史Endpoint方案（非当前Service创新门槛）
-
-1. **新的检测模型**（主，小论文重点）：per-endpoint × time-window 的**单类分类（One-Class）**任务，只用正常数据训练，学习"正常边界"，推理时偏离边界的即为异常。
-2. **多模态数据融合**（次，特征层面补充贡献）：将客户端 RED（api_responses）+ 服务端 RED（traces）融合为统一特征向量，融合策略作为消融实验的对比维度。
-
-**为什么选 One-Class**：学术界主流方法（VAE/OCSVM/Deep SVDD）均为无监督/半监督——工业场景标注贵、迁移性差，审稿人会质疑依赖故障注入标注的监督方法无法泛化。One-Class 只需正常运行数据训练，强标注只用于**评估**，不进入训练。
-
-**历史差异化设想**：per-endpoint×time-window与RED融合曾作为探索方向；不能未经文献核实宣称研究空白。当前论文允许成熟方法上的适度改进，以公平实验和消融验证。
-
-### 历史Endpoint核心任务定义（不作为Service状态标签）
-
-**单类异常检测**：
-- 训练输入：Normal case 下各 endpoint 各时间窗的多模态 RED 特征向量（全部 label=0）
-- 推理输出：偏离正常边界的程度分数，阈值化后得到 0/1
-- 评估标签：`phase == 'inject'`（来自 `case_metadata.json` 的 `inject_start_ms`/`inject_end_ms`，精确到毫秒），**不依赖 `weak_is_anomaly`**
-- 正样本（评估用）：inject 阶段内的 endpoint × 时间窗
-- 历史Endpoint负样本来源曾包括Normal及Fault baseline/recover；当前Service仍仅Normal训练，baseline/recover不因阶段名获得健康标签。
+- 背景：为民航SAT项目做技术储备；任务为 per-endpoint×time-window 的 One-Class 检测（仅Normal训练，`phase=='inject'` 只用于评估），客户端RED+服务端RED融合为消融维度。
+- 唯一可重建数据集：`data/new_merge/`（27 case，2026-07-28/29单批次，READ-ONLY，已剔除 `Lv_S_KILLPOD_gateway`，见 entry 023/025/032）。配置 `configs/data/new_merge.yaml` + `configs/contract/v{1,2}_new_merge.yaml`，pipeline 为 `dvc_new_merge/dvc.yaml`。
+- 其余历史数据（anomod、anomod_v1、endpoint_raw2、normal_v2、new_ep1）均已永久丢失（entry 025/034）；`dvc_reliability_gate/`、`dvc_deviation_weighted/`、`dvc_new_ep1/` 是不可重建死链。**entry 014/016/018/022 及 025 之前的数字作废**，不与之后结果并列比较。
+- 结论参考：平凡基线（rel_pos 0.9656、zscore_l2 0.9853）胜过全部学习模型（entry 027/029/031）；RG 已退役（031）。
+- `docs/agent-docs/dataset-guide.md` 只描述最早期 anomod 格式与老pipeline，现行口径以本文件与 configs 注释为准。
 
 ## Directory Structure
 ```
-data/                  # 所有数据集根目录，每个数据集为独立原子单元
-                       # 旧批退役见 entry 034；新批交接见 entry 035（2026-10-19）
-├── tt_service_20261017_004546/ # 当前Service selected17，只读快照，_handoff校验；不混旧Endpoint数据
-├── new_merge/         # 【历史Endpoint主数据集】27 case，2026-07-28/29 单一批次采集，READ-ONLY，见 history/entries/023、025
-│   └── Lv_D_*/ Lv_E_HTTP{ABORT,DELAY,PATCH,REPLACE}_{assurance,order,travel,travel2}/ Lv_P_*/ Lv_S_*/ Normal_*/
-└── external/          # 外部数据占位
-#
-# 已永久丢失/删除（不可重建）：
-#   anomod/            —— 项目最早期单批次数据，entry 034 删除（DVC 指针与 cache 已一并清除）
-#   anomod_v1/         —— 11 个 service 级故障注入 case + Normal（Normal 有 cadvisor 断流缺陷，
-#                        metric 模态窗口内 0 覆盖），无 DVC 追踪，entry 034 删除即永久丢失（用户确认）
-#   endpoint_raw2/  lo2-sample/   —— `326b885` 物理删除并清空 DVC 追踪，被 new_merge 取代
-#   normal_v2/                     —— 2 个重采 Normal case（30min+60min），entry 025 核实丢失
-#   new_ep1/                       —— 11 个 endpoint 级故障 case + 1 Normal，entry 025 核实丢失
-#   new_ep2/                       —— 曾存在于本清单，现已不在磁盘上
-# 后果：依赖上述数据的链路全部无法重建；`configs/data/anomod.yaml`/`merged_v1.yaml`/`merged_v2.yaml`
-# 与根 dvc.yaml v0/v1 stage 已于 entry 034 一并删除。entry 014/016/018/022 的数字
-# 只能作废、无法重跑刷新（详见 entry 025）。`ep2_0729` 的源数据在仓库外的 AnoMod/2026_0729。
+data/                          # 全部 READ-ONLY
+├── tt_service_20261017_004546/  # 当前Service selected17快照，_handoff 校验
+├── external/eadro_sn/           # Eadro SocialNetwork（entry 050）
+└── new_merge/                   # 历史Endpoint主数据集
+configs/
+├── service/                   # Service 标签/评价/模型配置（JSON），当前入口
+└── base.yaml data/ contract/ fusion/ model/ training/   # Endpoint Hydra 配置
+src/
+├── service/                   # Service：preparation、labeling/、modeling/（GRU、基线、evaluation、sn_adapter）
+├── contracts/ data/ preprocessors/ fusion/ models/ utils/   # Endpoint 链
+└── training/ evaluation/      # 空 stub
+scripts/                       # service_*.py / label_service_data.py / run_sn_*.py；Endpoint: build_contract.py, train/eval_baseline_v0.py
+docs/research/service-20261019/  # Service 研究索引与全部结果文档
+docs/midterm/                  # 中期报告
+history/                       # entry 与索引
+tests/                         # test_service_* 等
 ```
 
-docs/agent-docs/       # pipeline 与数据集参考文档（接触数据代码前必读）
-├── dataset-guide.md   # 字段口径、pipeline 逻辑、已知问题
-└── lo2-scripts.md     # LO2 数据集脚本说明
-
-configs/               # 实验配置 (YAML)
-scripts/               # 训练、评估、预处理脚本
-src/                   # 核心源码
-├── contracts/         # 数据契约校验器（scores/metrics 接口约定，train↔eval 解耦）
-├── data/              # 数据加载与预处理 (Drain3 log parsing, 对齐, 归一化)
-├── preprocessors/     # 各模态预处理器（trace/api/log/metric → 特征 DataFrame）
-├── models/            # 模型定义 (融合模块, 检测器, 预测器)
-├── fusion/            # 多模态融合层 (L1-L4 层级实现)
-├── training/          # 训练逻辑占位（当前为空 stub，trainer 逻辑实际在 scripts/train_baseline_v0.py）
-├── evaluation/        # 评估指标占位（当前为空 stub，评估逻辑实际在 scripts/eval_baseline_v0.py）
-└── utils/             # 通用工具 (seed, logging, io)
-
-artifacts/             # DVC pipeline 产物（scores.parquet, metrics.json，大文件 gitignore）
-outputs/               # 实验结果 (logs, figures, checkpoints)
-models/                # 保存的模型 checkpoint
-tests/                 # 单元测试
-docs/                  # 文档与实验计划
-notebooks/             # Jupyter notebook 探索性分析
-```
 ## Commands
 
-下列Endpoint/DVC命令是历史流程索引，不构成执行授权。禁止无target的根目录`dvc repro`；历史丢失资产链不能重建。Service收尾和文档验证不调用DVC、旧训练、采集或集群；新批数据/模型入口先读当前研究索引。
+命令是索引，不构成执行授权。Service 训练只在 gpu-b、按当前任务授权运行；参数先 `--help` 核对。**禁止无target的根目录 `dvc repro`**。
 
 ```bash
-# 建立环境（新设备）
-make setup && make torch-cpu   # 或 make torch-gpu CUDA_VERSION=cu121
-
-# 同步环境（已有环境，拉新代码后）
-make sync
-
-# MLflow UI（查看实验结果）
-mlflow ui --backend-store-uri outputs/mlruns
-
-# 安装项目包（可编辑模式，使 src.* 可 import）
+make setup && make torch-cpu        # 新设备；已有环境用 make sync
 pip install -e ".[dev]"
 
-# === 历史 v0/v1/RG/DWF/new_ep1 链路：已全部退役（见 history/entries/034）===
-# 根 dvc.yaml 的 v0/v1 stage 已删除，裸 dvc repro（无 target）现在只跑 toy 冒烟
-# train/eval，不再有误触发历史 build 的风险。configs/data/anomod|merged_v1|merged_v2.yaml
-# 已删；dvc_reliability_gate/、dvc_deviation_weighted/、dvc_new_ep1/ 三个 pipeline 文件
-# 留树备查，但其数据与 dataset config 均已不存在，无法 repro。历史命令见 git 历史
-# （entry 034 之前的 CLAUDE.md）。RG gate 权重分析脚本 scripts/analyze_gate_weights.py、
-# 模态观测覆盖诊断 scripts/analyze_modality_observability.py 仍在树中，均为一次性
-# 分析脚本（--contract-dir 参数自取），不挂任何活 pipeline。
+# === Service ===
+conda run -n interface python scripts/label_service_data.py {build,derive-evaluation,check,diff} --help   # 评价版本从已验证bundle派生，不手删metrics行
+conda run -n interface python scripts/build_service_eval_split.py --source ... --preparation ... --profiles configs/service/tt_evaluation_splits_v1.json --profile tt_per_case_balanced_v2_pool_dns_excluded --output ...
+conda run -n interface python scripts/service_temporal_model.py --config configs/service/tt_temporal_prior_gpu_b_v1.json --prepared ... --output outputs/service/<run_id> --tracking-uri ... --method gru --seed 42
+conda run -n interface python scripts/service_revaluate_temporal.py --prepared ... --bundle ... --acceptance ... --output ...   # 复用已有分数按新口径复评
+conda run -n interface python scripts/run_sn_prior_gru.py --prepared-root ... --output ... --seed 42
+conda run -n interface python -m pytest tests/test_service_*.py -q
 
-# === new_merge（【历史Endpoint主数据集】27 case，单一批次，不与历史批次混合，见 history/entries/023）===
-# v1 链路：configs/data/new_merge.yaml / configs/contract/v1_new_merge.yaml，contract 与
-# concat(L0)/independent_concat(L1)/gated(L2)/deviation_weighted(DWF) 四种融合方式 +
-# 三条平凡基线（rel_pos/zscore_l2/zscore_max，entry 029 起常驻）的训练评估均隔离到
-# dvc_new_merge/dvc.yaml，裸 dvc repro 不触发。四种方式已全部跑通并按 seed{1,2,3,42}
-# 四组重跑，多 seed 对比结果见 history/entries/023。
-# （RG 两个 stage 已于 entry 031 退役移除；类代码/配置/产物保留在树中。）
-# ✅ 189 个 _pipeline_out 漂移文件已于 entry 032 dvc commit 处置 + lock 同步，
-# 裸 repro 已恢复安全（dry-run 零触发验证，见 Known Gotchas 末条）。
-dvc repro dvc_new_merge/dvc.yaml
-
-# 单独运行（不走 DVC 缓存）
-python scripts/build_contract.py --config configs/contract/v1_new_merge.yaml --dataset configs/data/new_merge.yaml --out-dir artifacts/contract_new_merge_expanded --seed 42
-python scripts/train_baseline_v0.py contract_dir=artifacts/contract_new_merge_expanded out=artifacts/baseline_new_merge_concat/scores.parquet seed=42 training.epochs=50 fusion=concat model=deep_svdd
-python scripts/eval_baseline_v0.py --scores artifacts/baseline_new_merge_concat/scores.parquet --out artifacts/baseline_new_merge_concat/metrics.json
-
-# seed{1,2,3} 多 seed 复现：dvc.yaml 里每个 train_new_merge_* stage 硬编码 seed=42，
-# artifacts/baseline_new_merge_*_seed{1,2,3}/ 是手动覆盖 seed= 跑出来的，不在 dvc.yaml
-# 里、不能靠 dvc repro 复现，需对其余五种融合方式各自替换 fusion= 手动重跑，例如：
-python scripts/train_baseline_v0.py contract_dir=artifacts/contract_new_merge_expanded out=artifacts/baseline_new_merge_concat_seed1/scores.parquet seed=1 training.epochs=50 fusion=concat model=deep_svdd
-python scripts/eval_baseline_v0.py --scores artifacts/baseline_new_merge_concat_seed1/scores.parquet --out artifacts/baseline_new_merge_concat_seed1/metrics.json
-
-# === contract v2（per-case z-score 归一化，见 history/entries/031）===
-# v2 contract 没有 dvc 构建 stage，手动构建（stage 待补；漂移已于 entry 032 处置，
-# 补注册不再受阻，见 entry 031/032 遗留 TODO）：
-python scripts/build_contract.py --config configs/contract/v2_new_merge.yaml --dataset configs/data/new_merge.yaml --out-dir artifacts/contract_new_merge_v2 --seed 42
-
-# v2 四臂与三条平凡基线的 seed42 训练/评估注册在 dvc_new_merge/dvc.yaml，
-# 可裸 repro（entry 032 起恢复安全）也可 --single-item 单跑：
-#   train_new_merge_v2_{concat,independent_concat,gated,deviation_weighted_selfref}（+ 同名 eval_ 前缀）
-#   score_trivial_v2_{rel_pos,zscore_l2,zscore_max}（+ 同名 eval_ 前缀）
-dvc repro --single-item dvc_new_merge/dvc.yaml:train_new_merge_v2_concat
-
-# seed{1,2,3} 手动（同 v1 惯例，不在 dvc.yaml 里），目录 baseline_new_merge_v2_<arm>[_seed<s>]：
-python scripts/train_baseline_v0.py contract_dir=artifacts/contract_new_merge_v2 out=artifacts/baseline_new_merge_v2_concat_seed1/scores.parquet seed=1 training.epochs=50 fusion=concat model=deep_svdd
-python scripts/eval_baseline_v0.py --scores artifacts/baseline_new_merge_v2_concat_seed1/scores.parquet --out artifacts/baseline_new_merge_v2_concat_seed1/metrics.json
-
-# 运行测试
+# === 历史 Endpoint（new_merge；stage 列表与多seed手动命令见 entry 023/031）===
+dvc repro --single-item dvc_new_merge/dvc.yaml:<stage>
 pytest tests/
 ```
 
 ## Config System
-- 所有配置文件放 `configs/`，YAML 格式，入口为 `configs/base.yaml`
-- 超参数禁止硬编码在代码中，必须通过配置文件指定
-- 命令行覆盖语法（Hydra）: `python scripts/train.py model.hidden_dim=256 training.lr=1e-4`
-- 切换配置组: `python scripts/train.py model=vae`
-- 模型通过 `hydra.utils.instantiate(cfg.model)` 实例化，融合机制同理通过 `hydra.utils.instantiate(cfg.fusion)` 实例化，`_target_` 指向具体类
-- `train_baseline_v0.py` 是 `@hydra.main` 入口：`contract_dir`/`out` 是 `configs/base.yaml` 里的必填 Hydra 字段（`???`），不是 argparse flag，调用改用 `contract_dir=... out=...` override 语法
-- `configs/data/*.yaml` 声明数据集组成：`roots`（合并哪些数据源目录）+ `normal_source`（Normal 只取自哪个 root）。现行Endpoint主链配置是 `new_merge.yaml`（单数据源，roots/normal_source 均指向 `data/new_merge`）；`build_contract.py --dataset <该文件>` 消费。`new_ep1.yaml`（数据已丢失）与 `ep2_0729.yaml`（源数据在仓库外）留树备查
-- `configs/contract/v1.yaml` 的 `expand_train_pool: bool` 字段（v1/v2 契约消费，v0 不识别）：`false`（默认）=train 仅纯 Normal `train_fit`；`true`=train 按三个独立 fraction 额外吸收故障 case 的 baseline 阶段行、inject 阶段非目标 endpoint 行、recover 阶段非目标 endpoint 行，被吸收窗口同步从 eval_all 摘除防泄漏。三个 fraction 默认分别是 0.2 / 0.0 / 0.0，`v1_expanded_pool.yaml` 与 `v1_new_ep1.yaml` 把后两个显式设为 1.0；`v1_new_merge.yaml` 的 `fault_baseline_train_fraction` 同样是 0.2，但这是针对 new_merge 单独实测校准得出的（不是借用 endpoint_raw2 的数值），换数据集时不要假设可以直接复用别的数据集已校准的 fraction，必须重新跑 `build_contract.py` 核实 eval_all 类别比例，见 history/entries/023
+- Service 配置为 `configs/service/*.json`，由各脚本 `--config`/`--protocol` 读取。
+- Endpoint 用 Hydra，入口 `configs/base.yaml`；`train_baseline_v0.py` 的 `contract_dir`/`out` 是必填 override（`contract_dir=... out=...`），不是 argparse flag；模型与融合经 `hydra.utils.instantiate` 实例化。
+- 超参数禁止硬编码。`configs/data/*.yaml` 的 `roots`/`normal_source` 声明数据组成；`expand_train_pool` 的三个 fraction 按数据集实测校准，换数据集须重跑 `build_contract.py` 核实（entry 023）。
 
 ## Data Rules
-- `data/` 下各数据集目录（当前仅 `data/new_merge/`）是 READ-ONLY，绝不修改原始数据
-- 所有数据变换必须代码化（`src/data/`），不可手动处理
-- 每个数据集为独立原子单元，原始数据与 pipeline 产物均在同一目录下
-- 数据集版本记录在对应的 config 文件中
-- 大文件和敏感数据使用 `.gitignore` 排除
+- `data/` 下全部数据集 READ-ONLY；新批只按 `batch_control/final_acceptance/selected_cases.json` allowlist 加载，禁止目录glob。
+- 数据变换必须代码化；大文件与敏感数据 gitignore。
 
-## Experiment Tracking
-- 所有实验运行必须记录: config snapshot + git commit hash + 数据集版本 + random seed
-- 实验命名格式: `<model>-<task>-<date>` (例: `anofusion-ablation-20260508`)
-- 实验结果输出到 `outputs/` 对应子目录
-
-## Reproducibility
-- 每次实验必须设置 random seed，同时设置 PyTorch 和 NumPy
-- 使用 `src/utils/seed.py` 中的统一 seed 设置函数
-- 训练脚本默认记录完整 config 到输出目录
+## Experiment Tracking & Reproducibility
+- 每次实验记录 config snapshot + git commit/dirty + 数据集版本 + seed + 稳定 train/cal/eval ID + 逐样本分数。
+- Service 实验在 gpu-b 远端运行，输出 `outputs/service/<run_id>`，已存在拒绝覆盖；checkpoint/Parquet/MLflow 留远端，Git 只提交配置、源码和小型摘要。gpu-b 同步规范见 `AGENTS.md` §7。
+- seed 用 `src/utils/seed.py`，PyTorch 与 NumPy 同时设置。
 
 ## Code Style
-- 使用 pre-commit 提交前自动格式化（isort + black）
-- Type hints 用于函数签名，不强制全量标注
-- 模型类继承 `torch.nn.Module`，训练逻辑与模型定义分离
-- 日志使用 `logging` 模块，不用 `print`
+- pre-commit（isort + black）；函数签名加 type hints；训练逻辑与模型定义分离；日志用 `logging`。
 
 ## Branch Rules
 | 分支 | 用途 |
 |------|------|
-| `feature/xxx` | 基础设施：数据脚本、配置、工具、可复现性 |
-| `baseline/xxx` | 实现经典基线方法（论文对比基线） |
-| `exp/xxx` | 日常实验迭代：调参、ablation、对比分析 |
+| `feature/xxx` | 基础设施 |
+| `baseline/xxx` | 经典基线 |
+| `exp/xxx` | 实验迭代，常配 `.worktrees/` 独立 worktree |
+| `docs/xxx` | 文档 |
 
-前期完善基础设施阶段，统一走 `feature/` 分支。
+`AGENTS.md` 是 Codex 侧对应文件，研究状态变化时两者同步。
 
 ## Project History
-- `history/` 维护项目历次 PR/迭代的决策、坑、遗留 TODO，作为 commit log / CLAUDE.md 之外的第三层文档
-- 结构：`history/index.md`（轻量索引 + 影响域倒排）+ `history/entries/NNN-*.md`（详细文档）
-- **开发新功能 / 重构 / 修 bug 前必读 `history/index.md`**，按影响域定位相关 entry，避免重复踩坑或破坏已有决策
-- **PR merge 前必写一篇新 entry** 到 `history/entries/`，并更新 index 的列表与影响域索引；写之前先查重，避免重复
-- 详细流程见 `skills-local/project-history/SKILL.md`（clone 后运行 `make install-skills` 将 skill 链接到 `.claude/skills/`）
+- `history/index.md`（索引 + 影响域倒排）+ `history/entries/NNN-*.md`。**开发前必读 index**，按影响域找 entry；**PR merge 前必写新 entry** 并更新 index。
+- 流程见 `skills-local/project-history/SKILL.md`（`make install-skills` 链接到 `.claude/skills/`）。
 
 ## Python Environment
-- 统一使用 conda 虚拟环境，环境名为 `interface`
-- 多设备训练/推理时确保环境一致
-- torch 不在 environment.yml 中，需手动安装：`make torch-cpu`（无 GPU）或 `make torch-gpu`（有 GPU）
-- 新设备初次建环境：`make setup` → `make torch-cpu/gpu`；已有环境同步：`make sync`
+- conda 环境 `interface`；torch 需 `make torch-cpu`/`make torch-gpu` 单独安装。
+- Claude 运行在 base 环境，验证包须 `conda run -n interface python ...`。
 
 ## Testing
-- 核心数据处理逻辑 (`src/data/`) 和融合模块 (`src/fusion/`) 必须有单元测试
-- 数据契约层 (`src/contracts/`) 必须有单元测试，确保 train↔eval 接口不被静默破坏
-- 测试文件放在 `tests/`，命名 `test_<module>.py`
-- 实验流程需有可重复性验证，但不强制 TDD
+- `src/data/`、`src/fusion/`、`src/contracts/`、`src/service/` 核心逻辑必须有单元测试，文件放 `tests/test_<module>.py`。
 
 ## Known Gotchas
-- PyTorch 和 NumPy 的 seed 必须同时设置，只设一个会导致不可复现
-- Log parsing 使用 `drain3-improved`（import 路径与原 drain3 相同：`from drain3 import TemplateMiner`）；原 drain3 包因 cachetools==4.2.1 锁定与 mlflow 3.x 不兼容，已弃用
-- Drain log parsing 结果依赖输入顺序，不同顺序可能产生不同模板
-- Kiro/Claude 运行在 base conda 环境，验证 interface 环境中的包须用 `conda run -n interface python -c ...`，直接 `python` 走的是 base
-- 多模态时间对齐时，降采样会丢失 metrics 高频 spike 信号，需谨慎选择对齐策略
-- POT/GPD 动态阈值只需调 q 一个参数，但极度依赖异常分数分布假设
-- **多模态粒度架构约束**：traces/api_responses 可做 endpoint 级特征；metrics（Prometheus）和 logs（原始文本）只能做 service 级特征，无 per-endpoint 粒度——这是采集端的架构性限制，重采也不会变。融合设计的真实形态是 endpoint 级 + service 级两层 join 键，需提前接受。**标签精度**（区别于特征粒度）取决于数据源提供了哪些 target 字段，共三档（`target_endpoint` → endpoint 精确 / 仅 `target_service` → service 级 / 皆无 → case 级），见下方 per-endpoint 标签精度 gotcha
-- **eval NaN 填补用 train 均值**：`ContractDataset(fit_on_parquet=train.parquet)` 用训练集统计量填 eval 的 NaN，严禁用 eval 自身均值，否则 eval 统计泄漏到特征
-- **Log join 静默 NaN**：log 特征经 left join 接入，若某 service 在该时间窗口无日志（如 service 挂了），特征为 NaN，后续均值填补会静默抹掉这个"service 无响应"信号
-- **Drain3 输出是聚合统计量，不是 raw token**：LogPreprocessor 产出的是 event_rate/error_ratio/template_diversity 三列，template_id 只作为分组 key 计算多样性，不直接进入特征
-- **Normalizer 退化 group（全 NaN 或零方差）不做归一化，保留原值**：某 group（或 global scope）在 fit 集合（仅 Normal）里全 NaN，或只出现过单一取值（`hi-lo=0`）时，`transform()` 必须跳过该 group 的归一化运算——全 NaN 会把 `[nan, nan]` 统计量通过减法/除法扩散污染其他数据完好的 case；零方差若不跳过、只是把除数下限到 `1e-9`，会把 eval 侧任何非零差值放大 1e9 倍，产出 1e9~1e13 量级的离谱数值（`endpoint_red__client_latency_p95`/`latency_divergence` 曾实际命中，2026-07-16 修复，见 history 013）。跳过后保留原始量纲；若某列同时受 `RATE_COLUMNS` 的 `clip(0,1)` 约束，需确认原始量纲天然落在 `[0,1]`，否则 clip 会把正常值误判为异常。**以上是 min_max（v0/v1）行为；v2 的 z_score 路径不同**：退化统计量走"一级 shrinkage（组 → 跨 case 汇总，w=n/(n+10)）+ 两级退化回退（汇总 → 全局 → 1.0 哨兵）"的回退链，不存在"跳过/透传原始量纲"的组（per-case 下原始值跨 case 不可比），`skipped_groups()` 恒不含 z_score 列（见 history/entries/031）
-- **per-endpoint 标签精度（三档，entry 025 起）**：contract pipeline 按 `case_metadata.json` 里**哪些 target 字段存在**产出 `label_granularity`，共三档：有 `target_endpoint` → `"endpoint"`（正样本 = `is_target_endpoint & is_anomaly`）；无 `target_endpoint` 但有 `target_service` → `"service"`（正样本 = `is_anomaly & (service_name == target_service)`）；两者皆无 → `"case"`（正样本 = `is_anomaly`，实际只有 Normal 这类无注入目标的 case 走这档）。**`target_endpoint` 优先于 `target_service`**，两者同时存在时（真实 `Lv_E_*` 数据即如此）必须走 endpoint 档。判定依据是 target 字段本身，**不是** `anomaly_level`（那是故障类型描述，语义不等价，未来数据源变化会失配）。`is_anomaly`/`y_true` 语义不变（仍是 `phase == "inject"`）；`eval_baseline_v0.py` 的四层分层（overall/by_anomaly_type/by_anomaly_level/by_endpoint）统一用 `is_endpoint_anomaly`。**`is_endpoint_anomaly` 恒为 `is_anomaly` 的子集**，该不变量已在 `contract_v0.py` 显式校验（未来某档判据若被改成不带 `is_anomaly` 的形式，会把 baseline/recover 行标成正样本，评估协议直接失真且不报错）；`label_granularity` 也已加枚举校验（拼错成 `"svc"` 之类不会抛异常，只会让那批 case 悄悄走进 `else` 分支）。entry 025 前只有二档（缺 `"service"`），case 级 fallback 丢弃已存在的 `target_service`、把整个 case 内所有 service 一视同仁标正——这会把纯 service 级特征（`service_metric`/`service_log`）的判别力稀释到接近随机（`Lv_P_CPU_preserve` 的 `cpu_usage_rate` 表观 AUROC 0.534、修正后 0.9993；6 个资源型故障 case 里 5 个原本落在 0.5~0.55 区间），且**不报错、不 NaN、不越界**，只是让人得出"资源指标对资源型故障没有判别力"这个荒谬却看似有数据支撑的结论。**引用 entry 025 之前的任何 AUROC/AUPRC 数字前先确认其标签口径**
-- **`label_target_observable`：把"评估不可观测"与"训练不安全"分开表达的闸门列**（per-case 常量 bool，entry 025 新增，属 `REQUIRED_LABEL_COLUMNS`）：某 case 声明了注入目标（`target_endpoint`/`target_service` 之一）但 inject 阶段内没有任何行匹配上该目标时置 `False`。典型触发者是 `target_service` 为 `tsdb-mysql`/`ts-gateway-service` 这类基础设施组件——`configs/contract/endpoint_to_service.yaml` 只覆盖 8 个客户端入口 service，这些组件不对应任何客户端 endpoint（**已定案不扩展映射表**：扩表等于编造假 endpoint 行，污染特征侧比 null AUROC 更坏，见 entry 024/025）。该列有两个彼此独立的作用：① 评估侧照常产出 `n_pos=0` → 分层 AUROC 为 `null`（与 entry 016/023 对 `Lv_S_KILLPOD_gateway` 的处理惯例一致）；② **训练侧作为 `_write_v1` inject 吸收的第二道闸门**——若缺这道闸，正样本恒为 0 会让 `~is_endpoint_anomaly` 在这些 case 的整个 inject 阶段恒为 True，在 `fault_inject_nontarget_train_fraction=1.0` 下把"数据库挂掉时 8 个 service 全受影响"的故障行整段吸进 One-Class 训练池当正常数据；训练照跑、指标照出，只是模型学到的"正常边界"被污染。**Normal case 必须是 `True`**（既无 target 也无 inject 行，不属于"不可观测"），否则会被吸收闸门莫名排除。加这道闸同时要求 `_write_v1` 的 eval_all 从六段扩到七段——被闸门挡下的 inject 行既不进训练池、又不是正样本、也不落在原有任何分段条件里，会**静默消失**（`new_merge` 上是 2105 行）；捕获它靠的是既有行守恒断言，不是任何显式测试。**任何未来给吸收侧加新判据的改动，都要同步检查"被挡下的行有没有归宿"并扩容守恒检查**
-- **`expand_train_pool` 开关会改变 eval_all 行数，不同取值的 AUROC 不可直接横向比较**：`false`（`contract_v1`）与 `true`（`contract_v1_expanded`）的 eval_all 行数不同——后者摘除了被吸收进训练池的故障行。具体数字不在此写死：13632/12683/8221 是 entry 016 的时点数字（当时两个 nontarget fraction 尚未引入，实际默认为 0.0），entry 022 起两个新 fraction（`fault_inject_nontarget_train_fraction`/`fault_recover_nontarget_train_fraction`）设为 1.0 后 `contract_v1_expanded` 的 eval_all 进一步降低，具体数字未重新核算（不 dvc repro，理由见 entry 021/022）。历史上 L0/L1/L2 固定走 `false`、RG 固定走 `true`（见 history/entries/014；RG 已于 entry 031 退役），不要把两种取值的 AUROC 直接摆在一张表里比大小，除非明确注明各自的 eval 样本数和口径差异。`EndpointBaselineStats`/`Normalizer` 的 fit 范围不受该开关影响，始终锁定纯 Normal 的 `train_fit`（仅 v1；v2 的 Normalizer fit = `train_fit` ∪ 各故障 case baseline 前 20%，且不产 EBS sidecar，见 history/entries/031）
-- **`expand_train_pool=true` 后 eval_all 类别比例由三个 fraction 共同控制**：`fault_baseline_train_fraction`（issue #16 修复，默认 0.2，切 baseline 阶段行）、`fault_inject_nontarget_train_fraction` 与 `fault_recover_nontarget_train_fraction`（entry 022 新增，默认 0.0，`v1_expanded_pool.yaml`/`v1_new_ep1.yaml` 设 1.0）。三者都走同一个整窗时序切分函数 `src/contracts/split_fault_phase.py`，最早该比例的窗口进训练池、其余留 eval_all，`train.sample_id ∩ eval_all.sample_id == ∅` 由整窗切分保证。**两路"非目标"判据不同、不可互换**：inject 侧用 `is_endpoint_anomaly == False` **且** `label_target_observable == True`（后者是 entry 025 新增的第二道闸，见上方该列的 gotcha）；recover 侧必须用 `is_target_endpoint == False` 且只对 `label_granularity == "endpoint"` 的 case 生效（`is_anomaly` 定义为 `phase == "inject"`，recover 阶段恒 False，导致 `is_endpoint_anomaly` 对 recover 所有 endpoint 含目标恒为 False——该判据在 recover 阶段对所有 endpoint（含目标 endpoint 自身）都成立，等于筛不掉任何行，不是"选不出行"而是"全部选中"，拿它筛"非目标"会把目标 endpoint 自身的 recover 行也一起误判为非目标吸收进训练池；而 `"service"`/`"case"` 档的 case `is_target_endpoint` 全为 0.0 或 NaN（NaN 经 `fillna(True)` 视为目标）、无法区分目标/非目标，其 recover 行整段留 eval_all——**entry 025 明确决定不给 service 档开口子**，理由是 recover 阶段分布本身未经验证）。目标 endpoint 自身的 recover 行始终不吸收。**注意 entry 022 写下的"case 级标签在 inject 侧自动选不出行"这一不变量已于 entry 025 失效**：那句话成立的前提正是被修掉的 bug（case 级 fallback 令 `is_endpoint_anomaly` 在 inject 阶段恒 True）；三档化之后 `"service"` 档 case 的非目标 service inject 行会真的被吸收（`new_merge` 实测 5380 行，此前为 0），训练池构成发生实质变化。**即使三路全推 1.0 也未必到 1:1**——负样本地板还剩 recover 未吸收部分 + Normal holdout，后两者各有独立保护理由（分布未验证 / Normalizer 防泄漏），具体可达比例需按实际数据集核算。另注意**正样本率低不等于失衡 bug**：`new_merge` 修复后正样本率 6.5%，低于 entry 016 判定失衡时的 16%，但成因相反（016 是负样本被掏空，025 是正样本收窄回真实身份、负样本绝对数反而增加），且没有任何 fraction 配置能把它"调回"旧值。见 history/entries/016、019、022、025
-- **`is_target_endpoint` 在真实 contract 数据中是 float64（含 NaN），直接取反会抛 TypeError**：该列不是干净的 bool，取值集合是 `{0.0, 1.0, NaN}`（`label_granularity == "case"` 的 case 该列全 NaN 或全 0.0，具体取决于上游赋值路径）；对 float64 NaN 列直接 `~is_target_endpoint` 会抛 `TypeError: ufunc 'invert' not supported`，必须先显式转成干净 bool（`.fillna(...).astype(bool)`）再取反或比较。`fillna` 的方向也不是随便选：第一次实现选了 `fillna(False)`（未知值默认"不是目标"），这会让未知目标状态的行被误判为非目标、可能被 recover 侧的非目标吸收逻辑吞进训练池——恰好违反 entry 014/022 "目标 endpoint 自身的 recover 行始终不吸收"的保守设计意图。正确方向是 `fillna(True)`（未知值默认"是目标"，即更保守、更容易被排除在训练池吸收范围之外），实现过程中先错后改，见 history/entries/022
-- **"target service 同时是 chaos 目标又是 trace/log 上报通道"的 case 会导致 inject 阶段该模态数据永久缺失、AUROC 数学上无定义**：已在两个独立数据集上复现同一模式——`endpoint_raw2` 上的 `Lv_S_KILLPOD_gateway`（entry 016）与 `new_merge` 上的同名 case（entry 023，已剔除）。根因都是 `ts-gateway-service` 被 PodChaos 杀掉后，它自己既是 SkyWalking trace 上报通道又是被杀目标，pod 死后没有任何组件能继续上报该 case 的 trace，导致 inject 阶段 0 行、`eval_all` 里该 case 100% 落在 baseline phase（单一类别），`by_anomaly_type` 分层 AUROC 为 `null`。接入任何新数据集时，若含 `KILLPOD`/`PodChaos` 类故障且目标服务本身承担可观测性上报职责，需要提前排查该 case 是否有这个缺陷，而不是等 metrics.json 里出现 `null` 才发现
-- **RG softmax gate collapse**（**RG 已于 entry 031 从 pipeline 退役**：两个 stage 从 `dvc_new_merge/dvc.yaml` 移除，类代码/配置/历史产物保留在树中备查）：`ReliabilityGatedFusion` 默认 `gate_normalization=softmax` 在 `merged_v2`/`endpoint_raw2` 上于所有 27 种故障类型下均收敛到 `w_svc≈1.0`（完全信任 service 分支，endpoint 分支权重归零）。根因：两分支初始偏差尺度 ~1.2× 不对称 + softmax 竞争归一化形成正反馈放大。`independent_sigmoid` 消融（`configs/fusion/reliability_gate_ablation_indep_sigmoid.yaml`）可规避此问题。**具体数值不在此固化**：entry 014 的 0.6598 vs 0.6024 依赖已永久丢失的 `endpoint_raw2`/`normal_v2` 且建立在 entry 025 修掉的错误标签之上，已作废；entry 023 在 `new_merge` 上曾测得两者几乎持平，但那也是修复前口径。entry 025 修复后（`new_merge`，四 seed 均值）softmax 0.6575→0.8038、indep_sigmoid 0.6570→0.7459，**两者均值皆改善、无一退化**。**RG 的真实问题是方差极大**（softmax std 0.0352→0.1352，约 3.8 倍；indep_sigmoid 0.0554→0.0977，约 1.8 倍），远超稳定机制（L0/L2/DWF std ≤0.012）——entry 025 起草时只有 seed42、据此判定"RG 唯一退化"（softmax 单点 0.6015），补齐 seed{1,2,3} 后发现 seed42 恰是塌陷点、其余三个 seed 都在 0.858~0.878。教训是**单 seed 报告高方差机制连"方向"都会错**。以最新 history entry 的表格为准
-- **组合模型 optimizer 必须覆盖全部子模块**：`instantiate(optimizer_cfg, params=svdd.parameters())` 只传 SVDD 参数时，fusion encoder 层永远停在随机初始化——L1/L2 在 entry 012 实际命中此 bug（消融结果与 L0 无差异直到修复）。任何新增 fusion+model 组合上线前须验证 optimizer 参数集覆盖所有 `nn.Module`
-- **RG coupling 已收束（见 history/entries/015）**：① fusion 构造改为 `FusionModule.from_contract` 钩子，RG 覆写自行加载 `EndpointBaselineStats`+派生 `id_to_endpoint_key`，`train_baseline_v0.py` 不再按 `_target_` 字符串分支；② `EndpointBaselineStats` fit/save 与 `endpoint_id` 列派生改由 `ContractConfig.fit_endpoint_baseline_stats` 开关门控（v1.yaml=false / v1_expanded_pool.yaml=true），不再无条件 fit；③ 3 个 RG 专属 stage 隔离到 `dvc_reliability_gate/dvc.yaml`，裸 `dvc repro` 不再触发。`scripts/analyze_gate_weights.py`（一次性分析脚本）维持直接构造 RG 的用法，不在收束范围内。
-- **DeviationWeightedFusion（DWF）零参数逐特征加权，判定不达标不做后续深化（见 history/entries/018）**（v2 另有自参照新类 `SelfReferentialDeviationFusion`：公式不变、直读特征当偏离量、无 sidecar，是 v2 四臂之一，见 history/entries/031）：ABORT/REPLACE 宏平均 AUROC 0.632/0.538，与 RG 基本无差异（REPLACE 更差）。构造时用 `EndpointBaselineStats.red_cols`/`svc_cols` 属性按值校验传入的 `red_cols`/`svc_cols` 顺序与内部 fit 顺序一致（不只是长度），因为 `schema.json` 的列顺序与 `EndpointBaselineStats` 的 fit 顺序是独立派生的两条链路，理论上可能同长度但顺序不同，此时 `branch_stats()` 的 mean/std 会被错位应用到错误的特征位置，计算不报错但结果是错的。
-- **`MAX_CONTENT_CHARS=2000` 截断对 log 特征有实测可量化的损耗，不是"行为不变"（见 history/entries/019、020）**：截断只对占比 88%+ 的短行不改变 Drain3 template 归类，但超长行（占比约 12%，真实数据里可达近百万字符）本身的 template 归类会变，落到 `service_log__template_diversity` 特征上，约 60% 的 15s 窗口取值会变化（平均绝对偏差 ~0.017，最大 ~0.16；`event_rate`/`error_ratio` 不受影响）。阈值 2000→3000 CPU 几乎零代价但损耗改善有限（~14%），继续加大阈值到 20000 才有中等改善但 CPU 涨到 2.3 倍，逼近数据集真实离群值（几十万字符）时 CPU 暴涨到 80 倍。调整该阈值前先读 entry 020 的实测曲线，不要凭直觉猜测。该常量只在 `feature/deviation-weighted-fusion` 分支存在，`master` 无此逻辑——`v0`/`v1`/`v1_expanded`（RG）三条既有 contract 管线曾因此 `dvc status` 显示 deps 过期（v0/v1 管线已于 entry 034 从根 dvc.yaml 下葬，RG/DWF pipeline 文件留树备查但同样无法重建），已提交的 `metrics.json` 是旧代码（无截断）产物；决定不重跑（见 entry 021），因为这批数据集已知需要重采（PATCH 类故障对现有 endpoint RED 特征全隐形，entry 017），重跑旧数据集无法产出会被后续引用的新结论。
-- **v2 退役 rate `[0,1]` 校验与两段 clip，改为全特征列量级 sanity（见 history/entries/031）**：per-case z-score 下 rate 列不再落在 `[0,1]`（z 值天然有负有正、可大于 1），v1 的 rate `clip(0,1)` 与 `content_length_mean` ±5 clip（都是治 min-max 跨批次参照系错位的症状）在 v2 全部退役，替换为对**全部特征列**的 `|x| ≤ 1e6` 量级 sanity（`V2_ZSCORE_MAGNITUDE_BOUND`，只兜 entry 013 式 1e9 数值爆炸；最大真实信号 HTTPDELAY z≈2000，余量 500×）。v1/v0 的校验与 clip 行为不变。
-- **`data/new_merge` 漂移已于 entry 032 处置完毕**（本 gotcha 的历史形态见 029/031）：2026-08-24 起 189 个 `_pipeline_out/tt_fused_*.csv`/report.md（上游派生产物，非 contract 输入，但 build stage 的 dep 是整个目录，任何漂移都让它失效）内容漂移未 commit，曾导致裸 `dvc repro` 误触发 build 删 contract 产物、三次恢复成本，期间只能靠 `--single-item` 跑单 stage。entry 032 以 `dvc commit` 承认现状（用户确认 AnoMod 论文统计基于漂移后状态）+ 同步 11 个 v1 时代 stage 的 lock dep 哈希，四道验证：哈希级枚举漂移恰为 27 case×7 派生文件且 contract 输入零漂移、`dvc status` 全绿、裸 repro `--dry` 零触发、commit 前后 2268 文件 md5 快照逐字节一致。**结构教训保留**：build stage 用整目录做 dep，目录内任何非输入文件的漂移都会作废整条链——未来新数据集接入时，`_pipeline_out` 这类派生物应拆成独立 DVC 输出或排除在 dep 之外。
+
+### Service
+- Parquet list 列读回为 ndarray，哈希须按完整内容序列化（entry 038）。
+- 恢复 checkpoint 时读 `value_prediction` 字段，不按 state_dict 形状推断架构（042）。
+- CPU 与 CUDA 的 GRU 重放不能逐值复现，复核用同设备（044）。
+- 多文件 Black 会挂起，逐文件跑（040/042）。
+- 审计脚本对 `tracking_uri`/`experiment_name` 须显式白名单（043）。
+
+### 通用
+- Log parsing 用 `drain3-improved`（import 同 `drain3`）；Drain 结果依赖输入顺序。
+- traces/api_responses 有 endpoint 粒度；metrics/logs 只有 service 粒度，是采集端架构限制。
+- Log 特征经 left join 接入，无日志窗为 NaN，均值填补会抹掉"服务无响应"信号。
+- 降采样对齐会丢失 metrics 高频 spike。
+
+### 历史 Endpoint 链关键不变量（细节见对应 entry）
+- 标签三档：`target_endpoint` 优先于 `target_service`，否则 case 档；判据是 target 字段而非 `anomaly_level`；`is_endpoint_anomaly ⊆ is_anomaly` 已显式校验（025）。
+- `label_target_observable`：基础设施 target 无可观测行时置 False，既让评估 AUROC 为 null，又阻止 inject 吸收；Normal 必须为 True；新增吸收判据须检查被挡行归宿与行守恒（025）。
+- `is_target_endpoint` 是含 NaN 的 float64，须 `fillna(True)` 后再取反（022）。
+- eval NaN 用 train 均值填补；Normalizer 退化组 min-max 下跳过归一化，v2 z-score 走 shrinkage 回退链（013/031）。
+- `expand_train_pool` 不同取值的 eval_all 不同，AUROC 不可横比（016/022）。
+- target 同时是 chaos 目标与 trace 上报通道（KILLPOD gateway）时 inject 段数据缺失（016/023）。
+- 组合模型 optimizer 须覆盖全部子模块（012）。
+- DVC 整目录 dep 会被 `_pipeline_out` 漂移作废，新数据集应拆分派生产物（032）。
+- RG gate collapse/高方差（014/025/031）、DWF（018）、log 截断损耗（019/020）均为退役模块，查对应 entry。
 
 ## Git Commit Convention
 MUST: 撰写提交信息__必须__严格遵守提交格式。
@@ -254,16 +145,7 @@ MUST: 撰写PR信息的标题__必须__在开头带上type信息
 
 <optional body>
 ```
-Types:
-- `[Feature]`: 新功能/新模块
-- `[Bugfix]`: Bug 修复
-- `[Experiment]`: 实验相关（新实验配置、实验结果、超参数调整）
-- `[Data]`: 数据集相关（新增、预处理、版本更新）
-- `[Model]`: 模型相关（新模型、模型修改、checkpoint）
-- `[Refactor]`: 重构
-- `[Docs]`: 文档更新
-- `[Test]`: 测试相关
-- `[Chore]`: 构建/工具/环境配置
+Types: `[Feature]` `[Bugfix]` `[Experiment]` `[Data]` `[Model]` `[Refactor]` `[Docs]` `[Test]` `[Chore]`
 
 > Commit attribution 已全局禁用，无需添加 Co-Authored-By 行。
 
@@ -280,11 +162,9 @@ Default five canonical roles (needs-triage / needs-info / ready-for-agent / read
 ### Domain docs
 
 Single-context layout: root `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md`.
-<!-- ARIS:BEGIN -->
 ## ARIS Skill Scope
 ARIS skills installed in this project: 81 entries.
 Manifest: `.aris/installed-skills.txt` (lists every skill ARIS installed and its upstream target).
 For ARIS workflows, prefer the project-local skills under `.claude/skills/` over global skills.
 Do not modify or delete files inside any skill that is a symlink (symlinks point into `/home/liu/Code/Repos/aris-llm-chat-mirror`).
 Update with: `bash /home/liu/Code/Repos/aris-llm-chat-mirror/tools/install_aris.sh`  (re-runnable; reconciles new/removed skills).
-<!-- ARIS:END -->
