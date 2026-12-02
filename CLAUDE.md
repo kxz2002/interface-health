@@ -22,7 +22,7 @@
 - **口径隔离**：旧v2（3297窗，0.8240/0.6801）、v3、per-case v2 不混表；pooled AP 须注明正类比例；测试集已多轮探索，不称盲测。
 - **基线**：IF/OCSVM、PatchAD/KAN-AD/TimesNet（046）、MSTGAD/AnoFusion/Triple风格适配（047）。L2/Max已废案。
 - **SN 跨数据集**（050，`data/external/eadro_sn/`）：proxy AUROC/AP 4窗 0.8146/0.9460、8窗 0.8385/0.9546；标签全Unknown，正类仅受控暴露proxy。
-- **中期报告**：`docs/midterm/`，正文 `mid-report.md`，范围与字数要求见 `docs/midterm/README.md`。引用数字前按上述口径核对出处。
+- **中期材料**：[终版报告](docs/midterm/LwMidReport-final-review.docx)、[答辩 PPT](docs/midterm/ppt/中期答辩ppt-孔祥喆.pptx)、[报告插图（图 1–18）](docs/midterm/figures/final/)。引用数字前按上述口径核对出处。
 
 ## 历史Endpoint研究（摘要）
 
