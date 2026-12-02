@@ -12,7 +12,7 @@
 
 注入对象和时段仅是受控暴露证据，不是完整 Service×Window 状态真值。主评价标签须记录 label、label_source、适用范围和证据；不把所有注入窗当异常、非目标或恢复窗当健康。Unknown 从相应训练/评价中排除，不填正常，也不新增第三个预测类别。同源指标弱标签不能冒充独立真值。注入时间、phase、故障类型、Case 名、target、probe结果只供索引/评价，不进入预测特征。Endpoint 历史注入关联评价规则不直接套用于 Service。
 
-当前Service研究数据为17项新批，入口和迁移清单见 [当前研究索引](docs/research/service-20261019/README.md)。旧new_merge仅继续服务历史Endpoint/旧Service实验。src/service已有最小资源实验实现，不等于本轮时序模型已实现；本收尾未运行新的训练或重建。2026-11-04中期可展示已实现原型和仍待验证设计，不把计划写成成果。
+当前 Service 研究使用 selected17 数据。数据入口、迁移清单及已验证的模型结果见 [当前研究索引](docs/research/service-20261019/README.md)。旧 `data/new_merge` 仅用于历史 Endpoint 和旧 Service 实验。
 
 ### 新会话阅读入口
 
