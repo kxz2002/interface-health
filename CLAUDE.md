@@ -16,13 +16,12 @@
 
 ## 当前研究状态（2026-10-30）
 
-- **主模型**：服务先验 GRU（`configs/service/tt_temporal_prior_gpu_b_v1.json`，`src/service/modeling/temporal.py`）。entry 039–044 的约15个改进方向均未过逐seed稳定替代门槛；原型记忆/分组GRU均值更优但属已见测试集观察，不替换。
-- **主评价 v3**（entry 045）：`configs/service/tt_labels_a_v3_pool_dns_excluded.json`，排除POOL/DNS，3141窗（289正/2852负）；先验GRU三seed AUROC/AP **0.9896/0.9089**。
-- **补充 per-case v2**（entry 049）：profile `tt_per_case_balanced_v2_pool_dns_excluded`，1488窗（167正/1321负）；pooled 0.9786/0.8136，per-case宏平均 0.9835/0.9560。v3下每Case单类，per-case无定义（048）。
-- **口径隔离**：旧v2（3297窗，0.8240/0.6801）、v3、per-case v2 不混表；pooled AP 须注明正类比例；测试集已多轮探索，不称盲测。
+具体数字见研究索引与对应 entry，此处不重复。
+
+- **主模型**：服务先验 GRU（`configs/service/tt_temporal_prior_gpu_b_v1.json`，`src/service/modeling/temporal.py`）。entry 039–044 的改进方向均未过逐seed稳定替代门槛，不替换。
+- **评价口径**：主评价 v3 为 `configs/service/tt_labels_a_v3_pool_dns_excluded.json`（排除POOL/DNS，045）；补充 per-case v2 为 profile `tt_per_case_balanced_v2_pool_dns_excluded`（049）。v3下每Case单类，per-case无定义（048）。旧v2、v3、per-case v2 不混表；pooled AP 须注明正类比例；测试集已多轮探索，不称盲测。
 - **基线**：IF/OCSVM、PatchAD/KAN-AD/TimesNet（046）、MSTGAD/AnoFusion/Triple风格适配（047）。L2/Max已废案。
-- **SN 跨数据集**（050，`data/external/eadro_sn/`）：proxy AUROC/AP 4窗 0.8146/0.9460、8窗 0.8385/0.9546；标签全Unknown，正类仅受控暴露proxy。
-- **中期材料**：[终版报告](docs/midterm/LwMidReport-final-review.docx)、[答辩 PPT](docs/midterm/ppt/中期答辩ppt-孔祥喆.pptx)、[报告插图（图 1–18）](docs/midterm/figures/final/)。引用数字前按上述口径核对出处。
+- **SN 跨数据集**（050，`data/external/eadro_sn/`）：标签全Unknown，正类仅受控暴露proxy，不与TT指标并列。
 
 ## 历史Endpoint研究（摘要）
 
@@ -47,7 +46,6 @@ src/
 └── training/ evaluation/      # 空 stub
 scripts/                       # service_*.py / label_service_data.py / run_sn_*.py；Endpoint: build_contract.py, train/eval_baseline_v0.py
 docs/research/service-20261019/  # Service 研究索引与全部结果文档
-docs/midterm/                  # 中期报告
 history/                       # entry 与索引
 tests/                         # test_service_* 等
 ```
@@ -127,15 +125,12 @@ pytest tests/
 - 降采样对齐会丢失 metrics 高频 spike。
 
 ### 历史 Endpoint 链关键不变量（细节见对应 entry）
-- 标签三档：`target_endpoint` 优先于 `target_service`，否则 case 档；判据是 target 字段而非 `anomaly_level`；`is_endpoint_anomaly ⊆ is_anomaly` 已显式校验（025）。
-- `label_target_observable`：基础设施 target 无可观测行时置 False，既让评估 AUROC 为 null，又阻止 inject 吸收；Normal 必须为 True；新增吸收判据须检查被挡行归宿与行守恒（025）。
+- 标签三档：`target_endpoint` 优先于 `target_service`，否则 case 档；判据是 target 字段而非 `anomaly_level`（025）。
+- `label_target_observable`：基础设施 target 无可观测行时置 False，既让评估 AUROC 为 null，又阻止 inject 吸收；新增吸收判据须检查被挡行归宿与行守恒（025）。
 - `is_target_endpoint` 是含 NaN 的 float64，须 `fillna(True)` 后再取反（022）。
-- eval NaN 用 train 均值填补；Normalizer 退化组 min-max 下跳过归一化，v2 z-score 走 shrinkage 回退链（013/031）。
 - `expand_train_pool` 不同取值的 eval_all 不同，AUROC 不可横比（016/022）。
-- target 同时是 chaos 目标与 trace 上报通道（KILLPOD gateway）时 inject 段数据缺失（016/023）。
-- 组合模型 optimizer 须覆盖全部子模块（012）。
 - DVC 整目录 dep 会被 `_pipeline_out` 漂移作废，新数据集应拆分派生产物（032）。
-- RG gate collapse/高方差（014/025/031）、DWF（018）、log 截断损耗（019/020）均为退役模块，查对应 entry。
+- 其余（Normalizer 退化组、KILLPOD gateway 数据缺失、组合模型 optimizer、RG/DWF/log 截断等退役模块）查 entry 012/013/014/018/019/020/023/031。
 
 ## Git Commit Convention
 MUST: 撰写提交信息__必须__严格遵守提交格式。
@@ -161,10 +156,9 @@ Default five canonical roles (needs-triage / needs-info / ready-for-agent / read
 
 ### Domain docs
 
-Single-context layout: root `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context layout，见 `docs/agents/domain.md`（根 `CONTEXT.md` 与 `docs/adr/` 尚未创建）。
 ## ARIS Skill Scope
-ARIS skills installed in this project: 81 entries.
-Manifest: `.aris/installed-skills.txt` (lists every skill ARIS installed and its upstream target).
+ARIS skills 清单见 `.aris/installed-skills.txt`（含每个 skill 的上游目标）。
 For ARIS workflows, prefer the project-local skills under `.claude/skills/` over global skills.
 Do not modify or delete files inside any skill that is a symlink (symlinks point into `/home/liu/Code/Repos/aris-llm-chat-mirror`).
 Update with: `bash /home/liu/Code/Repos/aris-llm-chat-mirror/tools/install_aris.sh`  (re-runnable; reconciles new/removed skills).
