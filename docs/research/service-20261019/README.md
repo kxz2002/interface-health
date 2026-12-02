@@ -1,5 +1,10 @@
 # Service研究交接 — 2026-10-19
 
+- [Eadro SN 先验 GRU 统一结果](sn-prior-gru-unified-results-20261029.md)：三 seed proxy 结果与窗长对比，标签全 Unknown（#42，entry 050）；附[首轮结果](sn-prior-gru-results-20261029.md)。
+- [per-case 评价 v2 结果](per-case-evaluation-v5-results-20261028.md)：1488 窗 pooled/per-case AUROC/AP，复用已有 checkpoint（#41，entry 049）。
+- [微服务领域基线结果](microservice-domain-baselines-results-20261028.md)：MSTGAD/AnoFusion/Triple 风格适配，v3 口径（#40，entry 047）；附[领域调研](microservice-ad-baseline-survey-20261028.md)。
+- [神经基线 v3 结果](neural-baselines-v3-pilot-20261027.md)：PatchAD/KAN-AD/TimesNet 及短历史补充（entry 046）。
+
 - [POOL/DNS 排除后的 v3 复评](pool-dns-v3-results.md)：77 个历史时序运行和四个经典基线，含逐 seed 复算摘要与解释边界。
 
 - [原GRU八方向探索结果](gru-eight-directions-results.md)：八方向各三seed及原GRU三seed，共27组；分组GRU双指标均值最好，未通过逐seed稳定替代门槛，保留原GRU默认。附[冻结协议](gru-eight-directions-protocol.md)、[独立审计](gru-eight-directions-audit.json)及[历史基线逐值复放](gru-eight-directions-baseline-replay.json)。

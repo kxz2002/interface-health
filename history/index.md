@@ -29,18 +29,6 @@
 
 | # | 日期 | 类型 | 标题 | 影响域 |
 |---|------|------|------|--------|
-| [045](./entries/045-pool-dns-evaluation-v3.md) | 2026-10-27 | Feature / Experiment / Test / Docs | 排除 POOL/DNS 的 v3 评价和历史模型复评 | src/service/labeling/, src/service/modeling/, scripts/label_service_data.py, scripts/service_revaluate_temporal.py, configs/service/, tests/test_service_*, docs/research/service-20261019/, AGENTS.md |
-| [046](./entries/046-neural-baselines-v3.md) | 2026-10-28 | Experiment / Model / Docs / Test | PatchAD、KAN-AD、TimesNet 神经基线及短历史补充 | docs/research/service-20261019/, tests/test_service_*, gpu-b 专用实验 worktree |
-| [047](./entries/047-microservice-domain-baselines.md) | 2026-10-28 | Experiment / Model / Docs / Test | 微服务领域论文调研、Trace 图适配器与三种领域神经基线 | scripts/service_trace_features.py, scripts/service_domain_baselines.py, tests/test_service_trace_features.py, docs/research/service-20261019/ |
-| [048](./entries/048-per-case-auroc-label-gap.md) | 2026-10-28 | Docs / Experiment | per-case AUROC/AP 无定义及后续标签体系任务 | docs/research/service-20261019/, src/service/modeling/evaluation.py, configs/service/ |
-| [049](./entries/049-per-case-evaluation-v2.md) | 2026-10-28 | Feature / Experiment / Test / Docs | 扩充独立 Normal 测试窗口并复评 pooled/per-case 指标 | src/service/labeling/, src/service/modeling/, scripts/, configs/service/, tests/, docs/research/service-20261019/ |
-| [050](./entries/050-eadro-sn-prior-gru-cross-dataset.md) | 2026-10-29 | Experiment / Model / Docs / Test | Eadro SN 先验 GRU 跨数据集最小闭环 | src/service/modeling/sn_adapter.py, scripts/run_sn_prior_gru.py, scripts/audit_sn_prior_gru.py, configs/service/ |
-| [044](./entries/044-gru-eight-directions.md) | 2026-10-24 | Model / Experiment / Test / Docs | 八方向三seed探索；分组GRU均值改善、未过稳定替代门槛；实际checkpoint与MLflow审计 | src/service/modeling/, scripts/*service_eight_directions.py, configs/service/, tests/test_service_eight_directions.py, docs/research/service-20261019/ |
-| [042](./entries/042-gru-normal-only-bounded-improvements.md) | 2026-10-24 | Model / Experiment / Test / Docs | 原GRU有界三个候选；完整Normal验证、因果残差、真实MLflow与协议核验 | src/service/modeling/, scripts/service_temporal_model.py, scripts/service_gru_normal_validation.py, scripts/audit_gru_candidates.py, configs/service/, tests/test_gru_*, docs/research/service-20261019/ |
-| [043](./entries/043-gru-four-independent-directions.md) | 2026-10-23 | Model / Experiment / Test / Docs | 四方向独立验证；误差尺度、状态融合、服务偏置及短长历史；checkpoint与实际上下文审计 | src/service/modeling/, scripts/service_gru_*, scripts/audit_gru_*, configs/service/, tests/test_gru_*, docs/research/service-20261019/ |
-| [041](./entries/041-current-window-semantic-score.md) | 2026-10-23 | Experiment / Model | 当前窗BERT独立评分及融合的负向结果；停止该路线，转向原GRU有界改进 | scripts/service_current_semantic_model.py, configs/service/, tests/test_service_current_semantic.py, docs/research/service-20261019/ |
-| [040](./entries/040-service-route-a-bounded-exploration.md) | 2026-10-23 | Experiment / Model / Docs | 两轮机制消融与21组统一复核；保留原GRU，BERT作为负向对照并停止扩大搜索 | src/service/modeling/, scripts/service_temporal_model.py, scripts/analyze_service_route_a.py, configs/service/, tests/test_service_model_*, docs/research/service-20261019/ |
-| [039](./entries/039-service-temporal-prior-experiments.md) | 2026-10-23 | Model / Experiment | 服务先验 GRU、可选 BERT 与严格 Normal-only 搜索，保留双配置和负向发现 | src/service/modeling/, scripts/service_temporal*, configs/service/, tests/test_service*, docs/research/service-20261019/ |
 | [001](./entries/001-project-init.md) | 2026-05-10 | Feature | 初始化项目结构与基础设施 | 仓库骨架, CLAUDE.md, scripts/lo2-scripts/ |
 | [002](./entries/002-infrastructure.md) | 2026-06-22 | Chore (PR #1) | 搭建工程基础设施 | DVC, Hydra, pyproject, Makefile, environment.yml, CI, src/utils/, CLAUDE.md |
 | [003](./entries/003-experiment-loop.md) | 2026-06-24 | Chore (PR #2) | 最小可复现实验闭环（迭代 2） | src/contracts/, scripts/train_baseline.py, scripts/eval.py, dvc.yaml, artifacts/, tests/, CLAUDE.md |
@@ -78,6 +66,19 @@
 | [035](./entries/035-service-selected17-handoff.md) | 2026-10-19 | Data / Docs | selected17复制校验、研究原件归档与Service二分类当前目标；仅交接文档/不训练 | AGENTS.md, CLAUDE.md, .gitignore, docs/research/service-20261019/, data快照 |
 | [036](./entries/036-service-training-preparation.md) | 2026-10-20 | Feature / Data / Docs / Test | TT/SN五表准备、显式SN探索协议及独立质量验收；不训练 | src/service/, configs/service/, scripts/prepare_service_data.py, tests/test_service_*, docs/research/service-20261019/ |
 | [037](./entries/037-tt-labeling-infrastructure.md) | 2026-10-20 | Feature / Data / Docs / Test | TT版本化标签基础设施、v2证据扩展与独立主评价清单 | src/service/labeling/, scripts/label_service_data.py, configs/service/, tests/, docs/research/service-20261019/ |
+| [038](./entries/038-service-model-infrastructure.md) | 2026-10-22 | Feature / Bugfix / Docs / Test | Service 模型基础设施与远端首轮验收（PR #36） | src/service/modeling/, scripts/service_model.py, configs/service/, tests/test_service_model_*, AGENTS.md |
+| [039](./entries/039-service-temporal-prior-experiments.md) | 2026-10-23 | Model / Experiment | 服务先验 GRU、可选 BERT 与严格 Normal-only 搜索，保留双配置和负向发现 | src/service/modeling/, scripts/service_temporal*, configs/service/, tests/test_service*, docs/research/service-20261019/ |
+| [040](./entries/040-service-route-a-bounded-exploration.md) | 2026-10-23 | Experiment / Model / Docs | 两轮机制消融与21组统一复核；保留原GRU，BERT作为负向对照并停止扩大搜索 | src/service/modeling/, scripts/service_temporal_model.py, scripts/analyze_service_route_a.py, configs/service/, tests/test_service_model_*, docs/research/service-20261019/ |
+| [041](./entries/041-current-window-semantic-score.md) | 2026-10-23 | Experiment / Model | 当前窗BERT独立评分及融合的负向结果；停止该路线，转向原GRU有界改进 | scripts/service_current_semantic_model.py, configs/service/, tests/test_service_current_semantic.py, docs/research/service-20261019/ |
+| [042](./entries/042-gru-normal-only-bounded-improvements.md) | 2026-10-24 | Model / Experiment / Test / Docs | 原GRU有界三个候选；完整Normal验证、因果残差、真实MLflow与协议核验 | src/service/modeling/, scripts/service_temporal_model.py, scripts/service_gru_normal_validation.py, scripts/audit_gru_candidates.py, configs/service/, tests/test_gru_*, docs/research/service-20261019/ |
+| [043](./entries/043-gru-four-independent-directions.md) | 2026-10-23 | Model / Experiment / Test / Docs | 四方向独立验证；误差尺度、状态融合、服务偏置及短长历史；checkpoint与实际上下文审计 | src/service/modeling/, scripts/service_gru_*, scripts/audit_gru_*, configs/service/, tests/test_gru_*, docs/research/service-20261019/ |
+| [044](./entries/044-gru-eight-directions.md) | 2026-10-24 | Model / Experiment / Test / Docs | 八方向三seed探索；分组GRU均值改善、未过稳定替代门槛；实际checkpoint与MLflow审计 | src/service/modeling/, scripts/*service_eight_directions.py, configs/service/, tests/test_service_eight_directions.py, docs/research/service-20261019/ |
+| [045](./entries/045-pool-dns-evaluation-v3.md) | 2026-10-27 | Feature / Experiment / Test / Docs | 排除 POOL/DNS 的 v3 评价和历史模型复评 | src/service/labeling/, src/service/modeling/, scripts/label_service_data.py, scripts/service_revaluate_temporal.py, configs/service/, tests/test_service_*, docs/research/service-20261019/, AGENTS.md |
+| [046](./entries/046-neural-baselines-v3.md) | 2026-10-28 | Experiment / Model / Docs / Test | PatchAD、KAN-AD、TimesNet 神经基线及短历史补充 | docs/research/service-20261019/, tests/test_service_*, gpu-b 专用实验 worktree |
+| [047](./entries/047-microservice-domain-baselines.md) | 2026-10-28 | Experiment / Model / Docs / Test | 微服务领域论文调研、Trace 图适配器与三种领域神经基线 | scripts/service_trace_features.py, scripts/service_domain_baselines.py, tests/test_service_trace_features.py, docs/research/service-20261019/ |
+| [048](./entries/048-per-case-auroc-label-gap.md) | 2026-10-28 | Docs / Experiment | per-case AUROC/AP 无定义及后续标签体系任务 | docs/research/service-20261019/, src/service/modeling/evaluation.py, configs/service/ |
+| [049](./entries/049-per-case-evaluation-v2.md) | 2026-10-28 | Feature / Experiment / Test / Docs | 扩充独立 Normal 测试窗口并复评 pooled/per-case 指标 | src/service/labeling/, src/service/modeling/, scripts/, configs/service/, tests/, docs/research/service-20261019/ |
+| [050](./entries/050-eadro-sn-prior-gru-cross-dataset.md) | 2026-10-29 | Experiment / Model / Docs / Test | Eadro SN 先验 GRU 跨数据集最小闭环 | src/service/modeling/sn_adapter.py, scripts/run_sn_prior_gru.py, scripts/audit_sn_prior_gru.py, configs/service/ |
 
 ---
 
@@ -166,3 +167,7 @@
 |AGENTS.md, CLAUDE.md, .gitignore, 新批selected17数据交接|035|
 |src/service/labeling/、scripts/label_service_data.py、TT标签版本与验收|037, 045|
 |scripts/service_revaluate_temporal.py、v3评价与历史模型分数复用|045|
+|src/service/modeling/、scripts/service_model.py、模型 fit/score/evaluate 产物链|038
+|神经基线（PatchAD/KAN-AD/TimesNet）与微服务领域基线（scripts/service_trace_features.py、scripts/service_domain_baselines.py）|046, 047
+|评价口径：per-case 单类缺口与 per-case v2 split（scripts/build_service_eval_split.py、configs/service/tt_evaluation_splits_v1.json）|048, 049
+|跨数据集 SN（src/service/modeling/sn_adapter.py、scripts/run_sn_prior_gru.py、scripts/audit_sn_prior_gru.py、configs/service/sn_temporal_prior_gpu_v1.json）|050
