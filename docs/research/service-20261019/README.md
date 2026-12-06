@@ -1,5 +1,6 @@
 # Service研究交接 — 2026-10-19
 
+- [服务先验 GRU 的 AR / RBF 配对消融](prior-gru-ar-conclusion.md)：选型来由、停止判据和失败复盘；保留原版模型。附[冻结规格](prior-gru-ar-spec.md)、[执行计划](prior-gru-ar-plan.md)、[逐 seed / 逐故障结果与复验](prior-gru-ar-results.md)及 [history 051](../../../history/entries/051-prior-gru-ar-rbf-ablation.md)。
 - [Eadro SN 先验 GRU 统一结果](sn-prior-gru-unified-results-20261029.md)：三 seed proxy 结果与窗长对比，标签全 Unknown（#42，entry 050）；附[首轮结果](sn-prior-gru-results-20261029.md)。
 - [per-case 评价 v2 结果](per-case-evaluation-v5-results-20261028.md)：1488 窗 pooled/per-case AUROC/AP，复用已有 checkpoint（#41，entry 049）。
 - [微服务领域基线结果](microservice-domain-baselines-results-20261028.md)：MSTGAD/AnoFusion/Triple 风格适配，v3 口径（#40，entry 047）；附[领域调研](microservice-ad-baseline-survey-20261028.md)。
