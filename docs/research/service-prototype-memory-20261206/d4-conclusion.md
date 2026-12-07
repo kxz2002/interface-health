@@ -72,6 +72,43 @@ D4 是只读诊断，不训练。用基线先验 GRU（A0）三个 seed 的现�
 
 这些分解是事后检查，只能解释 D4，不能替代冻结规则的判定。E1 已被多轮查看，H0 本来就只当动机证据。
 
+## 标签口径：v2 与 v3
+
+D4 冻结结果用的是 **v2（per-case）口径**：splits 来自 `tt-labels-a-v2-20261020-final`，每个 seed 的主集有 445 个 positive 窗，其中包含 CONNECTION_POOL（117）和 DNSFAIL（39）。v3（selected17，评价版本 `tt_normal_test_and_controlled_positive_v3_pool_dns_excluded`）排除这两类，每个 seed 剩 289 个窗（445 − 156）。
+
+spec 要求 positive 标签与 selected17 v3 同口径、v2 与 v3 不混表，D4 实际用的是 v2，与这一要求不一致。本文的冻结结论按 v2 如实记录，没有改动。
+
+看过结果之后，用现有 `d4_summary.json` 按 v3 做了一次只读重算，没有改任何文件，也没有重跑冻结脚本：
+
+| 口径 | 高组 / 低组窗数（每 seed） | 差值 |
+|---|---|---|
+| v2，全部 10 个 case（冻结结果） | 416 / 29 | +0.129 |
+| v3，去掉 POOL / DNSFAIL（剩 8 个 case） | 268 / 21 | +0.092 |
+| v3，再去掉 KILLPOD | — | +0.047 |
+| v3，同 case 内加权 | — | +0.044 |
+
+- 窗数自洽：v3 比 v2 恰好少 POOL / DNSFAIL 的窗数（高组 148，低组 8）。
+- 差值缩小，但来源不变：去掉 KILLPOD 或做同 case 加权后只剩约 +0.045，与 v2 的分解方向一致。
+- **v3 的 bootstrap CI 为 [0.000, 0.397]，不能当作 v3 下 H0 的判定。** 这个 CI 不是冻结脚本产出，随机数生成方式不保证与冻结脚本一致；2000 次抽样中有效 1998 次，2 次因低组为空被丢弃；下界四舍五入后为 0，实际可能略正也可能略负。v3 下 H0 是否成立没有判定。
+- 这次重算的代码没有进仓库，只作参考。
+
+## 数据集溯源
+
+结论：D4 的训练输入和评价输入都来自 **tt_service（20261017/18）**，不是 new_merge。以下在 gpu-b 上逐级核对过：
+
+1. A0 run 记录的父级 prepared 是 `model-task9-prepared-20261022-a`，其 `manifest.json` 的 SHA256 与记录一致（`249d25c1…`）。
+2. 该 prepared 的 `provenance.input_hashes` 固定了：
+   - `preparation_manifest_sha256` = `88da792dceb2f5a5f46486459ec387b8858c8e46d3f7124911fa48c0a755be43`，与 `outputs/service/preparation-exploratory-20261020-task4/artifact_manifest.json` 的实际哈希一致；
+   - `tt/execution_windows.parquet` = `9993360152b5c89607d19aa933c6570787d63e4aa56a965e2eff066eb374dd6c`，与该目录下同名文件的实际哈希一致。
+3. 这个 `execution_windows.parquet` 有 50,575 行、17 个 `run_id`，全部是 20261017/18 的时间戳（6 个 Normal、10 个 Lv_*、1 个 cachelimit），没有 20260728/29 的 new_merge ID。
+4. 评价侧：复现命令用 `--data-root data/tt_service_20261017_004546`，11 个 case 的 SHA256 与 tt_service 一致。
+
+需要注意的限制：
+
+- 记录里的 tt_service 路径是本机的（`/home/kxz2002/...`），gpu-b 上的用户是 `u2024110110`。preparation 很可能在本机生成后同步到 gpu-b，所以结论靠的是哈希和 `run_id` 清单，不靠路径。
+- preparation 目录的 JSON 里只命中 `data/tt_service_20261017_004546`（其中 34 处在 `batch_control/research_service_inputs/_audit…` 路径下），没有 `new_merge` 的引用。这 34 处命中的具体文件没有打开，没有确认它们是不是正式的数据根字段。
+- gpu-b 的 `data/` 下 new_merge 只有 `new_merge.dvc` 指针（132GB、2268 个文件），没有检出，也不在任何 run 的引用里。
+
 ## 执行记录
 
 - 第一次正式运行在输出任何结果之前就报 `KeyError`：三个 seed 的 `scores.parquet` 都比 report 主集多一个 case（`Lv_D_cachelimit_…`），它没有 bounds，`bounds[case]` 失败。
