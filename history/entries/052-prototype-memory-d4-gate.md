@@ -1,7 +1,7 @@
 # 052 · 原型记忆瓶颈 D4 前提检验与分支收尾
 
 - **日期**: 2026-12-07
-- **PR**: #待补 · **Commit**: 待补
+- **PR**: #45 · **Commit**: `468fdc1`
 - **类型**: Experiment / Docs / Test
 - **影响域**: Service 先验 GRU、`scripts/service_protomem_d4.py`、`tests/test_service_protomem_d4.py`、`docs/research/service-prototype-memory-20261206/`
 
