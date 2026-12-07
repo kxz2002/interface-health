@@ -1,0 +1,439 @@
+{
+  "by_case": {
+    "Lv_D_CONNECTION_POOL_exhaustion_20261017T102058Z_7b28ab23f0694e7f_em": {
+      "anomaly_type": "Lv_D_CONNECTION_POOL_exhaustion",
+      "inject_end_ms": 1792233897609,
+      "inject_start_ms": 1792233297729,
+      "per_seed": {
+        "1": {
+          "miss_high": 111,
+          "miss_low": 6,
+          "n_high": 111,
+          "n_low": 6
+        },
+        "2": {
+          "miss_high": 110,
+          "miss_low": 6,
+          "n_high": 111,
+          "n_low": 6
+        },
+        "42": {
+          "miss_high": 111,
+          "miss_low": 6,
+          "n_high": 111,
+          "n_low": 6
+        }
+      }
+    },
+    "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+      "anomaly_type": "Lv_D_TRANSACTION_timeout",
+      "inject_end_ms": 1792212024239,
+      "inject_start_ms": 1792211424450,
+      "per_seed": {
+        "1": {
+          "miss_high": 1,
+          "miss_low": 0,
+          "n_high": 130,
+          "n_low": 8
+        },
+        "2": {
+          "miss_high": 1,
+          "miss_low": 0,
+          "n_high": 130,
+          "n_low": 8
+        },
+        "42": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 130,
+          "n_low": 8
+        }
+      }
+    },
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+      "anomaly_type": "Lv_P_CPU_preserve",
+      "inject_end_ms": 1792253539072,
+      "inject_start_ms": 1792252938456,
+      "per_seed": {
+        "1": {
+          "miss_high": 9,
+          "miss_low": 1,
+          "n_high": 37,
+          "n_low": 2
+        },
+        "2": {
+          "miss_high": 24,
+          "miss_low": 1,
+          "n_high": 37,
+          "n_low": 2
+        },
+        "42": {
+          "miss_high": 31,
+          "miss_low": 1,
+          "n_high": 37,
+          "n_low": 2
+        }
+      }
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+      "anomaly_type": "Lv_P_DISKIO_preserve",
+      "inject_end_ms": 1792288437326,
+      "inject_start_ms": 1792287840447,
+      "per_seed": {
+        "1": {
+          "miss_high": 26,
+          "miss_low": 1,
+          "n_high": 36,
+          "n_low": 2
+        },
+        "2": {
+          "miss_high": 35,
+          "miss_low": 2,
+          "n_high": 36,
+          "n_low": 2
+        },
+        "42": {
+          "miss_high": 36,
+          "miss_low": 1,
+          "n_high": 36,
+          "n_low": 2
+        }
+      }
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+      "anomaly_type": "Lv_P_NETLOSS_preserve",
+      "inject_end_ms": 1792250299324,
+      "inject_start_ms": 1792249700640,
+      "per_seed": {
+        "1": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 32,
+          "n_low": 2
+        },
+        "2": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 32,
+          "n_low": 2
+        },
+        "42": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 32,
+          "n_low": 2
+        }
+      }
+    },
+    "Lv_S_DNSFAIL_preserve_no_order_20261018T140118Z_81f642e966444fe0_em": {
+      "anomaly_type": "Lv_S_DNSFAIL_preserve_no_order",
+      "inject_end_ms": 1792333573134,
+      "inject_start_ms": 1792332973409,
+      "per_seed": {
+        "1": {
+          "miss_high": 37,
+          "miss_low": 2,
+          "n_high": 37,
+          "n_low": 2
+        },
+        "2": {
+          "miss_high": 37,
+          "miss_low": 2,
+          "n_high": 37,
+          "n_low": 2
+        },
+        "42": {
+          "miss_high": 37,
+          "miss_low": 2,
+          "n_high": 37,
+          "n_low": 2
+        }
+      }
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+      "anomaly_type": "Lv_S_HTTPABORT_preserve",
+      "inject_end_ms": 1792222776288,
+      "inject_start_ms": 1792222176416,
+      "per_seed": {
+        "1": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 33,
+          "n_low": 1
+        },
+        "2": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 33,
+          "n_low": 1
+        },
+        "42": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 33,
+          "n_low": 1
+        }
+      }
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+      "anomaly_type": "Lv_S_KILLPOD_gateway",
+      "inject_end_ms": 1792230677154,
+      "inject_start_ms": 1792230677136,
+      "per_seed": {
+        "1": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 1
+        },
+        "2": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 1
+        },
+        "42": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 1
+        }
+      }
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+      "anomaly_type": "Lv_S_KILLPOD_order",
+      "inject_end_ms": 1792335267145,
+      "inject_start_ms": 1792335267131,
+      "per_seed": {
+        "1": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 3
+        },
+        "2": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 3
+        },
+        "42": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 3
+        }
+      }
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+      "anomaly_type": "Lv_S_KILLPOD_preserve",
+      "inject_end_ms": 1792290947094,
+      "inject_start_ms": 1792290947078,
+      "per_seed": {
+        "1": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 2
+        },
+        "2": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 2
+        },
+        "42": {
+          "miss_high": 0,
+          "miss_low": 0,
+          "n_high": 0,
+          "n_low": 2
+        }
+      }
+    }
+  },
+  "case_metadata_sha256": {
+    "Lv_D_CONNECTION_POOL_exhaustion_20261017T102058Z_7b28ab23f0694e7f_em": "f48f8b71978f16fa786994f6b8780075292a702bd0cee52a15fbc05caced19b5",
+    "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": "4e02e21cd9a9a214ff825b9dc00de4964f671e2ee46a9b55e73c0c342917850d",
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": "69e467f1ae1fbef1f590b69406ea5de1873e6e7f6c49990bb12b82fedb0fb7af",
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": "4c61713980a52456f98a2de04cbe2699298d0821ab97e229e8bffd00f1c1ab2b",
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": "11834a926e540f6406abf1c0ceae19b6c713a8f07b43eb6bea56559abf99db10",
+    "Lv_S_DNSFAIL_preserve_no_order_20261018T140118Z_81f642e966444fe0_em": "baebaa54d1f51562c415b5d778bf6ed24d539ee65180092192c9accd96b8b4e9",
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": "c61acce4d24676393e265df3ef6a7fb69eedd4c42944cecafdb9c280b9f74ca3",
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": "3aea4ed26caafbc8e0053d4a1671f684a7c87d93d734b31d776926654e4f26b7",
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": "b92084f797cd6629da583ed39c8785e9877ef3f64eee6e49ed618190c6fe30cc",
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": "589a0b960ff0202a58c0d770e245bbe79297070e472e3208cd397f33175b5784",
+    "Normal_20261018T153211Z_e448a74ed7104ebd": "b59bf3bcf3ed16630742943ec5303354ebb04f026172d1911a4369c3f9eabb9c"
+  },
+  "cases": [
+    "Lv_D_CONNECTION_POOL_exhaustion_20261017T102058Z_7b28ab23f0694e7f_em",
+    "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em",
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em",
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em",
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em",
+    "Lv_S_DNSFAIL_preserve_no_order_20261018T140118Z_81f642e966444fe0_em",
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em",
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em",
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em",
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em"
+  ],
+  "h0_holds": true,
+  "pooled": {
+    "boot_seed": 0,
+    "ci_high": 0.3601573061395569,
+    "ci_low": 0.019092620994818694,
+    "difference": 0.12925508399646324,
+    "n_boot": 2000,
+    "n_discarded": 0,
+    "n_valid": 2000,
+    "rate_hi_mean": 0.4855769230769231,
+    "rate_lo_mean": 0.35632183908045983
+  },
+  "rule": {
+    "boot_seed": 0,
+    "bootstrap": "resample cases with replacement, shared across seeds",
+    "ci": "percentile 2.5/97.5",
+    "context_windows": 4,
+    "difference": "miss_rate(high) - miss_rate(low), mean over seeds of per-seed rates",
+    "h0_holds_if": "difference > 0 and ci_low > 0",
+    "high_group": "c>=2",
+    "low_group": "c<=1",
+    "n_boot": 2000,
+    "note": "E1 has been viewed repeatedly; motivation evidence, not validation",
+    "threshold": "each run's own outer-Normal calibration q99 (strict_greater alarm)",
+    "window_ms": 15000
+  },
+  "seeds": {
+    "1": {
+      "by_c": {
+        "0": {
+          "miss": 4,
+          "n": 18
+        },
+        "1": {
+          "miss": 6,
+          "n": 11
+        },
+        "2": {
+          "miss": 5,
+          "n": 12
+        },
+        "3": {
+          "miss": 6,
+          "n": 12
+        },
+        "4": {
+          "miss": 173,
+          "n": 392
+        }
+      },
+      "calibration_windows": 2853,
+      "difference": 0.09748010610079572,
+      "git_commit": "a7e77943084f67bc88bd87510ecf3b85cfa17bbe",
+      "high": {
+        "miss": 184,
+        "n": 416,
+        "rate": 0.4423076923076923
+      },
+      "low": {
+        "miss": 10,
+        "n": 29,
+        "rate": 0.3448275862068966
+      },
+      "misses": 194,
+      "positives": 445,
+      "q99_threshold": 2.2451974773406986,
+      "report_sha256": "ed0779835917b4ab0e9f0c9e85ac68332be4c5aadcd079b59ce45d8027c8ace8",
+      "run_id": "temporal-multiseed-a7e7794-gru-seed1-20261023-a",
+      "scores_sha256": "29a7a75ba76f87f21ff8274f456a919fb38296f4cc3eff0dc2ffc5aebb784d32",
+      "thresholds_sha256": "857260096c6d64edb54bf4376ad80b985c80ec16acfdcc5b9d4ec2af99cfb221"
+    },
+    "2": {
+      "by_c": {
+        "0": {
+          "miss": 5,
+          "n": 18
+        },
+        "1": {
+          "miss": 6,
+          "n": 11
+        },
+        "2": {
+          "miss": 5,
+          "n": 12
+        },
+        "3": {
+          "miss": 6,
+          "n": 12
+        },
+        "4": {
+          "miss": 196,
+          "n": 392
+        }
+      },
+      "calibration_windows": 2853,
+      "difference": 0.11828580901856767,
+      "git_commit": "a7e77943084f67bc88bd87510ecf3b85cfa17bbe",
+      "high": {
+        "miss": 207,
+        "n": 416,
+        "rate": 0.49759615384615385
+      },
+      "low": {
+        "miss": 11,
+        "n": 29,
+        "rate": 0.3793103448275862
+      },
+      "misses": 218,
+      "positives": 445,
+      "q99_threshold": 2.227993230819702,
+      "report_sha256": "6249869f03e4af81e2db20d3310c726261f713bde3c2869867415a7cba7e7473",
+      "run_id": "temporal-multiseed-a7e7794-gru-seed2-20261023-a",
+      "scores_sha256": "3034dc16bcec46c59c14f3d35e42d85a951b46a064983118e1f78b5c22c2bb20",
+      "thresholds_sha256": "312c78c53a874992ec0177890145fd615376029f208c23e553cd20cbbc11e3f9"
+    },
+    "42": {
+      "by_c": {
+        "0": {
+          "miss": 4,
+          "n": 18
+        },
+        "1": {
+          "miss": 6,
+          "n": 11
+        },
+        "2": {
+          "miss": 5,
+          "n": 12
+        },
+        "3": {
+          "miss": 6,
+          "n": 12
+        },
+        "4": {
+          "miss": 204,
+          "n": 392
+        }
+      },
+      "calibration_windows": 2853,
+      "difference": 0.17199933687002655,
+      "git_commit": "a7e77943084f67bc88bd87510ecf3b85cfa17bbe",
+      "high": {
+        "miss": 215,
+        "n": 416,
+        "rate": 0.5168269230769231
+      },
+      "low": {
+        "miss": 10,
+        "n": 29,
+        "rate": 0.3448275862068966
+      },
+      "misses": 225,
+      "positives": 445,
+      "q99_threshold": 2.2261173725128174,
+      "report_sha256": "4ce4449452b675135a1083e835e9517170069aba6011b7be17210d7d624636b3",
+      "run_id": "temporal-multiseed-a7e7794-gru-seed42-20261023-a",
+      "scores_sha256": "9eb62a9ccc4889fd3fefa05493516e4b4ebb676d285e7bd6b1fb82f59afacc75",
+      "thresholds_sha256": "d0c620a7403ce4d27b5a3c7dfee4ff53e0d6ff19542dc93c03c3abbee637dfb3"
+    }
+  }
+}
