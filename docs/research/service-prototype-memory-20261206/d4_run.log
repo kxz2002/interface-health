@@ -1,0 +1,2 @@
+2026-12-07 11:15:14,317 INFO pooled {"boot_seed": 0, "ci_high": 0.3601573061395569, "ci_low": 0.019092620994818694, "difference": 0.12925508399646324, "n_boot": 2000, "n_discarded": 0, "n_valid": 2000, "rate_hi_mean": 0.4855769230769231, "rate_lo_mean": 0.35632183908045983}
+2026-12-07 11:15:14,318 INFO H0 holds: True

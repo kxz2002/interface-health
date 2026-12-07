@@ -4,7 +4,7 @@
 
 详细文档放 [`entries/`](./entries/)。
 
-最新研究记录：[051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
+最新研究记录：[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md)。前序见 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
 
 ## 使用约定
 
@@ -80,6 +80,7 @@
 | [049](./entries/049-per-case-evaluation-v2.md) | 2026-10-28 | Feature / Experiment / Test / Docs | 扩充独立 Normal 测试窗口并复评 pooled/per-case 指标 | src/service/labeling/, src/service/modeling/, scripts/, configs/service/, tests/, docs/research/service-20261019/ |
 | [050](./entries/050-eadro-sn-prior-gru-cross-dataset.md) | 2026-10-29 | Experiment / Model / Docs / Test | Eadro SN 先验 GRU 跨数据集最小闭环 | src/service/modeling/sn_adapter.py, scripts/run_sn_prior_gru.py, scripts/audit_sn_prior_gru.py, configs/service/ |
 | [051](./entries/051-prior-gru-ar-rbf-ablation.md) | 2026-12-06 | Experiment / Docs (PR #44) | AR / RBF 分别配对消融，均不替换原先验 GRU；归档选型、复验与失败诊断 | Service 先验 GRU、v3 配对评价、docs/research/service-20261019/ |
+| [052](./entries/052-prototype-memory-d4-gate.md) | 2026-12-07 | Experiment / Docs / Test | 原型记忆瓶颈 D4 前提检验：冻结规则 H0 成立但差值主要来自 case 构成，不实现模块，分支收尾 | Service 先验 GRU、scripts/service_protomem_d4.py、tests/test_service_protomem_d4.py、docs/research/service-prototype-memory-20261206/ |
 
 ---
 
@@ -163,8 +164,8 @@
 
 |影响域|Entry|
 |---|---|
-|src/service/, configs/service/, scripts/service_experiment.py, scripts/prepare_service_data.py|033, 036, 039（时序先验、BERT与调参）, 040（机制消融与有界停止）, 041（当前窗语义收尾）, 042（原GRU有界改进、Normal闸门及MLflow核验）, 043（四方向独立验证与架构审计）, 044（八方向探索与分组GRU）, 051（AR / RBF 选型与停止决策）|
-|tests/test_service_*, tests/test_gru_*, docs/research/service-*|033, 035（新批研究目标、归档与后续入口）, 036（训练前准备）, 042（Normal闸门、因果残差及有界搜索）, 043（四方向、字典与context审计）, 044（内外checkpoint、分数重放与MLflow）, 051（配对消融档案与复盘）|
+|src/service/, configs/service/, scripts/service_experiment.py, scripts/prepare_service_data.py|033, 036, 039（时序先验、BERT与调参）, 040（机制消融与有界停止）, 041（当前窗语义收尾）, 042（原GRU有界改进、Normal闸门及MLflow核验）, 043（四方向独立验证与架构审计）, 044（八方向探索与分组GRU）, 051（AR / RBF 选型与停止决策）, 052（原型记忆 D4 脚本与前提检验，不实现模块）|
+|tests/test_service_*, tests/test_gru_*, docs/research/service-*|033, 035（新批研究目标、归档与后续入口）, 036（训练前准备）, 042（Normal闸门、因果残差及有界搜索）, 043（四方向、字典与context审计）, 044（内外checkpoint、分数重放与MLflow）, 051（配对消融档案与复盘）, 052（D4 测试、结论与分解脚本）|
 |AGENTS.md, CLAUDE.md, .gitignore, 新批selected17数据交接|035|
 |src/service/labeling/、scripts/label_service_data.py、TT标签版本与验收|037, 045|
 |scripts/service_revaluate_temporal.py、v3评价与历史模型分数复用|045, 051|
