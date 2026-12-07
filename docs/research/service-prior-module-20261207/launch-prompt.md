@@ -5,7 +5,7 @@
 ## 必读（按顺序）
 
 1. `AGENTS.md` 和 `~/.claude/CLAUDE.md`（用户偏好：后端倾向 TDD，实验代码要可复现，显式错误处理，少注释，只在晦涩处写 why）。
-2. `docs/research/service-prior-module-20261207/spec.md`：**冻结 v1**，决策见 §12。
+2. `docs/research/service-prior-module-20261207/spec.md`：**冻结 v1.1**（v1.1 只做 T1 后的口径与引用勘误，见 §13），决策见 §12。
 3. `docs/research/service-prior-module-20261207/plan.md`：任务拆分 T0–T11、审查清单、「已确认决策」与「仍待用户确认」两节。
 4. `docs/research/service-prior-module-20261207/IDEA_REPORT_service_prior_20261207.md`：选题来由。
 
