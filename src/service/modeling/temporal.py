@@ -238,6 +238,89 @@ class TemporalPredictor(nn.Module):
         return prediction, logits
 
 
+GAF_CONDITION_DIM = 7
+
+
+def gaf_condition(context, prior_logits=None):
+    """GAF 条件向量 (B,7)：[先验概率(3), 最近有效历史窗的可用性(3), 有效窗数/长度]。"""
+    if context.ndim != 3 or context.shape[-1] != 28:
+        raise ValueError("GAF condition requires the fixed 28-field temporal context")
+    batch, length, _ = context.shape
+    if prior_logits is None:
+        prior = context.new_zeros((batch, 3))
+    else:
+        if prior_logits.shape != (batch, 3):
+            raise ValueError("GAF prior logits must match batch and modalities")
+        prior = torch.sigmoid(prior_logits)
+    valid = context[..., 27] > 0
+    positions = torch.arange(length, device=context.device)
+    latest = torch.where(valid, positions, positions.new_full((), -1)).amax(dim=1)
+    has_valid = latest >= 0
+    gathered = context[torch.arange(batch, device=context.device), latest.clamp_min(0), 24:27]
+    latest_availability = gathered * has_valid[:, None].to(context.dtype)
+    count = valid.sum(dim=1, keepdim=True).to(context.dtype) / length
+    return torch.cat([prior, latest_availability, count], dim=-1)
+
+
+def mean_gaf_condition(context, prior_logits=None):
+    return gaf_condition(context, prior_logits).mean(dim=0)
+
+
+class GAFPredictor(TemporalPredictor):
+    architecture = "gaf_gru"
+
+    def __init__(
+        self,
+        input_dim: int = 28,
+        hidden_dim: int = 32,
+        text_dim: int = 0,
+        value_prediction: str = "absolute",
+        condition_mode: str = "actual",
+        constant_condition=None,
+    ):
+        if value_prediction != "absolute" or text_dim:
+            raise ValueError("GAF supports absolute value prediction without text context only")
+        if input_dim != 28:
+            raise ValueError("GAF requires the fixed 28-field temporal context")
+        if condition_mode not in {"actual", "constant"}:
+            raise ValueError("Unsupported GAF condition mode")
+        if (condition_mode == "constant") != (constant_condition is not None):
+            raise ValueError("GAF constant condition is required for, and only for, constant mode")
+        super().__init__(input_dim, hidden_dim, text_dim, value_prediction)
+        self.condition_mode = condition_mode
+        if constant_condition is not None:
+            constant = torch.as_tensor(constant_condition, dtype=torch.float32).detach().clone()
+            if constant.shape != (GAF_CONDITION_DIM,) or not torch.isfinite(constant).all():
+                raise ValueError("GAF constant condition must be a finite vector of length 7")
+            self.register_buffer("constant_condition", constant)
+        self.film_gamma = nn.Linear(GAF_CONDITION_DIM, hidden_dim)
+        self.film_beta = nn.Linear(GAF_CONDITION_DIM, hidden_dim)
+        for layer in (self.film_gamma, self.film_beta):
+            nn.init.zeros_(layer.weight)
+            nn.init.zeros_(layer.bias)
+
+    def forward(self, context, prior_logits=None, text_context=None):
+        if text_context is not None:
+            raise ValueError("GAF does not support text context")
+        if prior_logits is not None and prior_logits.shape != (len(context), 3):
+            raise ValueError("Temporal prior logits must match batch and modalities")
+        _, hidden = self.recurrent(context)
+        state = hidden[-1]
+        if self.condition_mode == "constant":
+            condition = self.constant_condition.expand(len(context), GAF_CONDITION_DIM)
+        else:
+            condition = gaf_condition(context, prior_logits)
+        modulated = state * (1 + self.film_gamma(condition)) + self.film_beta(condition)
+        # FiLM 只调制数值头。可用性头必须保持「父类 + 服务先验」不变：否则模块会把
+        # 「观测模式作条件」与「改写可用性判别」混在一起，B2 常量控制的解读也随之失效。
+        # 条件只含历史窗与服务先验，不含当前窗观测，严格历史预测协议不变。
+        prediction = self.output(modulated)[:, :12]
+        logits = self.output(state)[:, 12:]
+        if prior_logits is not None:
+            logits = logits + prior_logits
+        return prediction, logits
+
+
 def temporal_loss(prediction, logits, values, observed, availability):
     targets = values.masked_fill(~observed, 0)
     residual = (prediction - targets).square().masked_fill(~observed, 0)
