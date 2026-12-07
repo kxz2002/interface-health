@@ -1,0 +1,571 @@
+{
+  "dataset": "selected17 data/tt_service_20261017_004546",
+  "details": {
+    "ts-assurance-service": [
+      {
+        "common_windows": 423,
+        "mutual_information": 0.017439225564692375,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 423,
+        "mutual_information": 0.007918397083961564,
+        "service": "ts-contacts-service"
+      },
+      {
+        "common_windows": 423,
+        "mutual_information": 0.005938561795800517,
+        "service": "ts-payment-service"
+      }
+    ],
+    "ts-auth-service": [
+      {
+        "common_windows": 353,
+        "mutual_information": 0.0076076146245269965,
+        "service": "ts-train-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.0075222194708983794,
+        "service": "ts-order-other-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.007104682477398038,
+        "service": "ts-preserve-service"
+      }
+    ],
+    "ts-basic-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.018391711032106565,
+        "service": "ts-user-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005171239432943378,
+        "service": "ts-inside-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.004407871299587921,
+        "service": "ts-preserve-service"
+      }
+    ],
+    "ts-cancel-service": [
+      {
+        "common_windows": 349,
+        "mutual_information": 0.0,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 288,
+        "mutual_information": 0.0,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 350,
+        "mutual_information": 0.0,
+        "service": "ts-basic-service"
+      }
+    ],
+    "ts-config-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.014186382848832987,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.006877709505750021,
+        "service": "ts-route-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.0028674497382018193,
+        "service": "ts-auth-service"
+      }
+    ],
+    "ts-contacts-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.008191115775488566,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 423,
+        "mutual_information": 0.007918397083961564,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.0067851707278446735,
+        "service": "ts-preserve-service"
+      }
+    ],
+    "ts-execute-service": [
+      {
+        "common_windows": 348,
+        "mutual_information": 0.0,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 300,
+        "mutual_information": 0.0,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 349,
+        "mutual_information": 0.0,
+        "service": "ts-basic-service"
+      }
+    ],
+    "ts-gateway-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.004073929549170863,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.0031189827068142063,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.0028085201302629915,
+        "service": "ts-auth-service"
+      }
+    ],
+    "ts-inside-payment-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.017618775861175225,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.008958963950107344,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.008648257008862986,
+        "service": "ts-seat-service"
+      }
+    ],
+    "ts-notification-service": [
+      {
+        "common_windows": 344,
+        "mutual_information": 0.0,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 284,
+        "mutual_information": 0.0,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 345,
+        "mutual_information": 0.0,
+        "service": "ts-basic-service"
+      }
+    ],
+    "ts-order-other-service": [
+      {
+        "common_windows": 353,
+        "mutual_information": 0.0075222194708983794,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005308396291505563,
+        "service": "ts-preserve-service"
+      },
+      {
+        "common_windows": 423,
+        "mutual_information": 0.004964986606444713,
+        "service": "ts-assurance-service"
+      }
+    ],
+    "ts-order-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.11241592949684903,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 423,
+        "mutual_information": 0.017439225564692372,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.01339348110758524,
+        "service": "ts-price-service"
+      }
+    ],
+    "ts-payment-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.017618775861175228,
+        "service": "ts-inside-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.01374018107148443,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.008447130751230577,
+        "service": "ts-order-service"
+      }
+    ],
+    "ts-preserve-other-service": [
+      {
+        "common_windows": 341,
+        "mutual_information": 0.0,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 289,
+        "mutual_information": 0.0,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 342,
+        "mutual_information": 0.0,
+        "service": "ts-basic-service"
+      }
+    ],
+    "ts-preserve-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.01758865241516896,
+        "service": "ts-user-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.007104682477398038,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.0067851707278446735,
+        "service": "ts-contacts-service"
+      }
+    ],
+    "ts-price-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.013393481107585205,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.004243892993232742,
+        "service": "ts-basic-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.004034965323709902,
+        "service": "ts-seat-service"
+      }
+    ],
+    "ts-rebook-service": [
+      {
+        "common_windows": 354,
+        "mutual_information": 0.0,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 291,
+        "mutual_information": 2.2204460492503126e-16,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 354,
+        "mutual_information": 0.0,
+        "service": "ts-basic-service"
+      }
+    ],
+    "ts-route-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.009564046692767222,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.006877709505750021,
+        "service": "ts-config-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.002772645133012862,
+        "service": "ts-basic-service"
+      }
+    ],
+    "ts-seat-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.11241592949684903,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.014186382848832987,
+        "service": "ts-config-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.013740181071484432,
+        "service": "ts-payment-service"
+      }
+    ],
+    "ts-security-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.006348658563139277,
+        "service": "ts-user-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005183171159877182,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.00332606899134579,
+        "service": "ts-order-other-service"
+      }
+    ],
+    "ts-station-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005966258317492533,
+        "service": "ts-train-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.005920210193484697,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.004689480019960892,
+        "service": "ts-inside-payment-service"
+      }
+    ],
+    "ts-train-service": [
+      {
+        "common_windows": 353,
+        "mutual_information": 0.0076076146245269965,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.006448502056827156,
+        "service": "ts-inside-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005966258317492533,
+        "service": "ts-station-service"
+      }
+    ],
+    "ts-travel-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005471926272648631,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.005443790616589751,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.0037426175605209506,
+        "service": "ts-seat-service"
+      }
+    ],
+    "ts-travel2-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.00905264798836406,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 353,
+        "mutual_information": 0.005966166926211347,
+        "service": "ts-auth-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.005592888156983361,
+        "service": "ts-order-service"
+      }
+    ],
+    "ts-user-service": [
+      {
+        "common_windows": 424,
+        "mutual_information": 0.018391711032106565,
+        "service": "ts-basic-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.01758865241516896,
+        "service": "ts-preserve-service"
+      },
+      {
+        "common_windows": 424,
+        "mutual_information": 0.007890963136295087,
+        "service": "ts-payment-service"
+      }
+    ]
+  },
+  "estimation_scope": "fit Normal windows only",
+  "fit_cases": [
+    "Normal_20261017T020706Z_95064d21e8204018",
+    "Normal_20261017T110632Z_4c14d1c71d664ca9",
+    "Normal_20261017T115148Z_cc9a6da5e99a4263",
+    "Normal_20261018T030819Z_9adec05d73684fb6"
+  ],
+  "fit_ids_count": 10148,
+  "fit_ids_sha256": "7eb98b2ff6559b11162bbf9c56fd683fe811cc9115e6f6a90770ca60d900f098",
+  "m": 3,
+  "min_common_windows": 200,
+  "neighbors": {
+    "ts-assurance-service": [
+      "ts-order-service",
+      "ts-contacts-service",
+      "ts-payment-service"
+    ],
+    "ts-auth-service": [
+      "ts-train-service",
+      "ts-order-other-service",
+      "ts-preserve-service"
+    ],
+    "ts-basic-service": [
+      "ts-user-service",
+      "ts-inside-payment-service",
+      "ts-preserve-service"
+    ],
+    "ts-cancel-service": [
+      "ts-assurance-service",
+      "ts-auth-service",
+      "ts-basic-service"
+    ],
+    "ts-config-service": [
+      "ts-seat-service",
+      "ts-route-service",
+      "ts-auth-service"
+    ],
+    "ts-contacts-service": [
+      "ts-payment-service",
+      "ts-assurance-service",
+      "ts-preserve-service"
+    ],
+    "ts-execute-service": [
+      "ts-assurance-service",
+      "ts-auth-service",
+      "ts-basic-service"
+    ],
+    "ts-gateway-service": [
+      "ts-order-service",
+      "ts-seat-service",
+      "ts-auth-service"
+    ],
+    "ts-inside-payment-service": [
+      "ts-payment-service",
+      "ts-order-service",
+      "ts-seat-service"
+    ],
+    "ts-notification-service": [
+      "ts-assurance-service",
+      "ts-auth-service",
+      "ts-basic-service"
+    ],
+    "ts-order-other-service": [
+      "ts-auth-service",
+      "ts-preserve-service",
+      "ts-assurance-service"
+    ],
+    "ts-order-service": [
+      "ts-seat-service",
+      "ts-assurance-service",
+      "ts-price-service"
+    ],
+    "ts-payment-service": [
+      "ts-inside-payment-service",
+      "ts-seat-service",
+      "ts-order-service"
+    ],
+    "ts-preserve-other-service": [
+      "ts-assurance-service",
+      "ts-auth-service",
+      "ts-basic-service"
+    ],
+    "ts-preserve-service": [
+      "ts-user-service",
+      "ts-auth-service",
+      "ts-contacts-service"
+    ],
+    "ts-price-service": [
+      "ts-order-service",
+      "ts-basic-service",
+      "ts-seat-service"
+    ],
+    "ts-rebook-service": [
+      "ts-assurance-service",
+      "ts-auth-service",
+      "ts-basic-service"
+    ],
+    "ts-route-service": [
+      "ts-order-service",
+      "ts-config-service",
+      "ts-basic-service"
+    ],
+    "ts-seat-service": [
+      "ts-order-service",
+      "ts-config-service",
+      "ts-payment-service"
+    ],
+    "ts-security-service": [
+      "ts-user-service",
+      "ts-seat-service",
+      "ts-order-other-service"
+    ],
+    "ts-station-service": [
+      "ts-train-service",
+      "ts-auth-service",
+      "ts-inside-payment-service"
+    ],
+    "ts-train-service": [
+      "ts-auth-service",
+      "ts-inside-payment-service",
+      "ts-station-service"
+    ],
+    "ts-travel-service": [
+      "ts-order-service",
+      "ts-auth-service",
+      "ts-seat-service"
+    ],
+    "ts-travel2-service": [
+      "ts-seat-service",
+      "ts-auth-service",
+      "ts-order-service"
+    ],
+    "ts-user-service": [
+      "ts-basic-service",
+      "ts-preserve-service",
+      "ts-payment-service"
+    ]
+  },
+  "pattern_definition": "8-state resource*4+execution*2+log",
+  "schema_version": "service-gpg-neighbors-v1",
+  "selection": "top mutual information, ties by service id ascending, self excluded"
+}
