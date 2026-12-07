@@ -18,6 +18,7 @@ from scripts.service_temporal_model import validate_temporal_config
 from src.service.modeling.availability import fit_availability
 from src.service.modeling.data import load_inputs
 from src.service.modeling.temporal import (
+    attach_neighbor_inputs,
     score_temporal,
     temporal_inputs,
     temporal_model_metadata,
@@ -32,7 +33,10 @@ def main(argv=None):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--tracking-uri", required=True)
     parser.add_argument("--residual-only", action="store_true")
-    parser.add_argument("--architecture", choices=["service_bias", "short_long"])
+    parser.add_argument(
+        "--architecture",
+        choices=["service_bias", "short_long", "gaf", "gaf_const", "gpg_h", "gpg_c", "gpg_random"],
+    )
     args = parser.parse_args(argv)
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -70,7 +74,11 @@ def main(argv=None):
         results = []
         artifacts = dict(inner_split_and_preprocessing=audit)
         for name, config in configs.items():
-            inputs = temporal_inputs(inner, config["context_windows"], availability_prior=prior)
+            inputs = attach_neighbor_inputs(
+                inner,
+                temporal_inputs(inner, config["context_windows"], availability_prior=prior),
+                config["training"],
+            )
             for seed in [1, 2, 42]:
                 settings = copy.deepcopy(config["training"])
                 settings["seed"] = seed
@@ -79,7 +87,13 @@ def main(argv=None):
                     inputs,
                     settings,
                     progress=lambda record: recorder.log_epoch(
-                        {f"{name}_seed{seed}_fit_loss": record["mean_loss"]},
+                        {
+                            f"{name}_seed{seed}_fit_loss": record["mean_loss"],
+                            **{
+                                f"{name}_seed{seed}_{key}": value
+                                for key, value in record.get("diagnostics", {}).items()
+                            },
+                        },
                         step=record["epoch"],
                     ),
                 )

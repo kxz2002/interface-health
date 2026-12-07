@@ -13,6 +13,7 @@ from torch import nn
 from src.utils.seed import set_seed
 
 from .availability import availability_prior_logits
+from .neighbors import load_neighbors, neighbor_inputs, neighbors_sha256
 from .training import EXECUTION, RESOURCE
 
 LOGGER = logging.getLogger(__name__)
@@ -510,7 +511,32 @@ class GroupedPredictor(nn.Module):
         return result[:, :12], logits
 
 
-def build_temporal_model(inputs, settings, service_vocabulary=None):
+def attach_neighbor_inputs(prepared, inputs, settings):
+    """Add (N,12) neighbor features when the settings name a neighbor file.
+
+    Without a neighbor file the original ``inputs`` object is returned untouched so that
+    every pre-existing architecture sees exactly the same data as before.
+    """
+    path = settings.get("neighbor_file")
+    mode = settings.get("neighbor_mode")
+    if path is None and mode is None:
+        return inputs
+    if path is None or mode is None:
+        raise ValueError("Neighbor inputs require both neighbor_file and neighbor_mode")
+    if settings.get("architecture") != GPGPredictor.architecture:
+        raise ValueError("Neighbor settings are only supported by the gpg_gru architecture")
+    neighbors = load_neighbors(path)
+    return {
+        **inputs,
+        "neighbor_features": neighbor_inputs(prepared, inputs, neighbors, mode),
+        "neighbor_mode": mode,
+        "neighbors_sha256": neighbors_sha256(path),
+    }
+
+
+def build_temporal_model(
+    inputs, settings, service_vocabulary=None, *, fit_indices=None, constant_condition=None
+):
     architecture = settings.get("architecture", "shared_gru")
     if architecture == "service_bias_gru":
         if service_vocabulary is None:
@@ -524,6 +550,38 @@ def build_temporal_model(inputs, settings, service_vocabulary=None):
         if inputs.get("text_embedding_dim", 0):
             raise ValueError("Grouped predictor does not support text context")
         return GroupedPredictor(inputs["context"].shape[-1], settings["hidden_dim"])
+    if architecture == GAFPredictor.architecture:
+        condition_mode = settings.get("condition_mode")
+        if condition_mode == "constant" and constant_condition is None:
+            if fit_indices is None:
+                raise ValueError("GAF constant condition needs fit indices or a stored vector")
+            # 常量条件只能由 fit Normal 估计：B2 控制臂的目的是剔除「样本相关条件信息」，
+            # 若混入校准/评价窗，常量本身就携带了评价数据的信息。
+            constant_condition = mean_gaf_condition(
+                torch.as_tensor(inputs["context"][fit_indices]),
+                torch.as_tensor(inputs["prior_logits"][fit_indices]),
+            )
+        return GAFPredictor(
+            inputs["context"].shape[-1],
+            settings["hidden_dim"],
+            inputs.get("text_embedding_dim", 0),
+            value_prediction=settings.get("value_prediction", "absolute"),
+            condition_mode=condition_mode,
+            constant_condition=constant_condition,
+        )
+    if architecture == GPGPredictor.architecture:
+        if inputs.get("neighbor_features") is None or inputs.get("neighbors_sha256") is None:
+            raise ValueError("GPG requires neighbor inputs; call attach_neighbor_inputs first")
+        if inputs.get("neighbor_mode") != settings.get("neighbor_mode"):
+            raise ValueError("GPG neighbor inputs were built with a different neighbor mode")
+        return GPGPredictor(
+            settings["neighbor_mode"],
+            inputs["neighbors_sha256"],
+            inputs["context"].shape[-1],
+            settings["hidden_dim"],
+            inputs.get("text_embedding_dim", 0),
+            value_prediction=settings.get("value_prediction", "absolute"),
+        )
     if architecture != "shared_gru":
         raise ValueError("Unsupported temporal architecture")
     return TemporalPredictor(
@@ -535,14 +593,18 @@ def build_temporal_model(inputs, settings, service_vocabulary=None):
 
 
 def temporal_model_metadata(model):
-    return dict(
+    metadata = dict(
         architecture=(
-            "service_bias_gru"
-            if isinstance(model, ServiceConditionedPredictor)
+            model.architecture
+            if isinstance(model, (GAFPredictor, GPGPredictor))
             else (
-                "short_long_gru"
-                if isinstance(model, ShortLongPredictor)
-                else "grouped_gru" if isinstance(model, GroupedPredictor) else "shared_gru"
+                "service_bias_gru"
+                if isinstance(model, ServiceConditionedPredictor)
+                else (
+                    "short_long_gru"
+                    if isinstance(model, ShortLongPredictor)
+                    else "grouped_gru" if isinstance(model, GroupedPredictor) else "shared_gru"
+                )
             )
         ),
         service_vocabulary=getattr(model, "service_vocabulary", []),
@@ -562,6 +624,16 @@ def temporal_model_metadata(model):
             else {}
         ),
     )
+    if isinstance(model, GAFPredictor):
+        metadata["condition_mode"] = model.condition_mode
+        metadata["constant_condition"] = (
+            model.constant_condition.detach().cpu().tolist()
+            if model.condition_mode == "constant"
+            else None
+        )
+    elif isinstance(model, GPGPredictor):
+        metadata.update(model.architecture_metadata())
+    return metadata
 
 
 def restore_temporal_model(checkpoint, inputs, device="cpu"):
@@ -572,15 +644,36 @@ def restore_temporal_model(checkpoint, inputs, device="cpu"):
         metadata is None or metadata.get("architecture") != architecture
     ):
         raise ValueError("Independent architecture checkpoint metadata mismatch")
+    constant_condition = None
+    if architecture == GAFPredictor.architecture:
+        if metadata.get("condition_mode") != settings.get("condition_mode"):
+            raise ValueError("GAF checkpoint condition_mode disagrees with its settings")
+        if settings.get("condition_mode") == "constant":
+            constant_condition = metadata.get("constant_condition")
+            if constant_condition is None:
+                raise ValueError("GAF checkpoint metadata lacks the constant condition")
     model = build_temporal_model(
-        inputs, settings, metadata.get("service_vocabulary", []) if metadata else None
+        inputs,
+        settings,
+        metadata.get("service_vocabulary", []) if metadata else None,
+        constant_condition=constant_condition,
     ).to(device)
+    if isinstance(model, GPGPredictor):
+        verify_gpg_metadata(model, metadata)
     model.load_state_dict(checkpoint["model_state"])
+    if isinstance(model, GAFPredictor) and model.condition_mode == "constant":
+        stored = torch.as_tensor(metadata["constant_condition"], dtype=torch.float32)
+        if not torch.equal(model.constant_condition.cpu(), stored):
+            raise ValueError("GAF constant condition in state_dict disagrees with metadata")
     return model
 
 
 def _model_forward(model, inputs, tensors, selected):
     extra = {}
+    if isinstance(model, GPGPredictor):
+        if "neighbor_features" not in tensors:
+            raise ValueError("GPG forward requires neighbor features in the batch tensors")
+        extra["neighbor_features"] = tensors["neighbor_features"]
     if isinstance(model, ServiceConditionedPredictor):
         lookup = {service: index for index, service in enumerate(model.service_vocabulary)}
         services = inputs["identity"].canonical_service_id.astype(str).to_numpy()
@@ -607,12 +700,60 @@ def _fit_indices(prepared, inputs):
     return np.asarray([lookup[sample_id] for sample_id in ids], dtype=int)
 
 
+def modulation_diagnostics(model, tensors, batch_size=1024):
+    """Normal-only diagnostics of the GAF/GPG modules, computed on the given (fit) tensors.
+
+    GAF: mean per-sample L2 norm of gamma(c) and beta(c) (the FiLM modulation actually
+    applied to the numeric head). GPG: mean gate value and the share of gate values > 0.5.
+    Other architectures have nothing to report.
+    """
+    count = len(tensors["context"])
+    was_training = model.training
+    model.eval()
+    try:
+        with torch.no_grad():
+            if isinstance(model, GAFPredictor):
+                gamma, beta = [], []
+                for start in range(0, count, batch_size):
+                    context = tensors["context"][start : start + batch_size]
+                    if model.condition_mode == "constant":
+                        condition = model.constant_condition.expand(len(context), GAF_CONDITION_DIM)
+                    else:
+                        condition = gaf_condition(
+                            context, tensors["prior_logits"][start : start + batch_size]
+                        )
+                    gamma.append(model.film_gamma(condition).norm(dim=1))
+                    beta.append(model.film_beta(condition).norm(dim=1))
+                return dict(
+                    gaf_gamma_norm=float(torch.cat(gamma).mean()),
+                    gaf_beta_norm=float(torch.cat(beta).mean()),
+                )
+            if isinstance(model, GPGPredictor):
+                gates = []
+                for start in range(0, count, batch_size):
+                    window = slice(start, start + batch_size)
+                    model(
+                        tensors["context"][window],
+                        tensors["prior_logits"][window],
+                        neighbor_features=tensors["neighbor_features"][window],
+                    )
+                    gates.append(model.last_gate.flatten())
+                gate = torch.cat(gates)
+                return dict(
+                    gpg_gate_mean=float(gate.mean()),
+                    gpg_gate_open_rate=float((gate > 0.5).float().mean()),
+                )
+    finally:
+        model.train(was_training)
+    return {}
+
+
 def train_temporal(prepared, inputs, settings, progress=None):
     indices = _fit_indices(prepared, inputs)
     set_seed(settings["seed"])
     device = torch.device(settings["device"])
     vocabulary = sorted(set(inputs["identity"].iloc[indices].canonical_service_id.astype(str)))
-    model = build_temporal_model(inputs, settings, vocabulary).to(device)
+    model = build_temporal_model(inputs, settings, vocabulary, fit_indices=indices).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=settings["lr"], weight_decay=settings["weight_decay"]
     )
@@ -622,6 +763,10 @@ def train_temporal(prepared, inputs, settings, progress=None):
     }
     if inputs.get("text_context") is not None:
         tensors["text_context"] = torch.as_tensor(inputs["text_context"][indices], device=device)
+    if inputs.get("neighbor_features") is not None:
+        tensors["neighbor_features"] = torch.as_tensor(
+            inputs["neighbor_features"][indices], device=device
+        )
     history = []
     started = time.perf_counter()
     for epoch in range(1, settings["epochs"] + 1):
@@ -656,6 +801,8 @@ def train_temporal(prepared, inputs, settings, progress=None):
             mean_loss=total / len(indices),
             elapsed_seconds=time.perf_counter() - started,
         )
+        if isinstance(model, (GAFPredictor, GPGPredictor)):
+            record["diagnostics"] = modulation_diagnostics(model, tensors)
         history.append(record)
         LOGGER.info(
             "Temporal epoch %s/%s loss=%.6f elapsed=%.2fs",
@@ -686,6 +833,10 @@ def score_temporal(model, inputs, ids, batch_size=256):
             if inputs.get("text_context") is not None:
                 tensors["text_context"] = torch.as_tensor(
                     inputs["text_context"][selected], device=device
+                )
+            if inputs.get("neighbor_features") is not None:
+                tensors["neighbor_features"] = torch.as_tensor(
+                    inputs["neighbor_features"][selected], device=device
                 )
             prediction, logits = _model_forward(model, inputs, tensors, selected)
             components = temporal_loss(

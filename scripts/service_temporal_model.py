@@ -32,6 +32,7 @@ from src.service.modeling.config import content_hash
 from src.service.modeling.evaluation import annotate_calibration, calibrate, evaluate_run
 from src.service.modeling.temporal import (
     _fit_indices,
+    attach_neighbor_inputs,
     lag_features,
     score_temporal,
     temporal_inputs,
@@ -60,6 +61,8 @@ def validate_temporal_config(config):
         "service-temporal-prior-short-long-v1",
         "service-temporal-prior-multiscale-v1",
         "service-temporal-prior-grouped-v1",
+        "service-temporal-prior-gaf-v1",
+        "service-temporal-prior-gpg-v1",
     }
     bert_enabled = (
         isinstance(config, dict)
@@ -98,12 +101,18 @@ def validate_temporal_config(config):
             "service-temporal-prior-service-bias-v1": "service_bias_gru",
             "service-temporal-prior-short-long-v1": "short_long_gru",
             "service-temporal-prior-grouped-v1": "grouped_gru",
+            "service-temporal-prior-gaf-v1": "gaf_gru",
+            "service-temporal-prior-gpg-v1": "gpg_gru",
         }.get(config.get("schema_version"))
         if isinstance(config, dict)
         else None
     )
     if architecture:
         training_keys.add("architecture")
+    if architecture == "gaf_gru":
+        training_keys.add("condition_mode")
+    if architecture == "gpg_gru":
+        training_keys.update({"neighbor_mode", "neighbor_file"})
     if (
         not isinstance(config, dict)
         or set(config) != expected_keys
@@ -122,6 +131,8 @@ def validate_temporal_config(config):
             "service-temporal-prior-short-long-v1",
             "service-temporal-prior-multiscale-v1",
             "service-temporal-prior-grouped-v1",
+            "service-temporal-prior-gaf-v1",
+            "service-temporal-prior-gpg-v1",
         }
         or (
             prior_enabled
@@ -158,6 +169,18 @@ def validate_temporal_config(config):
         or (
             config["schema_version"] == "service-temporal-prior-grouped-v1"
             and config["training"].get("architecture") != "grouped_gru"
+        )
+        or (
+            architecture == "gaf_gru"
+            and config["training"]["condition_mode"] not in {"actual", "constant"}
+        )
+        or (
+            architecture == "gpg_gru"
+            and (
+                config["training"]["neighbor_mode"] not in {"history", "same_window"}
+                or not isinstance(config["training"]["neighbor_file"], str)
+                or not config["training"]["neighbor_file"]
+            )
         )
         or (
             residual_enabled
@@ -306,6 +329,7 @@ def main(argv=None):
         ),
         feature_mode=config.get("feature_mode", "base"),
     )
+    inputs = attach_neighbor_inputs(prepared, inputs, config["training"])
     indices = _fit_indices(prepared, inputs)
     lookup = {sample_id: index for index, sample_id in enumerate(inputs["ids"])}
     config["method"] = args.method
@@ -341,7 +365,11 @@ def main(argv=None):
                 inputs,
                 config["training"],
                 progress=lambda record: recorder.log_epoch(
-                    {"fit_loss": record["mean_loss"], "elapsed_seconds": record["elapsed_seconds"]},
+                    {
+                        "fit_loss": record["mean_loss"],
+                        "elapsed_seconds": record["elapsed_seconds"],
+                        **record.get("diagnostics", {}),
+                    },
                     step=record["epoch"],
                 ),
             )
