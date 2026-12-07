@@ -321,6 +321,106 @@ class GAFPredictor(TemporalPredictor):
         return prediction, logits
 
 
+GPG_MODES = ("history", "same_window")
+GPG_NEIGHBOR_DIM = 12
+GPG_ENCODER_DIM = 16
+GPG_GATE_BIAS_INIT = -2.0
+_SHA256_HEX = frozenset("0123456789abcdef")
+
+
+class GPGPredictor(TemporalPredictor):
+    """图先验门控：邻居服务的可用性位只修正可用性 logit，数值路径与父类逐元素相同。"""
+
+    architecture = "gpg_gru"
+
+    def __init__(
+        self,
+        neighbor_mode: str,
+        neighbors_sha256: str,
+        input_dim: int = 28,
+        hidden_dim: int = 32,
+        text_dim: int = 0,
+        value_prediction: str = "absolute",
+    ):
+        if value_prediction != "absolute" or text_dim:
+            raise ValueError("GPG supports absolute value prediction without text context only")
+        if input_dim != 28:
+            raise ValueError("GPG requires the fixed 28-field temporal context")
+        if neighbor_mode not in GPG_MODES:
+            raise ValueError(
+                f"Unsupported GPG neighbor mode {neighbor_mode!r}; expected {GPG_MODES}"
+            )
+        if (
+            not isinstance(neighbors_sha256, str)
+            or len(neighbors_sha256) != 64
+            or not set(neighbors_sha256) <= _SHA256_HEX
+        ):
+            raise ValueError("GPG requires the neighbor file SHA256 as 64 lowercase hex digits")
+        super().__init__(input_dim, hidden_dim, text_dim, value_prediction)
+        self.neighbor_mode = neighbor_mode
+        self.neighbors_sha256 = neighbors_sha256
+        self.neighbor_encoder = nn.Linear(GPG_NEIGHBOR_DIM, GPG_ENCODER_DIM)
+        self.gate = nn.Linear(hidden_dim + GPG_ENCODER_DIM, 3)
+        self.correction = nn.Linear(GPG_ENCODER_DIM, 3)
+        # 邻居信息只是可选补充，初始必须不扰动基线：校正分支零初始化使训练起点的前向与
+        # 父类一致；门 bias=-2 使初期平均门值约 0.12，邻居分支只在有收益时才被放大。
+        nn.init.constant_(self.gate.bias, GPG_GATE_BIAS_INIT)
+        nn.init.zeros_(self.correction.weight)
+        nn.init.zeros_(self.correction.bias)
+        self._last_gate = None
+
+    @property
+    def last_gate(self):
+        return self._last_gate
+
+    def architecture_metadata(self) -> dict:
+        return dict(
+            architecture=self.architecture,
+            neighbor_mode=self.neighbor_mode,
+            neighbors_sha256=self.neighbors_sha256,
+            neighbor_dim=GPG_NEIGHBOR_DIM,
+            encoder_dim=GPG_ENCODER_DIM,
+            gate_bias_init=GPG_GATE_BIAS_INIT,
+        )
+
+    def forward(self, context, prior_logits=None, text_context=None, neighbor_features=None):
+        if text_context is not None:
+            raise ValueError("GPG does not support text context")
+        if prior_logits is not None and prior_logits.shape != (len(context), 3):
+            raise ValueError("Temporal prior logits must match batch and modalities")
+        if neighbor_features is None:
+            raise ValueError("GPG requires neighbor features")
+        if neighbor_features.shape != (len(context), GPG_NEIGHBOR_DIM):
+            raise ValueError("GPG neighbor features must have shape (batch, 12)")
+        if neighbor_features.dtype != context.dtype:
+            raise ValueError("GPG neighbor features must share the context dtype")
+        if not torch.isfinite(neighbor_features).all():
+            raise ValueError("GPG neighbor features must be finite")
+        _, hidden = self.recurrent(context)
+        state = hidden[-1]
+        result = self.output(state)
+        encoded = torch.relu(self.neighbor_encoder(neighbor_features))
+        gate = torch.sigmoid(self.gate(torch.cat([state, encoded], dim=-1)))
+        self._last_gate = gate.detach()
+        logits = result[:, 12:]
+        if prior_logits is not None:
+            logits = logits + prior_logits
+        logits = logits + gate * self.correction(encoded)
+        return result[:, :12], logits
+
+
+def verify_gpg_metadata(model: GPGPredictor, metadata: dict) -> None:
+    """恢复 checkpoint 时核对邻居文件 SHA256 与时间口径；不一致即报错，不回退。"""
+    expected = model.architecture_metadata()
+    for key, value in expected.items():
+        if key not in metadata:
+            raise ValueError(f"GPG metadata lacks {key!r}")
+        if metadata[key] != value:
+            raise ValueError(
+                f"GPG metadata mismatch for {key!r}: checkpoint={metadata[key]!r} model={value!r}"
+            )
+
+
 def temporal_loss(prediction, logits, values, observed, availability):
     targets = values.masked_fill(~observed, 0)
     residual = (prediction - targets).square().masked_fill(~observed, 0)
