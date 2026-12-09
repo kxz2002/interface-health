@@ -4,7 +4,7 @@
 
 详细文档放 [`entries/`](./entries/)。
 
-最新研究记录：[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md)。前序见 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
+最新研究记录：[053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)。前序见 [052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
 
 ## 使用约定
 
@@ -81,6 +81,7 @@
 | [050](./entries/050-eadro-sn-prior-gru-cross-dataset.md) | 2026-10-29 | Experiment / Model / Docs / Test | Eadro SN 先验 GRU 跨数据集最小闭环 | src/service/modeling/sn_adapter.py, scripts/run_sn_prior_gru.py, scripts/audit_sn_prior_gru.py, configs/service/ |
 | [051](./entries/051-prior-gru-ar-rbf-ablation.md) | 2026-12-06 | Experiment / Docs (PR #44) | AR / RBF 分别配对消融，均不替换原先验 GRU；归档选型、复验与失败诊断 | Service 先验 GRU、v3 配对评价、docs/research/service-20261019/ |
 | [052](./entries/052-prototype-memory-d4-gate.md) | 2026-12-07 | Experiment / Docs / Test | 原型记忆瓶颈 D4 前提检验：冻结规则 H0 成立但差值主要来自 case 构成，不实现模块，分支收尾 | Service 先验 GRU、scripts/service_protomem_d4.py、tests/test_service_protomem_d4.py、docs/research/service-prototype-memory-20261206/ |
+| [053](./entries/053-gaf-gpg-v3-negative.md) | 2026-12-09 | Experiment / Docs | GAF / GPG 的 v3 评估：三条新臂全部无增益，邻居选择与观测条件化均无可测收益；记录 5 个后续方向 | Service 先验 GRU、configs/service/tt_temporal_prior_gru_{gaf,gaf_const,gpg_h,gpg_c,gpg_random}_gpu_b_v1.json、docs/research/service-prior-module-20261207/ |
 
 ---
 
