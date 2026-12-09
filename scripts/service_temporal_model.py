@@ -31,6 +31,8 @@ from src.service.modeling.availability import fit_availability
 from src.service.modeling.config import content_hash
 from src.service.modeling.evaluation import annotate_calibration, calibrate, evaluate_run
 from src.service.modeling.temporal import (
+    VALUE_CORRECTION_MODELS,
+    VALUE_CORRECTION_SCHEMAS,
     _fit_indices,
     attach_neighbor_inputs,
     lag_features,
@@ -40,6 +42,15 @@ from src.service.modeling.temporal import (
     train_temporal,
 )
 from src.service.modeling.text_embeddings import build_frozen_text_embeddings
+
+ARCHITECTURE_SCHEMAS = {
+    "service-temporal-prior-service-bias-v1": "service_bias_gru",
+    "service-temporal-prior-short-long-v1": "short_long_gru",
+    "service-temporal-prior-grouped-v1": "grouped_gru",
+    "service-temporal-prior-gaf-v1": "gaf_gru",
+    "service-temporal-prior-gpg-v1": "gpg_gru",
+    **VALUE_CORRECTION_SCHEMAS,
+}
 
 
 def validate_temporal_config(config):
@@ -53,36 +64,28 @@ def validate_temporal_config(config):
         "isolation_forest",
         "quantiles",
     }
-    prior_enabled = isinstance(config, dict) and config.get("schema_version") in {
+    schema = config.get("schema_version") if isinstance(config, dict) else None
+    prior_enabled = schema in {
         "service-temporal-prior-v1",
         "service-temporal-prior-bert-v1",
         "service-temporal-prior-residual-v1",
-        "service-temporal-prior-service-bias-v1",
-        "service-temporal-prior-short-long-v1",
         "service-temporal-prior-multiscale-v1",
-        "service-temporal-prior-grouped-v1",
-        "service-temporal-prior-gaf-v1",
-        "service-temporal-prior-gpg-v1",
+        *ARCHITECTURE_SCHEMAS,
     }
-    bert_enabled = (
-        isinstance(config, dict)
-        and config.get("schema_version") == "service-temporal-prior-bert-v1"
-    )
+    bert_enabled = schema == "service-temporal-prior-bert-v1"
+    architecture = ARCHITECTURE_SCHEMAS.get(schema)
+    value_correction_enabled = architecture in VALUE_CORRECTION_MODELS
     if prior_enabled:
         expected_keys.add("availability_prior")
-    if (
-        isinstance(config, dict)
-        and config.get("schema_version") == "service-temporal-prior-multiscale-v1"
+    if schema == "service-temporal-prior-multiscale-v1" or (
+        value_correction_enabled and "feature_mode" in config
     ):
         expected_keys.add("feature_mode")
     if bert_enabled:
         expected_keys.add("text_embedding")
         if "text_control" in config:
             expected_keys.add("text_control")
-    residual_enabled = (
-        isinstance(config, dict)
-        and config.get("schema_version") == "service-temporal-prior-residual-v1"
-    )
+    residual_enabled = schema == "service-temporal-prior-residual-v1"
     training_keys = {
         "seed",
         "device",
@@ -96,17 +99,6 @@ def validate_temporal_config(config):
     }
     if residual_enabled:
         training_keys.add("value_prediction")
-    architecture = (
-        {
-            "service-temporal-prior-service-bias-v1": "service_bias_gru",
-            "service-temporal-prior-short-long-v1": "short_long_gru",
-            "service-temporal-prior-grouped-v1": "grouped_gru",
-            "service-temporal-prior-gaf-v1": "gaf_gru",
-            "service-temporal-prior-gpg-v1": "gpg_gru",
-        }.get(config.get("schema_version"))
-        if isinstance(config, dict)
-        else None
-    )
     if architecture:
         training_keys.add("architecture")
     if architecture == "gaf_gru":
@@ -121,19 +113,7 @@ def validate_temporal_config(config):
     ):
         raise ValueError("Incomplete or unknown temporal configuration keys")
     if (
-        config["schema_version"]
-        not in {
-            "service-temporal-predictor-v1",
-            "service-temporal-prior-v1",
-            "service-temporal-prior-bert-v1",
-            "service-temporal-prior-residual-v1",
-            "service-temporal-prior-service-bias-v1",
-            "service-temporal-prior-short-long-v1",
-            "service-temporal-prior-multiscale-v1",
-            "service-temporal-prior-grouped-v1",
-            "service-temporal-prior-gaf-v1",
-            "service-temporal-prior-gpg-v1",
-        }
+        (schema != "service-temporal-predictor-v1" and not prior_enabled)
         or (
             prior_enabled
             and config["availability_prior"]
@@ -143,6 +123,13 @@ def validate_temporal_config(config):
             ]
         )
         or config["context_windows"] not in {4, 8}
+        or (
+            value_correction_enabled
+            and (
+                config["availability_prior"]["source"] != "normal_fit_per_service"
+                or config.get("feature_mode", "base") != "base"
+            )
+        )
         or config.get("feature_mode", "base") not in {"base", "multiscale"}
         or config["window_ms"] != 15000
         or config["value_transform"] != "asinh_prepared_normal_fit_z"

@@ -1,0 +1,26 @@
+{
+  "spec_sha256": "a234cde8978b15f52c92e3a274a1fb6ec227840f4ef38fcc6de66537f19e3950",
+  "evaluation_version": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+  "bundle_manifest_sha256": "a27350fb2980f3798a366613d2a250473b4c9f4ac78645eaa1667ae0a853c430",
+  "acceptance_sha256": "0e0dac3642b460803b8a67e50b4a6ac4e35a259d6b46d8a3d58012351ee90d4b",
+  "seeds": [1, 2, 42],
+  "primary_counts": {"rows": 3141, "positive": 289, "negative": 2852},
+  "configs": {
+    "g": {
+      "filename": "tt_temporal_prior_gpu_b_v1.json",
+      "sha256": "8409b24628b1d2a4a060e8462cffe7ddcc385349baef9a743b3657fed431002a"
+    },
+    "ar": {
+      "filename": "tt_temporal_prior_gru_masked_ar_gpu_b_v1.json",
+      "sha256": "9a7d56ca86af4c37d0f2e59c7e9a302d03ad309bc5c151ddc197fa1afc184f1e"
+    },
+    "rbf": {
+      "filename": "tt_temporal_prior_gru_rbf_gpu_b_v1.json",
+      "sha256": "fc3076ceca498df36337e869196e68aae12d1a639124513f0e76080530dfb201"
+    },
+    "unordered": {
+      "filename": "tt_temporal_prior_gru_unordered_history_gpu_b_v1.json",
+      "sha256": "ad00e0d0676d0fe881750e730c723f5c8c20d84a20b729ce28af8affb03ec812"
+    }
+  }
+}

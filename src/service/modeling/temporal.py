@@ -432,6 +432,66 @@ def temporal_loss(prediction, logits, values, observed, availability):
     return value_loss + availability_loss, value_loss, availability_loss
 
 
+class MaskedARPredictor(TemporalPredictor):
+    """Add a per-field AR(4) correction in the same coordinates as the GRU prediction."""
+
+    architecture = "masked_ar_gru"
+
+    def __init__(self, hidden_dim=32):
+        super().__init__(28, hidden_dim)
+        self.lag_weights = nn.Parameter(torch.zeros(4, 12))
+
+    def _branch_history(self, context):
+        observed = (context[..., 12:24] > 0) & (context[..., -1:] > 0)
+        return context[..., :12].masked_fill(~observed, 0)
+
+    def forward(self, context, prior_logits=None, text_context=None):
+        if context.ndim != 3 or context.shape[1:] != (4, 28):
+            raise ValueError("History correction requires four 28-field history windows")
+        prediction, logits = super().forward(context, prior_logits, text_context)
+        history = self._branch_history(context)
+        return prediction + (history * self.lag_weights).sum(dim=1), logits
+
+
+class UnorderedHistoryPredictor(MaskedARPredictor):
+    """Remove lag order only from the added branch, not from the GRU input."""
+
+    architecture = "unordered_history_gru"
+
+    def _branch_history(self, context):
+        return super()._branch_history(context).sort(dim=1).values
+
+
+class RBFPredictor(TemporalPredictor):
+    """Correct each GRU value prediction with four fixed unit-width Gaussians."""
+
+    architecture = "rbf_gru"
+
+    def __init__(self, hidden_dim=32):
+        super().__init__(28, hidden_dim)
+        self.register_buffer("centers", torch.tensor([-1.5, -0.5, 0.5, 1.5]), persistent=False)
+        self.coefficients = nn.Parameter(torch.zeros(12, 4))
+
+    def forward(self, context, prior_logits=None, text_context=None):
+        if context.ndim != 3 or context.shape[1:] != (4, 28):
+            raise ValueError("RBF correction requires four 28-field history windows")
+        prediction, logits = super().forward(context, prior_logits, text_context)
+        distance = prediction.unsqueeze(-1) - self.centers
+        basis = torch.exp(-0.5 * distance.square())
+        return prediction + (basis * self.coefficients).sum(dim=-1), logits
+
+
+VALUE_CORRECTION_MODELS = {
+    model.architecture: model
+    for model in (MaskedARPredictor, RBFPredictor, UnorderedHistoryPredictor)
+}
+VALUE_CORRECTION_SCHEMAS = {
+    "service-temporal-prior-masked-ar-v1": "masked_ar_gru",
+    "service-temporal-prior-rbf-v1": "rbf_gru",
+    "service-temporal-prior-unordered-history-v1": "unordered_history_gru",
+}
+
+
 class ServiceConditionedPredictor(TemporalPredictor):
     def __init__(self, service_vocabulary, hidden_dim=32):
         super().__init__(hidden_dim=hidden_dim)
@@ -538,6 +598,15 @@ def build_temporal_model(
     inputs, settings, service_vocabulary=None, *, fit_indices=None, constant_condition=None
 ):
     architecture = settings.get("architecture", "shared_gru")
+    if architecture in VALUE_CORRECTION_MODELS:
+        if inputs["context"].shape[1:] != (4, 28) or inputs.get("text_embedding_dim", 0):
+            raise ValueError("Value correction requires four numeric history windows")
+        if (
+            settings["hidden_dim"] != 32
+            or settings.get("value_prediction", "absolute") != "absolute"
+        ):
+            raise ValueError("Value correction requires the absolute hidden32 GRU")
+        return VALUE_CORRECTION_MODELS[architecture](settings["hidden_dim"])
     if architecture == "service_bias_gru":
         if service_vocabulary is None:
             raise ValueError("Service-conditioned model requires a fit-only vocabulary")
@@ -596,7 +665,7 @@ def temporal_model_metadata(model):
     metadata = dict(
         architecture=(
             model.architecture
-            if isinstance(model, (GAFPredictor, GPGPredictor))
+            if isinstance(model, (GAFPredictor, GPGPredictor, MaskedARPredictor, RBFPredictor))
             else (
                 "service_bias_gru"
                 if isinstance(model, ServiceConditionedPredictor)
@@ -637,9 +706,28 @@ def temporal_model_metadata(model):
 
 
 def restore_temporal_model(checkpoint, inputs, device="cpu"):
-    settings = checkpoint.get("settings", checkpoint["config"]["training"])
+    config = checkpoint.get("config", {})
+    config_settings = config.get("training", {})
+    settings = checkpoint.get("settings", config_settings)
     metadata = checkpoint.get("architecture_metadata")
     architecture = settings.get("architecture", "shared_gru")
+    configured_architecture = config_settings.get("architecture", "shared_gru")
+    if (
+        config_settings
+        and (
+            architecture in VALUE_CORRECTION_MODELS
+            or configured_architecture in VALUE_CORRECTION_MODELS
+        )
+        and architecture != configured_architecture
+    ):
+        raise ValueError("Value correction checkpoint settings/config architecture mismatch")
+    schema = config.get("schema_version")
+    if (
+        schema is not None
+        and (schema in VALUE_CORRECTION_SCHEMAS or architecture in VALUE_CORRECTION_MODELS)
+        and VALUE_CORRECTION_SCHEMAS.get(schema) != architecture
+    ):
+        raise ValueError("Value correction checkpoint schema/architecture mismatch")
     if architecture != "shared_gru" and (
         metadata is None or metadata.get("architecture") != architecture
     ):

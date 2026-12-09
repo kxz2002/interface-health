@@ -26,6 +26,8 @@ from src.service.modeling.temporal import (
 )
 from src.service.modeling.temporal_tuning import prepare_inner
 
+PAIRED_ARCHITECTURES = ("masked_ar", "rbf", "unordered_history")
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -35,7 +37,16 @@ def main(argv=None):
     parser.add_argument("--residual-only", action="store_true")
     parser.add_argument(
         "--architecture",
-        choices=["service_bias", "short_long", "gaf", "gaf_const", "gpg_h", "gpg_c", "gpg_random"],
+        choices=[
+            "service_bias",
+            "short_long",
+            "gaf",
+            "gaf_const",
+            "gpg_h",
+            "gpg_c",
+            "gpg_random",
+            *PAIRED_ARCHITECTURES,
+        ],
     )
     args = parser.parse_args(argv)
     if args.output.exists():
@@ -53,6 +64,8 @@ def main(argv=None):
         paths = {
             args.architecture: f"configs/service/tt_temporal_prior_gru_{args.architecture}_gpu_b_v1.json"
         }
+        if args.architecture in PAIRED_ARCHITECTURES:
+            paths = {"baseline": "configs/service/tt_temporal_prior_gpu_b_v1.json", **paths}
     configs = {name: json.loads(Path(path).read_text()) for name, path in paths.items()}
     for config in configs.values():
         validate_temporal_config(config)
