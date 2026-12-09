@@ -60,3 +60,4 @@
 1. **T9 未产出的交付**：per-case v2 辅表、POOL/DNSFAIL 描述性分组。可从各 run 的 `evaluation/report.json` 与 `run/scores.parquet` 补算。
 2. **邻居线在论文中的定位**：本 entry 与 T2 构成"动机检查 → 对照消融 → 测试指标"的完整证据链，适合作为**负结果**章节，而不是方法贡献。若继续做邻居相关模块，需要先解释为什么 T2（+0.0091 nats，95% CI [+0.0037, +0.0158]）的弱信号值得投入。
 3. **门控为什么没起作用**仍未有机制解释。目前只知道"门开了（0.26）但收益为零"。如果要救这条线，需要先做门值与邻居信号强度、服务对之间的关联分析，而不是直接换结构。
+4. **后续架构方向已单独规划**：[architecture-plan.md](../../docs/research/service-flow-20261209/architecture-plan.md)——PAF（Prior–Autoregressive–Flow）、PAF-G（先验 GRU + 密度头）、SAC（Service-Aware Cascade），含预登记判据与开放问题；新分支按同目录 [launch-prompt.md](../../docs/research/service-flow-20261209/launch-prompt.md) 启动（先 brainstorming，再 spec/plan，再 subagent-driven）。
