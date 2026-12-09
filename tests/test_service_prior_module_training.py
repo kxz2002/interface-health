@@ -125,15 +125,19 @@ def test_legacy_training_and_scoring_unchanged_against_reference_from_head():
     settings = {**config["training"], "seed": 42, "device": "cpu", "epochs": 3}
     model, history = train_temporal(prepared, inputs, settings)
     reference = np.load(REFERENCE)
+    # 逐位相等在跨 CI runner 的 CPU 上不可靠：同一份代码在两次 run 之间出现过
+    # 7.5e-09 的差异（9/336 个参数），属于浮点归约顺序抖动，不是语义变化。
+    # 1e-5 相对容差仍能拦住任何真实的计算路径变化。
+    tolerance = dict(rtol=1e-5, atol=1e-6)
     for name, parameter in model.state_dict().items():
-        np.testing.assert_array_equal(parameter.numpy(), reference[f"param/{name}"])
-    np.testing.assert_array_equal([r["mean_loss"] for r in history], reference["loss"])
+        np.testing.assert_allclose(parameter.numpy(), reference[f"param/{name}"], **tolerance)
+    np.testing.assert_allclose([r["mean_loss"] for r in history], reference["loss"], **tolerance)
     assert all("diagnostics" not in record for record in history)
     scores = score_temporal(model, inputs, sorted(prepared.sample_ids))
-    np.testing.assert_array_equal(scores.score.to_numpy(), reference["score"])
-    np.testing.assert_array_equal(scores.value_loss.to_numpy(), reference["value_loss"])
-    np.testing.assert_array_equal(
-        scores.availability_loss.to_numpy(), reference["availability_loss"]
+    np.testing.assert_allclose(scores.score.to_numpy(), reference["score"], **tolerance)
+    np.testing.assert_allclose(scores.value_loss.to_numpy(), reference["value_loss"], **tolerance)
+    np.testing.assert_allclose(
+        scores.availability_loss.to_numpy(), reference["availability_loss"], **tolerance
     )
 
 
