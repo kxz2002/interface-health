@@ -1,0 +1,497 @@
+{
+  "dataset": "selected17 data/tt_service_20261017_004546",
+  "details": {
+    "ts-assurance-service": [
+      {
+        "common_windows": 423,
+        "service": "ts-basic-service"
+      },
+      {
+        "common_windows": 423,
+        "service": "ts-price-service"
+      },
+      {
+        "common_windows": 423,
+        "service": "ts-security-service"
+      }
+    ],
+    "ts-auth-service": [
+      {
+        "common_windows": 353,
+        "service": "ts-config-service"
+      },
+      {
+        "common_windows": 353,
+        "service": "ts-contacts-service"
+      },
+      {
+        "common_windows": 353,
+        "service": "ts-gateway-service"
+      }
+    ],
+    "ts-basic-service": [
+      {
+        "common_windows": 349,
+        "service": "ts-execute-service"
+      },
+      {
+        "common_windows": 342,
+        "service": "ts-preserve-other-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-station-service"
+      }
+    ],
+    "ts-cancel-service": [
+      {
+        "common_windows": 350,
+        "service": "ts-gateway-service"
+      },
+      {
+        "common_windows": 284,
+        "service": "ts-notification-service"
+      },
+      {
+        "common_windows": 350,
+        "service": "ts-user-service"
+      }
+    ],
+    "ts-config-service": [
+      {
+        "common_windows": 350,
+        "service": "ts-cancel-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-station-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-travel-service"
+      }
+    ],
+    "ts-contacts-service": [
+      {
+        "common_windows": 349,
+        "service": "ts-execute-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 354,
+        "service": "ts-rebook-service"
+      }
+    ],
+    "ts-execute-service": [
+      {
+        "common_windows": 349,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 349,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 349,
+        "service": "ts-travel2-service"
+      }
+    ],
+    "ts-gateway-service": [
+      {
+        "common_windows": 345,
+        "service": "ts-notification-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-seat-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-travel-service"
+      }
+    ],
+    "ts-inside-payment-service": [
+      {
+        "common_windows": 424,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 342,
+        "service": "ts-preserve-other-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-station-service"
+      }
+    ],
+    "ts-notification-service": [
+      {
+        "common_windows": 345,
+        "service": "ts-gateway-service"
+      },
+      {
+        "common_windows": 345,
+        "service": "ts-preserve-service"
+      },
+      {
+        "common_windows": 281,
+        "service": "ts-rebook-service"
+      }
+    ],
+    "ts-order-other-service": [
+      {
+        "common_windows": 350,
+        "service": "ts-cancel-service"
+      },
+      {
+        "common_windows": 342,
+        "service": "ts-preserve-other-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-travel-service"
+      }
+    ],
+    "ts-order-service": [
+      {
+        "common_windows": 423,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-route-service"
+      }
+    ],
+    "ts-payment-service": [
+      {
+        "common_windows": 342,
+        "service": "ts-preserve-other-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-preserve-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-station-service"
+      }
+    ],
+    "ts-preserve-other-service": [
+      {
+        "common_windows": 342,
+        "service": "ts-config-service"
+      },
+      {
+        "common_windows": 342,
+        "service": "ts-gateway-service"
+      },
+      {
+        "common_windows": 342,
+        "service": "ts-station-service"
+      }
+    ],
+    "ts-preserve-service": [
+      {
+        "common_windows": 350,
+        "service": "ts-cancel-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-config-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-travel2-service"
+      }
+    ],
+    "ts-price-service": [
+      {
+        "common_windows": 423,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-gateway-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-payment-service"
+      }
+    ],
+    "ts-rebook-service": [
+      {
+        "common_windows": 292,
+        "service": "ts-execute-service"
+      },
+      {
+        "common_windows": 354,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 290,
+        "service": "ts-preserve-other-service"
+      }
+    ],
+    "ts-route-service": [
+      {
+        "common_windows": 424,
+        "service": "ts-basic-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-gateway-service"
+      },
+      {
+        "common_windows": 354,
+        "service": "ts-rebook-service"
+      }
+    ],
+    "ts-seat-service": [
+      {
+        "common_windows": 424,
+        "service": "ts-config-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-inside-payment-service"
+      },
+      {
+        "common_windows": 342,
+        "service": "ts-preserve-other-service"
+      }
+    ],
+    "ts-security-service": [
+      {
+        "common_windows": 345,
+        "service": "ts-notification-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-order-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-price-service"
+      }
+    ],
+    "ts-station-service": [
+      {
+        "common_windows": 424,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 354,
+        "service": "ts-rebook-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-travel-service"
+      }
+    ],
+    "ts-train-service": [
+      {
+        "common_windows": 424,
+        "service": "ts-contacts-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-travel-service"
+      }
+    ],
+    "ts-travel-service": [
+      {
+        "common_windows": 424,
+        "service": "ts-payment-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-route-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-user-service"
+      }
+    ],
+    "ts-travel2-service": [
+      {
+        "common_windows": 345,
+        "service": "ts-notification-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-preserve-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-train-service"
+      }
+    ],
+    "ts-user-service": [
+      {
+        "common_windows": 423,
+        "service": "ts-assurance-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-order-other-service"
+      },
+      {
+        "common_windows": 424,
+        "service": "ts-preserve-service"
+      }
+    ]
+  },
+  "estimation_scope": "fit Normal windows only",
+  "fit_cases": [
+    "Normal_20261017T020706Z_95064d21e8204018",
+    "Normal_20261017T110632Z_4c14d1c71d664ca9",
+    "Normal_20261017T115148Z_cc9a6da5e99a4263",
+    "Normal_20261018T030819Z_9adec05d73684fb6"
+  ],
+  "fit_ids_count": 10148,
+  "fit_ids_sha256": "7eb98b2ff6559b11162bbf9c56fd683fe811cc9115e6f6a90770ca60d900f098",
+  "m": 3,
+  "min_common_windows": 200,
+  "neighbors": {
+    "ts-assurance-service": [
+      "ts-basic-service",
+      "ts-price-service",
+      "ts-security-service"
+    ],
+    "ts-auth-service": [
+      "ts-config-service",
+      "ts-contacts-service",
+      "ts-gateway-service"
+    ],
+    "ts-basic-service": [
+      "ts-execute-service",
+      "ts-preserve-other-service",
+      "ts-station-service"
+    ],
+    "ts-cancel-service": [
+      "ts-gateway-service",
+      "ts-notification-service",
+      "ts-user-service"
+    ],
+    "ts-config-service": [
+      "ts-cancel-service",
+      "ts-station-service",
+      "ts-travel-service"
+    ],
+    "ts-contacts-service": [
+      "ts-execute-service",
+      "ts-order-service",
+      "ts-rebook-service"
+    ],
+    "ts-execute-service": [
+      "ts-payment-service",
+      "ts-seat-service",
+      "ts-travel2-service"
+    ],
+    "ts-gateway-service": [
+      "ts-notification-service",
+      "ts-seat-service",
+      "ts-travel-service"
+    ],
+    "ts-inside-payment-service": [
+      "ts-payment-service",
+      "ts-preserve-other-service",
+      "ts-station-service"
+    ],
+    "ts-notification-service": [
+      "ts-gateway-service",
+      "ts-preserve-service",
+      "ts-rebook-service"
+    ],
+    "ts-order-other-service": [
+      "ts-cancel-service",
+      "ts-preserve-other-service",
+      "ts-travel-service"
+    ],
+    "ts-order-service": [
+      "ts-assurance-service",
+      "ts-payment-service",
+      "ts-route-service"
+    ],
+    "ts-payment-service": [
+      "ts-preserve-other-service",
+      "ts-preserve-service",
+      "ts-station-service"
+    ],
+    "ts-preserve-other-service": [
+      "ts-config-service",
+      "ts-gateway-service",
+      "ts-station-service"
+    ],
+    "ts-preserve-service": [
+      "ts-cancel-service",
+      "ts-config-service",
+      "ts-travel2-service"
+    ],
+    "ts-price-service": [
+      "ts-assurance-service",
+      "ts-gateway-service",
+      "ts-payment-service"
+    ],
+    "ts-rebook-service": [
+      "ts-execute-service",
+      "ts-payment-service",
+      "ts-preserve-other-service"
+    ],
+    "ts-route-service": [
+      "ts-basic-service",
+      "ts-gateway-service",
+      "ts-rebook-service"
+    ],
+    "ts-seat-service": [
+      "ts-config-service",
+      "ts-inside-payment-service",
+      "ts-preserve-other-service"
+    ],
+    "ts-security-service": [
+      "ts-notification-service",
+      "ts-order-service",
+      "ts-price-service"
+    ],
+    "ts-station-service": [
+      "ts-payment-service",
+      "ts-rebook-service",
+      "ts-travel-service"
+    ],
+    "ts-train-service": [
+      "ts-contacts-service",
+      "ts-payment-service",
+      "ts-travel-service"
+    ],
+    "ts-travel-service": [
+      "ts-payment-service",
+      "ts-route-service",
+      "ts-user-service"
+    ],
+    "ts-travel2-service": [
+      "ts-notification-service",
+      "ts-preserve-service",
+      "ts-train-service"
+    ],
+    "ts-user-service": [
+      "ts-assurance-service",
+      "ts-order-other-service",
+      "ts-preserve-service"
+    ]
+  },
+  "pattern_definition": "8-state resource*4+execution*2+log",
+  "schema_version": "service-gpg-neighbors-v1",
+  "seed": 0,
+  "selection": "uniform without replacement, per-target rng seeded by [seed, crc32(target)]"
+}
