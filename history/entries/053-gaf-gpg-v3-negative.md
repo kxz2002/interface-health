@@ -56,6 +56,7 @@
 
 ### 其他
 
-1. **T9 未产出的交付**：per-case v2 辅表、POOL/DNSFAIL 描述性分组、留一 Case 稳定性表。可从各 run 的 `evaluation/report.json` 与 `run/scores.parquet` 补算。
+0. **P0 误差分析已完成**（[p0-error-analysis.md](../../docs/research/service-prior-module-20261207/p0-error-analysis.md)）：任务实际由 3 个 case 决定——1 个 Normal（全部负例）、CPU 与 DISKIO 两个资源压力 case（占几乎全部漏报，A0 seed1 的 38 个漏报中 37 个来自这两个）。DISKIO 召回 0.11，而 prepared 的 8 个数值特征里**没有磁盘 I/O 字段**；pooled AP 的留一 case 显示去掉 TRANSACTION 后 AP 掉 0.158。结论是瓶颈在特征覆盖与测试集构成，不在架构。后续 P1：查磁盘特征可得性、Normal 轮换（R 阶段）、seed 排序诊断（六臂在两个 hard case 上同步出现 seed 1>2>42）。
+1. **T9 未产出的交付**：per-case v2 辅表、POOL/DNSFAIL 描述性分组。可从各 run 的 `evaluation/report.json` 与 `run/scores.parquet` 补算。
 2. **邻居线在论文中的定位**：本 entry 与 T2 构成"动机检查 → 对照消融 → 测试指标"的完整证据链，适合作为**负结果**章节，而不是方法贡献。若继续做邻居相关模块，需要先解释为什么 T2（+0.0091 nats，95% CI [+0.0037, +0.0158]）的弱信号值得投入。
 3. **门控为什么没起作用**仍未有机制解释。目前只知道"门开了（0.26）但收益为零"。如果要救这条线，需要先做门值与邻居信号强度、服务对之间的关联分析，而不是直接换结构。

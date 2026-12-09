@@ -99,7 +99,7 @@ gpg_c 在这里「更好」，但 T9 的测试指标没有任何对应。**Norma
 - **差值量级小于噪声。** 所有 |dAP| ≤ 0.016 < A0 的 seed 间标准差；不应把它读成「模型变差了」。
 - **未产出的 T9 交付项**：per-case v2 辅表、POOL/DNSFAIL 描述性分组、留一 Case 稳定性表。
   - per-case v2 与 POOL/DNSFAIL 需要按 profile 重新复评；主表已全负，未追加计算。
-  - 留一 Case 稳定性可从各 run 的 `evaluation/report.json` 与 `run/scores.parquet` 重算，尚未做。
+  - 留一 Case 稳定性已由后续的 [P0 误差分析](./p0-error-analysis.md) 覆盖；逐 case 与留一 case 数字见该文档。
 - **C2 的协议扩展性质**意味着它的任何「看起来更好」都不能用来支持主臂。
 
 ## 产物
