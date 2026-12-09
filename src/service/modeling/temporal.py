@@ -14,6 +14,7 @@ from src.utils.seed import set_seed
 
 from .availability import availability_prior_logits
 from .neighbors import load_neighbors, neighbor_inputs, neighbors_sha256
+from .paf import PAF_MODELS, _PafBase, verify_paf_metadata
 from .training import EXECUTION, RESOURCE
 
 LOGGER = logging.getLogger(__name__)
@@ -651,6 +652,12 @@ def build_temporal_model(
             inputs.get("text_embedding_dim", 0),
             value_prediction=settings.get("value_prediction", "absolute"),
         )
+    if architecture in PAF_MODELS:
+        if inputs["context"].shape[1:] != (4, 28) or inputs.get("text_embedding_dim", 0):
+            raise ValueError("PAF requires four numeric history windows without text")
+        if settings["hidden_dim"] != 32:
+            raise ValueError("PAF requires hidden_dim 32")
+        return PAF_MODELS[architecture]()
     if architecture != "shared_gru":
         raise ValueError("Unsupported temporal architecture")
     return TemporalPredictor(
@@ -665,7 +672,9 @@ def temporal_model_metadata(model):
     metadata = dict(
         architecture=(
             model.architecture
-            if isinstance(model, (GAFPredictor, GPGPredictor, MaskedARPredictor, RBFPredictor))
+            if isinstance(
+                model, (GAFPredictor, GPGPredictor, MaskedARPredictor, RBFPredictor, _PafBase)
+            )
             else (
                 "service_bias_gru"
                 if isinstance(model, ServiceConditionedPredictor)
@@ -700,7 +709,7 @@ def temporal_model_metadata(model):
             if model.condition_mode == "constant"
             else None
         )
-    elif isinstance(model, GPGPredictor):
+    elif isinstance(model, (GPGPredictor, _PafBase)):
         metadata.update(model.architecture_metadata())
     return metadata
 
@@ -748,6 +757,8 @@ def restore_temporal_model(checkpoint, inputs, device="cpu"):
     ).to(device)
     if isinstance(model, GPGPredictor):
         verify_gpg_metadata(model, metadata)
+    if isinstance(model, _PafBase):
+        verify_paf_metadata(model, metadata)
     model.load_state_dict(checkpoint["model_state"])
     if isinstance(model, GAFPredictor) and model.condition_mode == "constant":
         stored = torch.as_tensor(metadata["constant_condition"], dtype=torch.float32)
@@ -756,7 +767,19 @@ def restore_temporal_model(checkpoint, inputs, device="cpu"):
     return model
 
 
+def _paf_components(model, tensors):
+    return model(
+        tensors["context"],
+        tensors["prior_logits"],
+        tensors["values"],
+        tensors["observed"],
+        tensors["availability"],
+    )
+
+
 def _model_forward(model, inputs, tensors, selected):
+    if isinstance(model, _PafBase):
+        return _paf_components(model, tensors)
     extra = {}
     if isinstance(model, GPGPredictor):
         if "neighbor_features" not in tensors:
@@ -836,8 +859,13 @@ def modulation_diagnostics(model, tensors, batch_size=1024):
     return {}
 
 
-def train_temporal(prepared, inputs, settings, progress=None):
+def train_temporal(prepared, inputs, settings, progress=None, validation_ids=None):
     indices = _fit_indices(prepared, inputs)
+    if validation_ids is not None:
+        # G1 的验证集必须与拟合集不相交，否则逐 epoch 验证 NLL 不再能反映泛化。
+        overlap = set(validation_ids) & set(prepared.lists.fit)
+        if not validation_ids or overlap:
+            raise ValueError("Validation IDs must be nonempty and disjoint from fit IDs")
     set_seed(settings["seed"])
     device = torch.device(settings["device"])
     vocabulary = sorted(set(inputs["identity"].iloc[indices].canonical_service_id.astype(str)))
@@ -864,17 +892,19 @@ def train_temporal(prepared, inputs, settings, progress=None):
         for start in range(0, len(order), settings["batch_size"]):
             selected = order[start : start + settings["batch_size"]]
             batch = {name: tensor[selected] for name, tensor in tensors.items()}
-            prediction, logits = _model_forward(
-                model, inputs, batch, indices[selected.cpu().numpy()]
-            )
-            loss, _, _ = temporal_loss(
-                prediction,
-                logits,
-                tensors["values"][selected],
-                tensors["observed"][selected],
-                tensors["availability"][selected],
-            )
-            loss = loss.mean()
+            output = _model_forward(model, inputs, batch, indices[selected.cpu().numpy()])
+            if isinstance(model, _PafBase):
+                loss = output["score"].mean()
+            else:
+                prediction, logits = output
+                loss, _, _ = temporal_loss(
+                    prediction,
+                    logits,
+                    tensors["values"][selected],
+                    tensors["observed"][selected],
+                    tensors["availability"][selected],
+                )
+                loss = loss.mean()
             if not torch.isfinite(loss):
                 raise ValueError("Nonfinite temporal training loss")
             optimizer.zero_grad(set_to_none=True)
@@ -889,6 +919,10 @@ def train_temporal(prepared, inputs, settings, progress=None):
             mean_loss=total / len(indices),
             elapsed_seconds=time.perf_counter() - started,
         )
+        if validation_ids is not None:
+            record["validation_nll"] = float(
+                score_temporal(model, inputs, validation_ids).score.mean()
+            )
         if isinstance(model, (GAFPredictor, GPGPredictor)):
             record["diagnostics"] = modulation_diagnostics(model, tensors)
         history.append(record)
@@ -926,16 +960,34 @@ def score_temporal(model, inputs, ids, batch_size=256):
                 tensors["neighbor_features"] = torch.as_tensor(
                     inputs["neighbor_features"][selected], device=device
                 )
-            prediction, logits = _model_forward(model, inputs, tensors, selected)
-            components = temporal_loss(
-                prediction, logits, tensors["values"], tensors["observed"], tensors["availability"]
-            )
+            output = _model_forward(model, inputs, tensors, selected)
+            if isinstance(model, _PafBase):
+                components = [
+                    output["score"],
+                    output["nll_numeric"],
+                    output["nll_binary"],
+                    output["nll_binary"],
+                    output["nll_numeric"],
+                ]
+            else:
+                prediction, logits = output
+                components = temporal_loss(
+                    prediction,
+                    logits,
+                    tensors["values"],
+                    tensors["observed"],
+                    tensors["availability"],
+                )
             rows.extend(torch.stack(components, dim=1).cpu().tolist())
-    scores = np.asarray(rows, dtype=float).reshape(-1, 3)
+    width = 5 if isinstance(model, _PafBase) else 3
+    scores = np.asarray(rows, dtype=float).reshape(-1, width)
     if not np.isfinite(scores).all():
         raise ValueError("Nonfinite temporal scores")
     frame = inputs["identity"].set_index("sample_id").loc[ids].reset_index()
-    frame[["score", "value_loss", "availability_loss"]] = scores
+    names = ["score", "value_loss", "availability_loss"]
+    if width == 5:
+        names += ["nll_binary", "nll_numeric"]
+    frame[names] = scores
     if isinstance(model, ServiceConditionedPredictor):
         frame["service_conditioning_known"] = frame.canonical_service_id.astype(str).isin(
             model.service_vocabulary
