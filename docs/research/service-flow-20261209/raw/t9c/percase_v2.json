@@ -1,0 +1,706 @@
+{
+ "bundle": "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v5-per-case-expanded-normal-20261028-c/labels",
+ "evaluation_version": "tt_per_case_balanced_v2_pool_dns_excluded",
+ "eligible_windows": 1488,
+ "eligible_positive": 167,
+ "eligible_negative": 1321,
+ "prevalence": 0.11223118279569892,
+ "runs": {
+  "a0-1": {
+   "run_id": "paf-a0-seed1-20261209-a",
+   "q99": 2.2451974773406986,
+   "scored_windows": 1421,
+   "unscored_windows": 67,
+   "positive": 151,
+   "negative": 1270,
+   "prevalence": 0.10626319493314568,
+   "pooled_ap": 0.8380839030633849,
+   "pooled_auroc": 0.9821192052980133,
+   "per_case": {
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 77,
+     "scored_positive": 39,
+     "tp": 29,
+     "fn": 10,
+     "fp": 2,
+     "recall": 0.7435897435897436,
+     "auroc": 0.9554655870445344,
+     "ap": 0.8949841738852623
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+     "eligible_windows": 76,
+     "eligible_positive": 38,
+     "scored_windows": 74,
+     "scored_positive": 38,
+     "tp": 11,
+     "fn": 27,
+     "fp": 1,
+     "recall": 0.2894736842105263,
+     "auroc": 0.9714912280701754,
+     "ap": 0.9137394207027539
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 71,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 2,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 72,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 4,
+     "recall": 1.0,
+     "auroc": 0.9736842105263158,
+     "ap": 0.9074476053230335
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+     "eligible_windows": 6,
+     "eligible_positive": 3,
+     "scored_windows": 4,
+     "scored_positive": 1,
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+     "eligible_windows": 10,
+     "eligible_positive": 5,
+     "scored_windows": 8,
+     "scored_positive": 3,
+     "tp": 3,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+     "eligible_windows": 8,
+     "eligible_positive": 4,
+     "scored_windows": 6,
+     "scored_positive": 2,
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Normal_20261018T153211Z_e448a74ed7104ebd": {
+     "eligible_windows": 1154,
+     "eligible_positive": 0,
+     "scored_windows": 1109,
+     "scored_positive": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 15,
+     "recall": null,
+     "auroc": NaN,
+     "ap": NaN
+    }
+   }
+  },
+  "a0-2": {
+   "run_id": "paf-a0-seed2-20261209-a",
+   "q99": 2.227993230819702,
+   "scored_windows": 1421,
+   "unscored_windows": 67,
+   "positive": 151,
+   "negative": 1270,
+   "prevalence": 0.10626319493314568,
+   "pooled_ap": 0.8166609482069628,
+   "pooled_auroc": 0.9792094696772176,
+   "per_case": {
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 77,
+     "scored_positive": 39,
+     "tp": 14,
+     "fn": 25,
+     "fp": 2,
+     "recall": 0.358974358974359,
+     "auroc": 0.951417004048583,
+     "ap": 0.8855324953838245
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+     "eligible_windows": 76,
+     "eligible_positive": 38,
+     "scored_windows": 74,
+     "scored_positive": 38,
+     "tp": 1,
+     "fn": 37,
+     "fp": 1,
+     "recall": 0.02631578947368421,
+     "auroc": 0.9692982456140351,
+     "ap": 0.91184850117029
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 71,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 3,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 72,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 3,
+     "recall": 1.0,
+     "auroc": 0.9659442724458204,
+     "ap": 0.8992864642330638
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+     "eligible_windows": 6,
+     "eligible_positive": 3,
+     "scored_windows": 4,
+     "scored_positive": 1,
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+     "eligible_windows": 10,
+     "eligible_positive": 5,
+     "scored_windows": 8,
+     "scored_positive": 3,
+     "tp": 3,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+     "eligible_windows": 8,
+     "eligible_positive": 4,
+     "scored_windows": 6,
+     "scored_positive": 2,
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Normal_20261018T153211Z_e448a74ed7104ebd": {
+     "eligible_windows": 1154,
+     "eligible_positive": 0,
+     "scored_windows": 1109,
+     "scored_positive": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 18,
+     "recall": null,
+     "auroc": NaN,
+     "ap": NaN
+    }
+   }
+  },
+  "a0-42": {
+   "run_id": "paf-a0-seed42-20261209-a",
+   "q99": 2.2261173725128174,
+   "scored_windows": 1421,
+   "unscored_windows": 67,
+   "positive": 151,
+   "negative": 1270,
+   "prevalence": 0.10626319493314568,
+   "pooled_ap": 0.7861633417833592,
+   "pooled_auroc": 0.9743390519893622,
+   "per_case": {
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 77,
+     "scored_positive": 39,
+     "tp": 7,
+     "fn": 32,
+     "fp": 2,
+     "recall": 0.1794871794871795,
+     "auroc": 0.946693657219973,
+     "ap": 0.8663586129335521
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+     "eligible_windows": 76,
+     "eligible_positive": 38,
+     "scored_windows": 74,
+     "scored_positive": 38,
+     "tp": 1,
+     "fn": 37,
+     "fp": 1,
+     "recall": 0.02631578947368421,
+     "auroc": 0.9510233918128655,
+     "ap": 0.8931980475383934
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 71,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 2,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 72,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 3,
+     "recall": 1.0,
+     "auroc": 0.9690402476780186,
+     "ap": 0.902687532483376
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+     "eligible_windows": 6,
+     "eligible_positive": 3,
+     "scored_windows": 4,
+     "scored_positive": 1,
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+     "eligible_windows": 10,
+     "eligible_positive": 5,
+     "scored_windows": 8,
+     "scored_positive": 3,
+     "tp": 3,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+     "eligible_windows": 8,
+     "eligible_positive": 4,
+     "scored_windows": 6,
+     "scored_positive": 2,
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Normal_20261018T153211Z_e448a74ed7104ebd": {
+     "eligible_windows": 1154,
+     "eligible_positive": 0,
+     "scored_windows": 1109,
+     "scored_positive": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 23,
+     "recall": null,
+     "auroc": NaN,
+     "ap": NaN
+    }
+   }
+  },
+  "opl-1": {
+   "run_id": "opl-opl-seed1-20261210-a",
+   "q99": 3.094349956512453,
+   "scored_windows": 1421,
+   "unscored_windows": 67,
+   "positive": 151,
+   "negative": 1270,
+   "prevalence": 0.10626319493314568,
+   "pooled_ap": 0.7410667066272848,
+   "pooled_auroc": 0.969155759503572,
+   "per_case": {
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 77,
+     "scored_positive": 39,
+     "tp": 0,
+     "fn": 39,
+     "fp": 2,
+     "recall": 0.0,
+     "auroc": 0.9460188933873144,
+     "ap": 0.8550849902305476
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+     "eligible_windows": 76,
+     "eligible_positive": 38,
+     "scored_windows": 74,
+     "scored_positive": 38,
+     "tp": 0,
+     "fn": 38,
+     "fp": 1,
+     "recall": 0.0,
+     "auroc": 0.9210526315789473,
+     "ap": 0.8292460876811211
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 71,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 2,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 72,
+     "scored_positive": 34,
+     "tp": 33,
+     "fn": 6,
+     "fp": 3,
+     "recall": 0.9705882352941176,
+     "auroc": 0.9256965944272446,
+     "ap": 0.8096989746487886
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+     "eligible_windows": 6,
+     "eligible_positive": 3,
+     "scored_windows": 4,
+     "scored_positive": 1,
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+     "eligible_windows": 10,
+     "eligible_positive": 5,
+     "scored_windows": 8,
+     "scored_positive": 3,
+     "tp": 3,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+     "eligible_windows": 8,
+     "eligible_positive": 4,
+     "scored_windows": 6,
+     "scored_positive": 2,
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Normal_20261018T153211Z_e448a74ed7104ebd": {
+     "eligible_windows": 1154,
+     "eligible_positive": 0,
+     "scored_windows": 1109,
+     "scored_positive": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 18,
+     "recall": null,
+     "auroc": NaN,
+     "ap": NaN
+    }
+   }
+  },
+  "opl-2": {
+   "run_id": "opl-opl-seed2-20261210-a",
+   "q99": 3.0769655895233186,
+   "scored_windows": 1421,
+   "unscored_windows": 67,
+   "positive": 151,
+   "negative": 1270,
+   "prevalence": 0.10626319493314568,
+   "pooled_ap": 0.797850085467553,
+   "pooled_auroc": 0.9814778119622465,
+   "per_case": {
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 77,
+     "scored_positive": 39,
+     "tp": 25,
+     "fn": 14,
+     "fp": 2,
+     "recall": 0.6410256410256411,
+     "auroc": 0.9541160593792173,
+     "ap": 0.9098406907179555
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+     "eligible_windows": 76,
+     "eligible_positive": 38,
+     "scored_windows": 74,
+     "scored_positive": 38,
+     "tp": 1,
+     "fn": 37,
+     "fp": 1,
+     "recall": 0.02631578947368421,
+     "auroc": 0.9692982456140351,
+     "ap": 0.9117171288605175
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 71,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 2,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 72,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 3,
+     "recall": 1.0,
+     "auroc": 0.9256965944272446,
+     "ap": 0.8119748850129342
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+     "eligible_windows": 6,
+     "eligible_positive": 3,
+     "scored_windows": 4,
+     "scored_positive": 1,
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+     "eligible_windows": 10,
+     "eligible_positive": 5,
+     "scored_windows": 8,
+     "scored_positive": 3,
+     "tp": 3,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+     "eligible_windows": 8,
+     "eligible_positive": 4,
+     "scored_windows": 6,
+     "scored_positive": 2,
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Normal_20261018T153211Z_e448a74ed7104ebd": {
+     "eligible_windows": 1154,
+     "eligible_positive": 0,
+     "scored_windows": 1109,
+     "scored_positive": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 18,
+     "recall": null,
+     "auroc": NaN,
+     "ap": NaN
+    }
+   }
+  },
+  "opl-42": {
+   "run_id": "opl-opl-seed42-20261210-a",
+   "q99": 3.073280162811283,
+   "scored_windows": 1421,
+   "unscored_windows": 67,
+   "positive": 151,
+   "negative": 1270,
+   "prevalence": 0.10626319493314568,
+   "pooled_ap": 0.7268181958136536,
+   "pooled_auroc": 0.9723262241226469,
+   "per_case": {
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 77,
+     "scored_positive": 39,
+     "tp": 2,
+     "fn": 37,
+     "fp": 2,
+     "recall": 0.05128205128205128,
+     "auroc": 0.9473684210526316,
+     "ap": 0.8562598316492914
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+     "eligible_windows": 76,
+     "eligible_positive": 38,
+     "scored_windows": 74,
+     "scored_positive": 38,
+     "tp": 0,
+     "fn": 38,
+     "fp": 1,
+     "recall": 0.0,
+     "auroc": 0.9612573099415205,
+     "ap": 0.904069149673577
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 71,
+     "scored_positive": 34,
+     "tp": 34,
+     "fn": 5,
+     "fp": 2,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+     "eligible_windows": 78,
+     "eligible_positive": 39,
+     "scored_windows": 72,
+     "scored_positive": 34,
+     "tp": 32,
+     "fn": 7,
+     "fp": 3,
+     "recall": 0.9411764705882353,
+     "auroc": 0.923374613003096,
+     "ap": 0.801330627309853
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+     "eligible_windows": 6,
+     "eligible_positive": 3,
+     "scored_windows": 4,
+     "scored_positive": 1,
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+     "eligible_windows": 10,
+     "eligible_positive": 5,
+     "scored_windows": 8,
+     "scored_positive": 3,
+     "tp": 3,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+     "eligible_windows": 8,
+     "eligible_positive": 4,
+     "scored_windows": 6,
+     "scored_positive": 2,
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "recall": 1.0,
+     "auroc": 1.0,
+     "ap": 1.0
+    },
+    "Normal_20261018T153211Z_e448a74ed7104ebd": {
+     "eligible_windows": 1154,
+     "eligible_positive": 0,
+     "scored_windows": 1109,
+     "scored_positive": 0,
+     "tp": 0,
+     "fn": 0,
+     "fp": 20,
+     "recall": null,
+     "auroc": NaN,
+     "ap": NaN
+    }
+   }
+  }
+ },
+ "aggregate": {
+  "a0": {
+   "pooled_ap": {
+    "per_seed": [
+     0.8380839030633849,
+     0.8166609482069628,
+     0.7861633417833592
+    ],
+    "mean": 0.8136360643512356,
+    "stdev": 0.026092117826341802
+   },
+   "pooled_auroc": {
+    "per_seed": [
+     0.9821192052980133,
+     0.9792094696772176,
+     0.9743390519893622
+    ],
+    "mean": 0.9785559089881977,
+    "stdev": 0.003931037084180562
+   }
+  },
+  "opl": {
+   "pooled_ap": {
+    "per_seed": [
+     0.7410667066272848,
+     0.797850085467553,
+     0.7268181958136536
+    ],
+    "mean": 0.755244995969497,
+    "stdev": 0.03757858769904151
+   },
+   "pooled_auroc": {
+    "per_seed": [
+     0.969155759503572,
+     0.9814778119622465,
+     0.9723262241226469
+    ],
+    "mean": 0.9743199318628218,
+    "stdev": 0.00639839019703443
+   }
+  }
+ }
+}

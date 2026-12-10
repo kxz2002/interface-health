@@ -1,0 +1,13 @@
+run,pair,spearman_all,spearman_normal
+a0-1,value_loss__vs__availability_loss,0.23131118462080105,0.2704753666328384
+a0-2,value_loss__vs__availability_loss,0.21405881067789673,0.2644134441986685
+a0-42,value_loss__vs__availability_loss,0.2213457050665233,0.2736425276860347
+opl-1,value_loss__vs__availability_loss,0.21503866383442635,0.253721536375762
+opl-1,value_loss__vs__mask_loss,0.4369703124277932,0.3220837224403204
+opl-1,availability_loss__vs__mask_loss,0.7690379000300686,0.9031493979465386
+opl-2,value_loss__vs__availability_loss,0.1899823175691171,0.21509621735511747
+opl-2,value_loss__vs__mask_loss,0.41128726938409177,0.2746323261334651
+opl-2,availability_loss__vs__mask_loss,0.7844067031388026,0.9261826475284298
+opl-42,value_loss__vs__availability_loss,0.20930657998716995,0.2551832930610544
+opl-42,value_loss__vs__mask_loss,0.41201700566956706,0.3114334669312716
+opl-42,availability_loss__vs__mask_loss,0.8061144114032954,0.943403755050289
