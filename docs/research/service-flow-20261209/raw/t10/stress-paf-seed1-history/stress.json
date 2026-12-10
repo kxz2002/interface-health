@@ -1,0 +1,134 @@
+{
+  "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/paf-7419d1e/outputs/service/paf-paf-seed1-20261209-a/run/model.pt",
+  "fractions": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "mode": "history",
+  "prepared": "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261208-v3-refilter",
+  "results": [
+    {
+      "evaluation": {
+        "ap": 0.7812843079734295,
+        "auroc": 0.9689976559883917,
+        "by_case_recall": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": 0.2318840579710145,
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": 0.8717948717948718,
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": 0.9210526315789473,
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": 0.9411764705882353,
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": 0.0,
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": 0.0,
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": 0.6666666666666666,
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": 0.0
+        },
+        "fp": 30,
+        "negative_count": 2852,
+        "positive_count": 289,
+        "recall": 0.4671280276816609,
+        "threshold": 17516.49890625001,
+        "tp": 135
+      },
+      "fraction": 0.0,
+      "masking": {
+        "actual_fraction": 0.0,
+        "eligible": 450368,
+        "masked": 0,
+        "mode": "history",
+        "requested_fraction": 0.0
+      }
+    },
+    {
+      "evaluation": {
+        "ap": 0.7553184232933768,
+        "auroc": 0.9633317480114725,
+        "by_case_recall": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": 0.2463768115942029,
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": 0.8717948717948718,
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": 0.9210526315789473,
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": 0.5,
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": 0.0,
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": 0.0,
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": 1.0,
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": 0.0
+        },
+        "fp": 28,
+        "negative_count": 2852,
+        "positive_count": 289,
+        "recall": 0.42560553633217996,
+        "threshold": 21980.217187500013,
+        "tp": 123
+      },
+      "fraction": 0.25,
+      "masking": {
+        "actual_fraction": 0.2500421877220406,
+        "eligible": 450368,
+        "masked": 112611,
+        "mode": "history",
+        "requested_fraction": 0.25
+      }
+    },
+    {
+      "evaluation": {
+        "ap": 0.7424129666210076,
+        "auroc": 0.959497857388975,
+        "by_case_recall": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": 0.2608695652173913,
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": 0.8717948717948718,
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": 0.9210526315789473,
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": 0.2647058823529412,
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": 0.0,
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": 0.0,
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": 0.3333333333333333,
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": 0.0
+        },
+        "fp": 27,
+        "negative_count": 2852,
+        "positive_count": 289,
+        "recall": 0.39792387543252594,
+        "threshold": 23504.161718750125,
+        "tp": 115
+      },
+      "fraction": 0.5,
+      "masking": {
+        "actual_fraction": 0.4984323930652267,
+        "eligible": 450368,
+        "masked": 224478,
+        "mode": "history",
+        "requested_fraction": 0.5
+      }
+    },
+    {
+      "evaluation": {
+        "ap": 0.7369947487207161,
+        "auroc": 0.960646811319198,
+        "by_case_recall": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": 0.2753623188405797,
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": 0.8717948717948718,
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": 0.9210526315789473,
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": 0.08823529411764706,
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": 0.0,
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": 0.0,
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": 0.3333333333333333,
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": 0.0
+        },
+        "fp": 36,
+        "negative_count": 2852,
+        "positive_count": 289,
+        "recall": 0.38408304498269896,
+        "threshold": 11127.948720703447,
+        "tp": 111
+      },
+      "fraction": 0.75,
+      "masking": {
+        "actual_fraction": 0.7506461382691488,
+        "eligible": 450368,
+        "masked": 338067,
+        "mode": "history",
+        "requested_fraction": 0.75
+      }
+    }
+  ],
+  "seed": 0
+}

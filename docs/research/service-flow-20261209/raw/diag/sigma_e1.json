@@ -1,0 +1,174 @@
+{
+ "paf/seed1": {
+  "n_fit_ids": 10148,
+  "feature_order": [
+   "cpu_cores",
+   "memory_usage_ratio",
+   "process_count",
+   "observation_count",
+   "duration_mean_ms",
+   "duration_p95_ms",
+   "duration_max_ms",
+   "error_rate",
+   "event_count",
+   "matched_template_count",
+   "max_matched_fraction",
+   "unmatched_count"
+  ],
+  "fit": {
+   "n_windows": 4000,
+   "dim": {
+    "n_obs": 2721,
+    "n_unique": 1,
+    "x_min": 0.0,
+    "x_max": 0.0,
+    "x_mean": 0.0,
+    "x_std": 0.0,
+    "x_zero_frac": 1.0,
+    "sig_mean": -5.1959147453308105,
+    "sig_min": -5.522312641143799,
+    "sig_max": -3.1747617721557617,
+    "sig_floor_frac": 0.0,
+    "layer_sig_mean": null,
+    "absz_q50": 0.6425411701202393,
+    "absz_q99": 1.1725924015045166,
+    "absz_max": 1.4072351455688477,
+    "mean_nll_per_obs": -4.048477649688721
+   },
+   "nonzero_frac_of_obs": 0.0,
+   "dim_term_mean": -2.753977060317993
+  },
+  "calibration": {
+   "n_windows": 2853,
+   "dim": {
+    "n_obs": 1936,
+    "n_unique": 16,
+    "x_min": 0.0,
+    "x_max": 1.9286102056503296,
+    "x_mean": 0.026277050375938416,
+    "x_std": 0.21736545860767365,
+    "x_zero_frac": 0.9855371900826446,
+    "sig_mean": -5.183962821960449,
+    "sig_min": -5.689221382141113,
+    "sig_max": 3.060910224914551,
+    "sig_floor_frac": 0.0,
+    "layer_sig_mean": null,
+    "absz_q50": 0.6355401873588562,
+    "absz_q99": 273.10223388671875,
+    "absz_max": 400.92608642578125,
+    "mean_nll_per_obs": 667.140380859375
+   },
+   "nonzero_frac_of_obs": 0.014462809917355372,
+   "dim_term_mean": 452.71075439453125
+  },
+  "test_normal": {
+   "n_windows": 2852,
+   "dim": {
+    "n_obs": 1927,
+    "n_unique": 20,
+    "x_min": 0.0,
+    "x_max": 2.0028469562530518,
+    "x_mean": 0.041952166706323624,
+    "x_std": 0.2497713565826416,
+    "x_zero_frac": 0.969901401141671,
+    "sig_mean": -5.152596950531006,
+    "sig_min": -7.075237274169922,
+    "sig_max": -0.12366676330566406,
+    "sig_floor_frac": 0.0,
+    "layer_sig_mean": null,
+    "absz_q50": 0.6359348297119141,
+    "absz_q99": 276.300537109375,
+    "absz_max": 2285.125,
+    "mean_nll_per_obs": 3093.97607421875
+   },
+   "nonzero_frac_of_obs": 0.03009859885832901,
+   "dim_term_mean": 2090.4951171875
+  }
+ },
+ "paf_g/seed1": {
+  "n_fit_ids": 10148,
+  "feature_order": [
+   "cpu_cores",
+   "memory_usage_ratio",
+   "process_count",
+   "observation_count",
+   "duration_mean_ms",
+   "duration_p95_ms",
+   "duration_max_ms",
+   "error_rate",
+   "event_count",
+   "matched_template_count",
+   "max_matched_fraction",
+   "unmatched_count"
+  ],
+  "fit": {
+   "n_windows": 4000,
+   "dim": {
+    "n_obs": 2721,
+    "n_unique": 1,
+    "x_min": 0.0,
+    "x_max": 0.0,
+    "x_mean": 0.0,
+    "x_std": 0.0,
+    "x_zero_frac": 1.0,
+    "sig_mean": -5.703949928283691,
+    "sig_min": -5.978857040405273,
+    "sig_max": -3.70021390914917,
+    "sig_floor_frac": 0.0,
+    "layer_sig_mean": null,
+    "absz_q50": 1.3619940280914307,
+    "absz_q99": 2.1956331729888916,
+    "absz_max": 3.5235435962677,
+    "mean_nll_per_obs": -3.812091827392578
+   },
+   "nonzero_frac_of_obs": 0.0,
+   "dim_term_mean": -2.5931758880615234
+  },
+  "calibration": {
+   "n_windows": 2853,
+   "dim": {
+    "n_obs": 1936,
+    "n_unique": 16,
+    "x_min": 0.0,
+    "x_max": 1.9286102056503296,
+    "x_mean": 0.026277050375938416,
+    "x_std": 0.21736545860767365,
+    "x_zero_frac": 0.9855371900826446,
+    "sig_mean": -5.690556526184082,
+    "sig_min": -6.175263404846191,
+    "sig_max": 5.5175676345825195,
+    "sig_floor_frac": 0.0,
+    "layer_sig_mean": null,
+    "absz_q50": 1.4760639667510986,
+    "absz_q99": 236.22412109375,
+    "absz_max": 389.2952575683594,
+    "mean_nll_per_obs": 556.0565795898438
+   },
+   "nonzero_frac_of_obs": 0.014462809917355372,
+   "dim_term_mean": 377.3310852050781
+  },
+  "test_normal": {
+   "n_windows": 2852,
+   "dim": {
+    "n_obs": 1927,
+    "n_unique": 20,
+    "x_min": 0.0,
+    "x_max": 2.0028469562530518,
+    "x_mean": 0.041952166706323624,
+    "x_std": 0.2497713565826416,
+    "x_zero_frac": 0.969901401141671,
+    "sig_mean": -5.6757893562316895,
+    "sig_min": -6.03969144821167,
+    "sig_max": 2.4469454288482666,
+    "sig_floor_frac": 0.0,
+    "layer_sig_mean": null,
+    "absz_q50": 1.2422133684158325,
+    "absz_q99": 298.4620666503906,
+    "absz_max": 558.4915161132812,
+    "mean_nll_per_obs": 1515.711181640625
+   },
+   "nonzero_frac_of_obs": 0.03009859885832901,
+   "dim_term_mean": 1024.11474609375
+  }
+ }
+}

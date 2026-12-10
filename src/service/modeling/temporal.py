@@ -433,6 +433,51 @@ def temporal_loss(prediction, logits, values, observed, availability):
     return value_loss + availability_loss, value_loss, availability_loss
 
 
+class OplPredictor(TemporalPredictor):
+    """A0 加一个 12 维观测掩码 Bernoulli 头（spec-v2 §5.1）；掩码 logit 只吃 GRU 隐状态。"""
+
+    architecture = "opl_gru"
+
+    def __init__(self, hidden_dim: int = 32):
+        super().__init__(28, hidden_dim)
+        self.mask_head = nn.Linear(hidden_dim, 12)
+
+    def forward(self, context, prior_logits=None, text_context=None):
+        hidden = []
+        # 父类 forward 只回传 (prediction, logits)，不暴露隐状态；用 pre-hook 抓 output 层的输入
+        # 即 h，避免为取 h 把 GRU 再跑一遍（那会让训练开销翻倍）。
+        handle = self.output.register_forward_pre_hook(lambda module, args: hidden.append(args[0]))
+        try:
+            prediction, logits = super().forward(context, prior_logits, text_context)
+        finally:
+            handle.remove()
+        return prediction, logits, self.mask_head(hidden[-1])
+
+    def architecture_metadata(self) -> dict:
+        return dict(
+            architecture=self.architecture,
+            parameter_count=sum(parameter.numel() for parameter in self.parameters()),
+            mask_head=True,
+        )
+
+
+def opl_loss(prediction, logits, mask_logits, values, observed, availability):
+    score, value_loss, availability_loss = temporal_loss(
+        prediction, logits, values, observed, availability
+    )
+    mask_loss = nn.functional.binary_cross_entropy_with_logits(
+        mask_logits, observed.to(mask_logits.dtype), reduction="none"
+    ).mean(-1)
+    return score + mask_loss, value_loss, availability_loss, mask_loss
+
+
+def verify_opl_metadata(model: OplPredictor, metadata: dict) -> None:
+    expected = model.architecture_metadata()
+    mismatched = sorted(key for key, value in expected.items() if metadata.get(key) != value)
+    if mismatched:
+        raise ValueError(f"OPL checkpoint metadata mismatch: {mismatched}")
+
+
 class MaskedARPredictor(TemporalPredictor):
     """Add a per-field AR(4) correction in the same coordinates as the GRU prediction."""
 
@@ -652,6 +697,12 @@ def build_temporal_model(
             inputs.get("text_embedding_dim", 0),
             value_prediction=settings.get("value_prediction", "absolute"),
         )
+    if architecture == OplPredictor.architecture:
+        if inputs["context"].shape[1:] != (4, 28) or inputs.get("text_embedding_dim", 0):
+            raise ValueError("OPL requires four numeric history windows without text")
+        if settings["hidden_dim"] != 32:
+            raise ValueError("OPL requires hidden_dim 32")
+        return OplPredictor(settings["hidden_dim"])
     if architecture in PAF_MODELS:
         if inputs["context"].shape[1:] != (4, 28) or inputs.get("text_embedding_dim", 0):
             raise ValueError("PAF requires four numeric history windows without text")
@@ -673,7 +724,15 @@ def temporal_model_metadata(model):
         architecture=(
             model.architecture
             if isinstance(
-                model, (GAFPredictor, GPGPredictor, MaskedARPredictor, RBFPredictor, _PafBase)
+                model,
+                (
+                    GAFPredictor,
+                    GPGPredictor,
+                    MaskedARPredictor,
+                    RBFPredictor,
+                    OplPredictor,
+                    _PafBase,
+                ),
             )
             else (
                 "service_bias_gru"
@@ -709,7 +768,7 @@ def temporal_model_metadata(model):
             if model.condition_mode == "constant"
             else None
         )
-    elif isinstance(model, (GPGPredictor, _PafBase)):
+    elif isinstance(model, (GPGPredictor, OplPredictor, _PafBase)):
         metadata.update(model.architecture_metadata())
     return metadata
 
@@ -757,6 +816,8 @@ def restore_temporal_model(checkpoint, inputs, device="cpu"):
     ).to(device)
     if isinstance(model, GPGPredictor):
         verify_gpg_metadata(model, metadata)
+    if isinstance(model, OplPredictor):
+        verify_opl_metadata(model, metadata)
     if isinstance(model, _PafBase):
         verify_paf_metadata(model, metadata)
     model.load_state_dict(checkpoint["model_state"])
@@ -895,6 +956,17 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
             output = _model_forward(model, inputs, batch, indices[selected.cpu().numpy()])
             if isinstance(model, _PafBase):
                 loss = output["score"].mean()
+            elif isinstance(model, OplPredictor):
+                prediction, logits, mask_logits = output
+                loss, _, _, _ = opl_loss(
+                    prediction,
+                    logits,
+                    mask_logits,
+                    tensors["values"][selected],
+                    tensors["observed"][selected],
+                    tensors["availability"][selected],
+                )
+                loss = loss.mean()
             else:
                 prediction, logits = output
                 loss, _, _ = temporal_loss(
@@ -969,6 +1041,16 @@ def score_temporal(model, inputs, ids, batch_size=256):
                     output["nll_binary"],
                     output["nll_numeric"],
                 ]
+            elif isinstance(model, OplPredictor):
+                prediction, logits, mask_logits = output
+                components = opl_loss(
+                    prediction,
+                    logits,
+                    mask_logits,
+                    tensors["values"],
+                    tensors["observed"],
+                    tensors["availability"],
+                )
             else:
                 prediction, logits = output
                 components = temporal_loss(
@@ -979,7 +1061,7 @@ def score_temporal(model, inputs, ids, batch_size=256):
                     tensors["availability"],
                 )
             rows.extend(torch.stack(components, dim=1).cpu().tolist())
-    width = 5 if isinstance(model, _PafBase) else 3
+    width = 5 if isinstance(model, _PafBase) else 4 if isinstance(model, OplPredictor) else 3
     scores = np.asarray(rows, dtype=float).reshape(-1, width)
     if not np.isfinite(scores).all():
         raise ValueError("Nonfinite temporal scores")
@@ -987,6 +1069,8 @@ def score_temporal(model, inputs, ids, batch_size=256):
     names = ["score", "value_loss", "availability_loss"]
     if width == 5:
         names += ["nll_binary", "nll_numeric"]
+    elif width == 4:
+        names += ["mask_loss"]
     frame[names] = scores
     if isinstance(model, ServiceConditionedPredictor):
         frame["service_conditioning_known"] = frame.canonical_service_id.astype(str).isin(

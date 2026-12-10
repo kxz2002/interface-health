@@ -51,6 +51,7 @@ ARCHITECTURE_SCHEMAS = {
     "service-temporal-prior-gpg-v1": "gpg_gru",
     "service-temporal-prior-paf-v1": "paf_flow",
     "service-temporal-prior-paf-g-v1": "paf_g_flow",
+    "service-temporal-prior-opl-v1": "opl_gru",
     **VALUE_CORRECTION_SCHEMAS,
 }
 
@@ -58,6 +59,8 @@ ARCHITECTURE_SCHEMAS = {
 def _expected_score(architecture):
     if architecture in {"paf_flow", "paf_g_flow"}:
         return "joint_conditional_nll"
+    if architecture == "opl_gru":
+        return "masked_value_mse_plus_modality_bce_plus_mask_bce"
     return "masked_value_mse_plus_modality_bce"
 
 

@@ -32,12 +32,16 @@ PAF_CONFIG_PATHS = {
     "paf_g_flow": "configs/service/tt_temporal_prior_paf_g_gpu_b_v1.json",
 }
 BASELINE_CONFIG_PATH = "configs/service/tt_temporal_prior_gpu_b_v1.json"
+OPL_CONFIG_PATH = "configs/service/tt_temporal_prior_opl_gpu_b_v1.json"
 
 
 def architecture_config_paths(architecture):
     # PAF 配置文件名不带 "gru_" 前缀，且必须与 A0 同批训练，spec §7 要求逐臂同 seed 对比。
     if architecture in PAF_CONFIG_PATHS:
         return {"baseline": BASELINE_CONFIG_PATH, architecture: PAF_CONFIG_PATHS[architecture]}
+    if architecture == "opl_gru":
+        # OPL 配置文件名不带 "gru_" 前缀；同样与 A0 同批训练，保证同 seed 配对。
+        return {"baseline": BASELINE_CONFIG_PATH, "opl_gru": OPL_CONFIG_PATH}
     paths = {architecture: f"configs/service/tt_temporal_prior_gru_{architecture}_gpu_b_v1.json"}
     if architecture in PAIRED_ARCHITECTURES:
         paths = {"baseline": BASELINE_CONFIG_PATH, **paths}
@@ -62,6 +66,7 @@ def main(argv=None):
             "gpg_random",
             "paf_flow",
             "paf_g_flow",
+            "opl_gru",
             *PAIRED_ARCHITECTURES,
         ],
     )
