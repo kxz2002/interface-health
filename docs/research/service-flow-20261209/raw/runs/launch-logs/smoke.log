@@ -1,5 +1,0 @@
-2026/12/10 09:27:04 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
-2026/12/10 09:27:04 INFO mlflow.store.db.utils: Updating database tables
-INFO:src.service.modeling.temporal:Temporal epoch 1/2 loss=0.987074 elapsed=0.67s
-INFO:src.service.modeling.temporal:Temporal epoch 2/2 loss=0.730093 elapsed=0.90s
-{"artifacts_checked": 13, "mlflow_run_id": "b9595c5473f94a54bca806fe3ac21383", "run_id": "opl-smoke-72f8fda", "stage": "temporal_experiment", "status": "success"}
