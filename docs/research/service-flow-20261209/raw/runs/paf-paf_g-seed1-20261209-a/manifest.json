@@ -1,0 +1,141 @@
+{
+  "artifacts": {
+    "availability_prior": {
+      "bytes": 733486,
+      "path": "run/availability_prior.json",
+      "sha256": "3a191bf26a39313c5ed5d4799950348afd09a981e32ec135beb12dfb7c42687e"
+    },
+    "calibration_scores": {
+      "bytes": 317211,
+      "path": "run/calibration_scores.parquet",
+      "sha256": "83794ad6e121fdee155ee23f44994e5212dd5cccdd0b387bfe51056dd22d63af"
+    },
+    "context_sample_ids": {
+      "bytes": 17321146,
+      "path": "run/context_sample_ids.json",
+      "sha256": "a27e2bcdc1e0f6af554b6b5feb92a8b1752df9893dd4ef7a216d229333ef31a9"
+    },
+    "evaluation_report": {
+      "bytes": 18488436,
+      "path": "evaluation/report.json",
+      "sha256": "57bff0ed90c2376f901f186ca015941f0847cf663a0f8d25d2e4a35e0192b35e"
+    },
+    "feature_order": {
+      "bytes": 255,
+      "path": "run/feature_order.json",
+      "sha256": "f0cb42e8c268e7bf7901ae89c72ffc11c1c9f097c3f5308021546cf7f49cb563"
+    },
+    "fit_ids": {
+      "bytes": 710362,
+      "path": "run/fit_ids.json",
+      "sha256": "90c98801350d276a16ddc9fe43663067ee9f68b8e65291e11b122a3bad54b59d"
+    },
+    "fit_summary": {
+      "bytes": 500,
+      "path": "run/fit_summary.json",
+      "sha256": "89051c0d431f8bb07464bc1e09e7c24aa3f046ef19641a3036e9b063a2abd9d5"
+    },
+    "model": {
+      "bytes": 1484343,
+      "path": "run/model.pt",
+      "sha256": "65ca12d3df0859f90442b3f12e1253fe9d8b2967615bd371139fa6990f37e128"
+    },
+    "provenance": {
+      "bytes": 1846,
+      "path": "run/provenance.json",
+      "sha256": "a9f29645b469e7afcbfba835026a51fbbca5d6202224be7aaa06c7721d28f0ae"
+    },
+    "resolved_config": {
+      "bytes": 946,
+      "path": "run/config.json",
+      "sha256": "a316f2588d5543f85c6f722ef65dd13f661c816d3396e275fcb34e744a4df4cf"
+    },
+    "scores": {
+      "bytes": 1109298,
+      "path": "run/scores.parquet",
+      "sha256": "c6fab2ea4e36b094b74e1a55a90ebf3c1b8098030198662614a13271cec35f96"
+    },
+    "thresholds": {
+      "bytes": 205691,
+      "path": "run/thresholds.json",
+      "sha256": "92e4ee48eaa8ef990eca1fa4331d401628d378e83d7f09ea11b7d2a9ad96bf51"
+    },
+    "training_history": {
+      "bytes": 5213,
+      "path": "run/training_history.json",
+      "sha256": "a83054ddc56623333eb53a943fb25fea711409aa7cbd7a3e4e502223c6082d01"
+    }
+  },
+  "config_sha256": "a316f2588d5543f85c6f722ef65dd13f661c816d3396e275fcb34e744a4df4cf",
+  "evaluation_id": null,
+  "evaluation_versions": {},
+  "mlflow_run_id": "4a255f7df3154827a8809a5ec76eb455",
+  "provenance": {
+    "context_policy": "strict_past_same_case_service_split_15s_contiguous",
+    "environment": {
+      "cuda_available": true,
+      "cuda_version": "12.6",
+      "git_commit": "7419d1ebed0633d6015c68b2201ffdfbc47f570d",
+      "git_dirty": [
+        "?? data/tt_service_20261017_004546"
+      ],
+      "packages": {
+        "mlflow": "3.13.0",
+        "numpy": "2.1.2",
+        "pandas": "2.2.3",
+        "pyarrow": "17.0.0",
+        "scikit-learn": "1.5.2",
+        "torch": "2.7.1",
+        "transformers": "4.57.1"
+      },
+      "platform": "Linux-5.15.0-156-generic-x86_64-with-glibc2.39",
+      "python": "3.12.15 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:20:25) [GCC 14.3.0]"
+    },
+    "exploratory": true,
+    "feature_order": [
+      "cpu_cores",
+      "memory_usage_ratio",
+      "process_count",
+      "observation_count",
+      "duration_mean_ms",
+      "duration_p95_ms",
+      "duration_max_ms",
+      "error_rate",
+      "event_count",
+      "matched_template_count",
+      "max_matched_fraction",
+      "unmatched_count"
+    ],
+    "lists_hash": "3583b1fb59271b680720db383f3e4b5645ea77a5f728da1b03260454931413bb",
+    "method": "gru",
+    "model_sha256": "5ea5e51d4809706f1921eb6160b8858682ca84b8bda573fe6d14f86d591de726",
+    "parents": {
+      "prepared": {
+        "manifest_sha256": "cbcfd4b7556d0972b791c19193fe4e11fef32888051d6e7b1c5f96f48232bc74",
+        "path": "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261208-v3-refilter"
+      }
+    },
+    "stage": "temporal_experiment",
+    "versions": {
+      "evaluation_version": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+      "label_version": "label:8dd27dbc93f8a8c99810809f3df78445e0ad065abb750ffa88191fe4cd58b3f1",
+      "preparation_schema_version": "service-preparation-v1",
+      "split_version": "tt_normal_case_4_1_1_v1:fdd92e3889854493eff321ae8cdc6584cac5ce8a9b1f8586fce89f5c9852fcd3"
+    }
+  },
+  "run_id": "paf-paf_g-seed1-20261209-a",
+  "schema_version": "service-run-v1",
+  "stage": "temporal_experiment",
+  "status": "success",
+  "tracking_uri": "sqlite:////home/u2024110110/Code/Repos/interface-health-runs/paf-7419d1e/outputs/service/paf-e1-launch-20261209/mlflow-paf_g.db",
+  "training_local_run_id": "paf-paf_g-seed1-20261209-a",
+  "training_manifest_sha256": null,
+  "training_mlflow_run_id": "4a255f7df3154827a8809a5ec76eb455",
+  "training_run_id": "paf-paf_g-seed1-20261209-a",
+  "training_versions": {
+    "evaluation_version": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+    "label_version": "label:8dd27dbc93f8a8c99810809f3df78445e0ad065abb750ffa88191fe4cd58b3f1",
+    "preparation_schema_version": "service-preparation-v1",
+    "split_version": "tt_normal_case_4_1_1_v1:fdd92e3889854493eff321ae8cdc6584cac5ce8a9b1f8586fce89f5c9852fcd3"
+  }
+}

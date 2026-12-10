@@ -1,0 +1,141 @@
+{
+  "artifacts": {
+    "availability_prior": {
+      "bytes": 733486,
+      "path": "run/availability_prior.json",
+      "sha256": "3a191bf26a39313c5ed5d4799950348afd09a981e32ec135beb12dfb7c42687e"
+    },
+    "calibration_scores": {
+      "bytes": 295378,
+      "path": "run/calibration_scores.parquet",
+      "sha256": "8c586f89563b0c26770b6edd1cf8a1ae64fd11c90673775a820cec6c3a4bacef"
+    },
+    "context_sample_ids": {
+      "bytes": 17321146,
+      "path": "run/context_sample_ids.json",
+      "sha256": "a27e2bcdc1e0f6af554b6b5feb92a8b1752df9893dd4ef7a216d229333ef31a9"
+    },
+    "evaluation_report": {
+      "bytes": 18062829,
+      "path": "evaluation/report.json",
+      "sha256": "83e4fc2c5c51dfafab0f077161ab09dbf7eed0f8e962894cdfb546867b17939d"
+    },
+    "feature_order": {
+      "bytes": 255,
+      "path": "run/feature_order.json",
+      "sha256": "f0cb42e8c268e7bf7901ae89c72ffc11c1c9f097c3f5308021546cf7f49cb563"
+    },
+    "fit_ids": {
+      "bytes": 710362,
+      "path": "run/fit_ids.json",
+      "sha256": "90c98801350d276a16ddc9fe43663067ee9f68b8e65291e11b122a3bad54b59d"
+    },
+    "fit_summary": {
+      "bytes": 331,
+      "path": "run/fit_summary.json",
+      "sha256": "7c207bc2cc85ac77ee84b53e3863ccf613fc272f945b46a15cc4b1358a673449"
+    },
+    "model": {
+      "bytes": 833667,
+      "path": "run/model.pt",
+      "sha256": "eb34a45d1e6e520120670779ae7558594ad97a211f9ff220356f7c4953c9bf00"
+    },
+    "provenance": {
+      "bytes": 1846,
+      "path": "run/provenance.json",
+      "sha256": "7e648bb04dd030c2680f3cdb0c4558f53a7a0638a76c0b452caf02f21272d49b"
+    },
+    "resolved_config": {
+      "bytes": 965,
+      "path": "run/config.json",
+      "sha256": "3526ddb788f111337f32533f20171284d6f5e09232883e44bee87cc094b2a8aa"
+    },
+    "scores": {
+      "bytes": 1028708,
+      "path": "run/scores.parquet",
+      "sha256": "7d6d6a2ca12b5c272eaba093507af7aa6915c8959582b602d11c7cf3663a6090"
+    },
+    "thresholds": {
+      "bytes": 205691,
+      "path": "run/thresholds.json",
+      "sha256": "c78cea18d8c9e2ee3ae96d6c261f6fea2a56112a993df85df392e26a2b049556"
+    },
+    "training_history": {
+      "bytes": 5209,
+      "path": "run/training_history.json",
+      "sha256": "9ff6bdb2c735a9869ab10b457b1cfcdc9f6ff7d730a7de021f7c964a07668c24"
+    }
+  },
+  "config_sha256": "3526ddb788f111337f32533f20171284d6f5e09232883e44bee87cc094b2a8aa",
+  "evaluation_id": null,
+  "evaluation_versions": {},
+  "mlflow_run_id": "199dec04aa3d4ebd94595f7357600acc",
+  "provenance": {
+    "context_policy": "strict_past_same_case_service_split_15s_contiguous",
+    "environment": {
+      "cuda_available": true,
+      "cuda_version": "12.6",
+      "git_commit": "72f8fda2913cb50ee3cb5bff8154854dfbb62044",
+      "git_dirty": [
+        "?? data/tt_service_20261017_004546"
+      ],
+      "packages": {
+        "mlflow": "3.13.0",
+        "numpy": "2.1.2",
+        "pandas": "2.2.3",
+        "pyarrow": "17.0.0",
+        "scikit-learn": "1.5.2",
+        "torch": "2.7.1",
+        "transformers": "4.57.1"
+      },
+      "platform": "Linux-5.15.0-156-generic-x86_64-with-glibc2.39",
+      "python": "3.12.15 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:20:25) [GCC 14.3.0]"
+    },
+    "exploratory": true,
+    "feature_order": [
+      "cpu_cores",
+      "memory_usage_ratio",
+      "process_count",
+      "observation_count",
+      "duration_mean_ms",
+      "duration_p95_ms",
+      "duration_max_ms",
+      "error_rate",
+      "event_count",
+      "matched_template_count",
+      "max_matched_fraction",
+      "unmatched_count"
+    ],
+    "lists_hash": "3583b1fb59271b680720db383f3e4b5645ea77a5f728da1b03260454931413bb",
+    "method": "gru",
+    "model_sha256": "09531f3bcdd20135c19f5c9c94894041d4c064e6129b6817a53aa295a482ba0f",
+    "parents": {
+      "prepared": {
+        "manifest_sha256": "cbcfd4b7556d0972b791c19193fe4e11fef32888051d6e7b1c5f96f48232bc74",
+        "path": "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261208-v3-refilter"
+      }
+    },
+    "stage": "temporal_experiment",
+    "versions": {
+      "evaluation_version": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+      "label_version": "label:8dd27dbc93f8a8c99810809f3df78445e0ad065abb750ffa88191fe4cd58b3f1",
+      "preparation_schema_version": "service-preparation-v1",
+      "split_version": "tt_normal_case_4_1_1_v1:fdd92e3889854493eff321ae8cdc6584cac5ce8a9b1f8586fce89f5c9852fcd3"
+    }
+  },
+  "run_id": "opl-opl-seed42-20261210-a",
+  "schema_version": "service-run-v1",
+  "stage": "temporal_experiment",
+  "status": "success",
+  "tracking_uri": "sqlite:////home/u2024110110/Code/Repos/interface-health-runs/opl-72f8fda/outputs/service/opl-launch-20261210/mlflow-opl.db",
+  "training_local_run_id": "opl-opl-seed42-20261210-a",
+  "training_manifest_sha256": null,
+  "training_mlflow_run_id": "199dec04aa3d4ebd94595f7357600acc",
+  "training_run_id": "opl-opl-seed42-20261210-a",
+  "training_versions": {
+    "evaluation_version": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+    "label_version": "label:8dd27dbc93f8a8c99810809f3df78445e0ad065abb750ffa88191fe4cd58b3f1",
+    "preparation_schema_version": "service-preparation-v1",
+    "split_version": "tt_normal_case_4_1_1_v1:fdd92e3889854493eff321ae8cdc6584cac5ce8a9b1f8586fce89f5c9852fcd3"
+  }
+}

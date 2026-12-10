@@ -1,0 +1,15 @@
+{
+  "architecture_metadata": {
+    "architecture": "opl_gru",
+    "mask_head": true,
+    "parameter_count": 6843,
+    "service_bias_norm": null,
+    "service_bias_norms": {},
+    "service_vocabulary": []
+  },
+  "checkpoint": "last",
+  "elapsed_seconds": 22.446117190644145,
+  "fit_windows": 10148,
+  "method": "gru",
+  "seed": 2
+}

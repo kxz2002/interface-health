@@ -1,0 +1,21 @@
+{
+  "architecture_metadata": {
+    "architecture": "paf_g_flow",
+    "binary_hidden": 32,
+    "cond_dim": 35,
+    "flow_hidden": 32,
+    "flow_layers": 4,
+    "log_sigma_clamp": 7.0,
+    "parameter_count": 149295,
+    "prior_in_condition": true,
+    "service_bias_norm": null,
+    "service_bias_norms": {},
+    "service_vocabulary": [],
+    "target_order": "a_then_m_then_x"
+  },
+  "checkpoint": "last",
+  "elapsed_seconds": 221.52390847355127,
+  "fit_windows": 10148,
+  "method": "gru",
+  "seed": 42
+}
