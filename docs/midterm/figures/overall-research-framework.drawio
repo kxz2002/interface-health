@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" modified="2026-10-29T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="overall-framework" name="总体研究框架">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="基于多模态运行数据的微服务异常检测方法研究与实现" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="260" y="20" width="1080" height="50" as="geometry"/></mxCell>
+        <mxCell id="data" value="共同数据基础" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf3ff;strokeColor=#5b9bd5;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="metrics" value="运行指标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5faff;strokeColor=#5b9bd5;fontSize=15;" vertex="1" parent="1"><mxGeometry x="40" y="210" width="120" height="55" as="geometry"/></mxCell>
+        <mxCell id="logs" value="系统日志" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5fff5;strokeColor=#70ad47;fontSize=15;" vertex="1" parent="1"><mxGeometry x="200" y="210" width="120" height="55" as="geometry"/></mxCell>
+        <mxCell id="traces" value="调用链" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5fbff;strokeColor=#00a6c8;fontSize=15;" vertex="1" parent="1"><mxGeometry x="40" y="290" width="120" height="55" as="geometry"/></mxCell>
+        <mxCell id="responses" value="接口响应" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8ed;strokeColor=#ed9b2f;fontSize=15;" vertex="1" parent="1"><mxGeometry x="200" y="290" width="120" height="55" as="geometry"/></mxCell>
+        <mxCell id="window" value="固定时间窗口与身份关联\n服务窗口 + 接口窗口" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="410" y="190" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="service" value="Service 级别异常检测\n服务先验 + GRU\n正常样本拟合与独立校准" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e0ff;strokeColor=#8064a2;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="800" y="120" width="300" height="120" as="geometry"/></mxCell>
+        <mxCell id="endpoint" value="Endpoint 级别异常检测\nDeep SVDD 与多源融合\n接口时间窗口结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2f0d9;strokeColor=#70ad47;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="800" y="300" width="300" height="120" as="geometry"/></mxCell>
+        <mxCell id="system" value="微服务异常监控应用系统设计" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c55a11;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="460" y="500" width="400" height="65" as="geometry"/></mxCell>
+        <mxCell id="monitor" value="确定性监控服务\n模型推理与异常事件" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=15;" vertex="1" parent="1"><mxGeometry x="230" y="620" width="250" height="75" as="geometry"/></mxCell>
+        <mxCell id="evidence" value="证据检索与关联分析\n指标、日志、调用链、响应" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf3ff;strokeColor=#5b9bd5;fontSize=15;" vertex="1" parent="1"><mxGeometry x="535" y="620" width="250" height="75" as="geometry"/></mxCell>
+        <mxCell id="agent" value="异常监控智能体\n解释与排查建议（设计阶段）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4cccc;strokeColor=#cc0000;fontSize=15;" vertex="1" parent="1"><mxGeometry x="840" y="620" width="280" height="75" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="metrics" target="window"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="logs" target="window"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="traces" target="window"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="responses" target="window"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="window" target="service"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="window" target="endpoint"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="service" target="system"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="endpoint" target="system"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="system" target="monitor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="system" target="evidence"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="system" target="agent"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
