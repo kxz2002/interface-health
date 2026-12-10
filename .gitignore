@@ -64,3 +64,9 @@ data/external/
 
 # Immutable selected17 service snapshot; migration manifest is inside.
 /data/tt_service_20261017_004546/
+
+# 研究目录下逐 run 的原始产物（json/csv/log/png）不入库；复现脚本 .py 与说明 .md 保留
+docs/research/*/raw/**
+!docs/research/*/raw/**/
+!docs/research/*/raw/**/*.py
+!docs/research/*/raw/**/*.md

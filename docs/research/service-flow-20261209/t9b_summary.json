@@ -1,0 +1,267 @@
+{
+  "task": "T9b A0+OPL (opl_gru) deployment, smoke and G1 internal Normal validation",
+  "status": "g1_failed_arm_stopped",
+  "spec": "docs/research/service-flow-20261209/spec-v2.md (frozen v2, 2026-12-10)",
+  "wording_note": "Every number is under this protocol and exploratory. No 'effective', 'significant', 'generalizes' or 'more robust' claims.",
+  "git_commit": "72f8fda2913cb50ee3cb5bff8154854dfbb62044",
+  "branch": "exp/service-paf-20261209",
+  "deployment": {
+    "method": "git bundle (gpu-b git fetch origin fails with GnuTLS timeout, as in T6)",
+    "bundle_local": "/tmp/opl-exp-72f8fda.bundle",
+    "bundle_sha256": "f2b76e2fba28431a7d037bab8698f921ff2f3eb801b76b0cae4b6b9ce91abdef",
+    "bundle_sha256_remote": "f2b76e2fba28431a7d037bab8698f921ff2f3eb801b76b0cae4b6b9ce91abdef",
+    "remote_ref": "refs/remotes/bundle/opl-20261210",
+    "remote_worktree": "/home/u2024110110/Code/Repos/interface-health-runs/opl-72f8fda",
+    "head": "72f8fda2913cb50ee3cb5bff8154854dfbb62044",
+    "git_status_porcelain": [
+      "?? data/tt_service_20261017_004546"
+    ],
+    "git_status_note": "only the data symlink to the main repo snapshot; no tracked modifications",
+    "remote_main_repo_untouched": true
+  },
+  "prepared": {
+    "path": "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261208-v3-refilter",
+    "manifest_sha256": "cbcfd4b7556d0972b791c19193fe4e11fef32888051d6e7b1c5f96f48232bc74",
+    "sample_lists_sha256": "45d78d9008605cf75141988c6da002f6dc0fb5f259f201c159a7e3bea35d2b66",
+    "lists_hash": "3583b1fb59271b680720db383f3e4b5645ea77a5f728da1b03260454931413bb",
+    "lists_hash_matches_t6_run_log": true
+  },
+  "data_checks": {
+    "selected_cases_allowlist": "data/tt_service_20261017_004546/batch_control/final_acceptance/selected_cases.json (present)",
+    "handoff_path_map": "data/tt_service_20261017_004546/_handoff/path_map.json (present)"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "torch": "2.7.1+cu126",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4090 D"
+  },
+  "regression": {
+    "command": "PYTHONPATH=$PWD conda run -n interface python -m pytest tests/ -q",
+    "log": "gpu-b:/tmp/opl-pytest-72f8fda.log",
+    "result": "1345 passed, 5 skipped, 14 warnings in 715.96s",
+    "rc": 0
+  },
+  "smoke": {
+    "run": "/home/u2024110110/Code/Repos/interface-health-runs/opl-72f8fda/outputs/service/opl-smoke-72f8fda",
+    "config": "outputs/service/opl-launch-20261210/cfg/opl-smoke.json (copy of tt_temporal_prior_opl_gpu_b_v1.json with epochs=2, seed=1)",
+    "status": "success",
+    "artifacts_checked": 13,
+    "mlflow_run_id": "b9595c5473f94a54bca806fe3ac21383",
+    "mlflow_tracking_uri": "sqlite:////home/u2024110110/Code/Repos/interface-health-runs/opl-72f8fda/outputs/service/opl-launch-20261210/mlflow-smoke.db",
+    "lists_hash": "3583b1fb59271b680720db383f3e4b5645ea77a5f728da1b03260454931413bb",
+    "parameter_count": 6843,
+    "architecture_metadata": {
+      "architecture": "opl_gru",
+      "mask_head": true,
+      "parameter_count": 6843
+    },
+    "rescore_same_device": {
+      "device": "cuda:0",
+      "windows": 10135,
+      "max_abs_diff": {
+        "score": 0.0,
+        "value_loss": 0.0,
+        "availability_loss": 0.0,
+        "mask_loss": 0.0
+      },
+      "restored_class": "OplPredictor"
+    },
+    "score_equals_three_term_sum": true,
+    "note": "smoke result not used in any conclusion; detection metrics not read"
+  },
+  "g1": {
+    "run": "/home/u2024110110/Code/Repos/interface-health-runs/opl-72f8fda/outputs/service/opl-opl-normal-72f8fda-20261210-a",
+    "command": "scripts/service_gru_normal_validation.py --architecture opl_gru --prepared <prepared> --preparation preparation-exploratory-20261020-task4 --label-bundle tt-labels-a-v3-pool-dns-excluded-20261027-worktree --tracking-uri sqlite:////tmp/opllogs/mlflow-opl.db",
+    "status": "success",
+    "artifacts": 16,
+    "mlflow_run_id": "281a010ec158489b8af1d4c7fcf2a946",
+    "validation_windows": 2857,
+    "epochs": 50,
+    "wall_clock_utc": [
+      "2026-12-10T09:30:38",
+      "2026-12-10T09:35:20"
+    ],
+    "rows": [
+      {
+        "candidate": "baseline",
+        "seed": 1,
+        "architecture": "shared_gru",
+        "parameter_count": 6447,
+        "validation_windows": 2857,
+        "epochs": 50,
+        "first5_mean": 0.7565115469666298,
+        "last5_mean": 0.823145098725903,
+        "final": 0.8289041388044796,
+        "min": 0.7099633844807942,
+        "min_epoch": 6,
+        "final_over_min": 1.1675308289464368,
+        "finite": true,
+        "criterion2_last5_lt_first5": false,
+        "criterion3_final_le_1p05min": false,
+        "g1_pass": false,
+        "validation_loss": 0.8289041388044796,
+        "value_loss": 0.6793010469112385,
+        "availability_loss": 0.1496030924732803
+      },
+      {
+        "candidate": "baseline",
+        "seed": 2,
+        "architecture": "shared_gru",
+        "parameter_count": 6447,
+        "validation_windows": 2857,
+        "epochs": 50,
+        "first5_mean": 0.7583342824555676,
+        "last5_mean": 0.7457177963330794,
+        "final": 0.7416931075662685,
+        "min": 0.6948782182189398,
+        "min_epoch": 7,
+        "final_over_min": 1.0673713582033426,
+        "finite": true,
+        "criterion2_last5_lt_first5": true,
+        "criterion3_final_le_1p05min": false,
+        "g1_pass": false,
+        "validation_loss": 0.7416931075662685,
+        "value_loss": 0.5941279041765034,
+        "availability_loss": 0.14756520343246834
+      },
+      {
+        "candidate": "baseline",
+        "seed": 42,
+        "architecture": "shared_gru",
+        "parameter_count": 6447,
+        "validation_windows": 2857,
+        "epochs": 50,
+        "first5_mean": 0.7664873049474176,
+        "last5_mean": 0.8147403707097999,
+        "final": 0.8221817465453732,
+        "min": 0.6897941895269671,
+        "min_epoch": 7,
+        "final_over_min": 1.1919232707790597,
+        "finite": true,
+        "criterion2_last5_lt_first5": false,
+        "criterion3_final_le_1p05min": false,
+        "g1_pass": false,
+        "validation_loss": 0.8221817465453732,
+        "value_loss": 0.6723900641138494,
+        "availability_loss": 0.14979168233018508
+      },
+      {
+        "candidate": "opl_gru",
+        "seed": 1,
+        "architecture": "opl_gru",
+        "parameter_count": 6843,
+        "validation_windows": 2857,
+        "epochs": 50,
+        "first5_mean": 1.037245479573476,
+        "last5_mean": 0.966941770884682,
+        "final": 0.9794121131504337,
+        "min": 0.8443020763880345,
+        "min_epoch": 11,
+        "final_over_min": 1.1600257070791613,
+        "finite": true,
+        "criterion2_last5_lt_first5": true,
+        "criterion3_final_le_1p05min": false,
+        "g1_pass": false,
+        "validation_loss": 0.9794121131504337,
+        "value_loss": 0.6841815754735864,
+        "availability_loss": 0.14329545342136535
+      },
+      {
+        "candidate": "opl_gru",
+        "seed": 2,
+        "architecture": "opl_gru",
+        "parameter_count": 6843,
+        "validation_windows": 2857,
+        "epochs": 50,
+        "first5_mean": 1.0728532821242527,
+        "last5_mean": 0.8630881043977705,
+        "final": 0.8638392638256672,
+        "min": 0.8085701100386113,
+        "min_epoch": 16,
+        "final_over_min": 1.0683541885865862,
+        "finite": true,
+        "criterion2_last5_lt_first5": true,
+        "criterion3_final_le_1p05min": false,
+        "g1_pass": false,
+        "validation_loss": 0.8638392638256672,
+        "value_loss": 0.5770114518990196,
+        "availability_loss": 0.14388312884130655
+      },
+      {
+        "candidate": "opl_gru",
+        "seed": 42,
+        "architecture": "opl_gru",
+        "parameter_count": 6843,
+        "validation_windows": 2857,
+        "epochs": 50,
+        "first5_mean": 1.0921876065837242,
+        "last5_mean": 0.8870492675662103,
+        "final": 0.8918325926438313,
+        "min": 0.8688338985050532,
+        "min_epoch": 16,
+        "final_over_min": 1.026470760611839,
+        "finite": true,
+        "criterion2_last5_lt_first5": true,
+        "criterion3_final_le_1p05min": true,
+        "g1_pass": true,
+        "validation_loss": 0.8918325926438313,
+        "value_loss": 0.6149531336952355,
+        "availability_loss": 0.1433695203455238
+      }
+    ],
+    "opl_gru_g1_all_seeds_pass": false,
+    "baseline_g1_all_seeds_pass": false,
+    "baseline_note": "baseline was rerun in the same batch only; not re-judged, per task instruction"
+  },
+  "decision": {
+    "g1_passed": false,
+    "g2_evaluated": false,
+    "improvement_evaluated": false,
+    "conclusion": "negative result",
+    "reason": "spec-v2 §9 G1: opl_gru seeds 1 and 2 fail criterion 3 (validation_nll[49] <= 1.05 * min); seed 42 passes all three. Three seeds must all pass. Per §9 the arm is recorded as failed, no hyperparameter retry, and steps 4-6 (training / evaluation / detection metrics) were not run.",
+    "naming": "per spec-v2 §12 the module is not named; archived as no improvement / negative result"
+  },
+  "not_run": [
+    "step 4 training (scripts/service_temporal_model.py, seeds 1/2/42, outputs/service/opl-opl-seed<seed>-20261210-a)",
+    "step 5 v3 evaluation (main table, per-case, paired bootstrap, leave-one-case-out, mask_loss decomposition)",
+    "step 6 three-tier judgement"
+  ],
+  "source_files": {
+    "g1_rows": "raw/t9b/g1_opl_judge.json",
+    "validation_results": "raw/t9b/normal_validation_results_opl.json",
+    "curves_csv": "raw/t9b/g1_curves.csv",
+    "figure": "figures/t9b-g1-validation-nll.png",
+    "a0_reference": "t9_summary.json (main_v3.per_run / aggregate, not rerun)"
+  },
+  "g1_v2_1": {
+    "criterion": "validation_nll_arm[49]/min(validation_nll_arm) <= 1.05 * (validation_nll_A0[49]/min(validation_nll_A0))",
+    "constant": 1.05,
+    "reference": "same-seed A0 trained in the same normal-validation run",
+    "post_hoc": true,
+    "reason": "A0 itself fails the original third criterion on all three seeds (1.1675/1.0674/1.1919)",
+    "per_seed": {
+      "1": {
+        "opl_last_over_min": 1.16,
+        "a0_last_over_min": 1.1675,
+        "opl_over_a0": 0.9936,
+        "passed": true
+      },
+      "2": {
+        "opl_last_over_min": 1.0684,
+        "a0_last_over_min": 1.0674,
+        "opl_over_a0": 1.0009,
+        "passed": true
+      },
+      "42": {
+        "opl_last_over_min": 1.0265,
+        "a0_last_over_min": 1.1919,
+        "opl_over_a0": 0.8612,
+        "passed": true
+      }
+    },
+    "g1_passed_under_v2_1": true,
+    "original_criterion_result": "FAIL (see g1 / section 3.1); kept in this file unchanged",
+    "source": "raw/t9b/normal_validation_results_opl.json validation_nll"
+  }
+}

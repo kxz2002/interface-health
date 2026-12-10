@@ -49,8 +49,19 @@ ARCHITECTURE_SCHEMAS = {
     "service-temporal-prior-grouped-v1": "grouped_gru",
     "service-temporal-prior-gaf-v1": "gaf_gru",
     "service-temporal-prior-gpg-v1": "gpg_gru",
+    "service-temporal-prior-paf-v1": "paf_flow",
+    "service-temporal-prior-paf-g-v1": "paf_g_flow",
+    "service-temporal-prior-opl-v1": "opl_gru",
     **VALUE_CORRECTION_SCHEMAS,
 }
+
+
+def _expected_score(architecture):
+    if architecture in {"paf_flow", "paf_g_flow"}:
+        return "joint_conditional_nll"
+    if architecture == "opl_gru":
+        return "masked_value_mse_plus_modality_bce_plus_mask_bce"
+    return "masked_value_mse_plus_modality_bce"
 
 
 def validate_temporal_config(config):
@@ -133,7 +144,7 @@ def validate_temporal_config(config):
         or config.get("feature_mode", "base") not in {"base", "multiscale"}
         or config["window_ms"] != 15000
         or config["value_transform"] != "asinh_prepared_normal_fit_z"
-        or config["score"] != "masked_value_mse_plus_modality_bce"
+        or config["score"] != _expected_score(architecture)
         or config.get("text_control", "actual") not in {"actual", "zero", "reverse_past"}
         or config["training"]["checkpoint"] != "last"
         or config["training"]["device"] not in {"cpu", "cuda"}

@@ -27,6 +27,25 @@ from src.service.modeling.temporal import (
 from src.service.modeling.temporal_tuning import prepare_inner
 
 PAIRED_ARCHITECTURES = ("masked_ar", "rbf", "unordered_history")
+PAF_CONFIG_PATHS = {
+    "paf_flow": "configs/service/tt_temporal_prior_paf_gpu_b_v1.json",
+    "paf_g_flow": "configs/service/tt_temporal_prior_paf_g_gpu_b_v1.json",
+}
+BASELINE_CONFIG_PATH = "configs/service/tt_temporal_prior_gpu_b_v1.json"
+OPL_CONFIG_PATH = "configs/service/tt_temporal_prior_opl_gpu_b_v1.json"
+
+
+def architecture_config_paths(architecture):
+    # PAF 配置文件名不带 "gru_" 前缀，且必须与 A0 同批训练，spec §7 要求逐臂同 seed 对比。
+    if architecture in PAF_CONFIG_PATHS:
+        return {"baseline": BASELINE_CONFIG_PATH, architecture: PAF_CONFIG_PATHS[architecture]}
+    if architecture == "opl_gru":
+        # OPL 配置文件名不带 "gru_" 前缀；同样与 A0 同批训练，保证同 seed 配对。
+        return {"baseline": BASELINE_CONFIG_PATH, "opl_gru": OPL_CONFIG_PATH}
+    paths = {architecture: f"configs/service/tt_temporal_prior_gru_{architecture}_gpu_b_v1.json"}
+    if architecture in PAIRED_ARCHITECTURES:
+        paths = {"baseline": BASELINE_CONFIG_PATH, **paths}
+    return paths
 
 
 def main(argv=None):
@@ -45,6 +64,9 @@ def main(argv=None):
             "gpg_h",
             "gpg_c",
             "gpg_random",
+            "paf_flow",
+            "paf_g_flow",
+            "opl_gru",
             *PAIRED_ARCHITECTURES,
         ],
     )
@@ -61,11 +83,7 @@ def main(argv=None):
     if args.architecture:
         if args.residual_only:
             raise ValueError("Choose one independent architecture")
-        paths = {
-            args.architecture: f"configs/service/tt_temporal_prior_gru_{args.architecture}_gpu_b_v1.json"
-        }
-        if args.architecture in PAIRED_ARCHITECTURES:
-            paths = {"baseline": "configs/service/tt_temporal_prior_gpu_b_v1.json", **paths}
+        paths = architecture_config_paths(args.architecture)
     configs = {name: json.loads(Path(path).read_text()) for name, path in paths.items()}
     for config in configs.values():
         validate_temporal_config(config)
@@ -99,6 +117,7 @@ def main(argv=None):
                     inner,
                     inputs,
                     settings,
+                    validation_ids=set(audit["validation_ids"]),
                     progress=lambda record: recorder.log_epoch(
                         {
                             f"{name}_seed{seed}_fit_loss": record["mean_loss"],
@@ -141,6 +160,7 @@ def main(argv=None):
                         else 0
                     ),
                     training_history=history,
+                    validation_nll=[record["validation_nll"] for record in history],
                 )
                 results.append(row)
                 print(
