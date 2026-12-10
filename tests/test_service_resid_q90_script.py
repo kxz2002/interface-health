@@ -502,3 +502,29 @@ def test_fields_follow_model_target_order():
 
     assert list(script.FIELDS) == RESOURCE + EXECUTION + list(LOG_STAT_FIELDS)
     assert [script.FIELDS[k] for k in script.CONSTANT_INDEX] == list(script.CONSTANT_FIELDS)
+
+
+def _wide_test_scope():
+    split = np.array(["test"] * 10135 + ["calibration"] * 5)
+    label = np.zeros(len(split))
+    label[:289] = 1.0
+    main = np.zeros(len(split), dtype=bool)
+    main[:289] = True
+    main[289:3141] = True
+    return split, label, main
+
+
+def test_evaluation_counts_use_main_list_not_whole_test_split():
+    split, label, main = _wide_test_scope()
+
+    assert script.check_evaluation_counts(split, label, main) == (3141, 289, 2852)
+    with pytest.raises(ValueError, match="Unexpected evaluation scope"):
+        script.check_evaluation_counts(split, label)
+
+
+def test_evaluation_mask_must_select_test_windows_only():
+    split, label, main = _wide_test_scope()
+    main[-1] = True
+
+    with pytest.raises(ValueError, match="must be test windows"):
+        script.check_evaluation_counts(split, label, main)

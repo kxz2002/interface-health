@@ -83,12 +83,14 @@ def _finite(value):
 EXPECTED_COUNTS = (3141, 289, 2852)
 
 
-def check_evaluation_counts(split, label):
+def check_evaluation_counts(split, label, evaluation=None):
     # 与 service_prior_gru_paired.py 同一口径：评价集冻结为 v3 的 3141 窗 = 289 正 + 2852 负。
     # 口径漂移时 AP 不可与上一轮比较，所以在出分数前直接失败。
     split = np.asarray(split)
     label = np.asarray(label, dtype=float)
-    rows = split == "test"
+    rows = split == "test" if evaluation is None else np.asarray(evaluation, dtype=bool)
+    if rows.shape != split.shape or (split[rows] != "test").any():
+        raise ValueError("Evaluation rows must be test windows")
     counts = (int(rows.sum()), int((label[rows] == 1.0).sum()), int((label[rows] == 0.0).sum()))
     if counts != EXPECTED_COUNTS:
         raise ValueError(
@@ -318,8 +320,8 @@ def _d2_group(cache, reference, rows):
     )
 
 
-def _d2(cache, label, reference, excess, calibration):
-    test = cache["split"] == "test"
+def _d2(cache, label, reference, excess, calibration, evaluation):
+    test = evaluation
     cutoff = np.quantile(excess[calibration], PRIMARY_QUANTILE)
     # 超出量全为 0 时 cutoff 也是 0，要求 excess > 0 才不会把所有窗口都当成“最高 1%”。
     top = calibration & (excess >= cutoff) & (excess > 0)
@@ -335,8 +337,8 @@ def _d2(cache, label, reference, excess, calibration):
     )
 
 
-def _d3(cache, label, case, reference):
-    positive = (cache["split"] == "test") & (label == 1.0)
+def _d3(cache, label, case, reference, evaluation):
+    positive = evaluation & (label == 1.0)
     r = np.asarray(cache["r"], dtype=float)
     result = {}
     for key in PRESERVE_CASES:
@@ -366,8 +368,8 @@ def _d3(cache, label, case, reference):
     return result
 
 
-def _d4(cache, label, excess, calibration):
-    test = cache["split"] == "test"
+def _d4(cache, label, excess, calibration, evaluation):
+    test = evaluation
     groups = dict(
         calibration_normal=calibration,
         test_normal=test & (label == 0.0),
@@ -382,7 +384,7 @@ def _d4(cache, label, excess, calibration):
     }
 
 
-def run_core(cache, label, case):
+def run_core(cache, label, case, evaluation=None):
     label = np.asarray(label, dtype=float)
     case = np.asarray(case).astype(str)
     split = np.asarray(cache["split"])
@@ -391,6 +393,9 @@ def run_core(cache, label, case):
         raise ValueError("label and case must have one entry per cached window")
     if set(split.tolist()) - set(SPLITS):
         raise ValueError("cache split must be fit/calibration/test")
+    evaluation = split == "test" if evaluation is None else np.asarray(evaluation, dtype=bool)
+    if evaluation.shape != (size,) or (split[evaluation] != "test").any():
+        raise ValueError("evaluation must select test windows only")
     fit = fit_normal_mask(split, label)
     calibration = calibration_mask(split, label)
     if not np.array_equal(fit, split == "fit") or not (label[fit] == 0.0).all():
@@ -409,9 +414,9 @@ def run_core(cache, label, case):
     }
     diagnostics = {
         "d1_fit_over_calibration_q90": _d1(cache, reference, calibration),
-        "d2_constant_field_share": _d2(cache, label, reference, excess, calibration),
-        "d3_preserve_positive_exceedance": _d3(cache, label, case, reference),
-        "d4_value_loss_stability": _d4(cache, label, excess, calibration),
+        "d2_constant_field_share": _d2(cache, label, reference, excess, calibration, evaluation),
+        "d3_preserve_positive_exceedance": _d3(cache, label, case, reference, evaluation),
+        "d4_value_loss_stability": _d4(cache, label, excess, calibration, evaluation),
     }
     return dict(
         reference=reference,
@@ -536,8 +541,11 @@ def main(argv=None):
             raise ValueError("Evaluation labels differ from the prepared run labels")
         label = labels.label.to_numpy(float)
         case = labels.case_id.astype(str).to_numpy()
-        check_evaluation_counts(cache["split"], label)
-        core = run_core(cache, label, case)
+        # 主评估是固定名单 main_test(3141 窗)，不是整个 test split(10135 窗)；
+        # 其余 test 窗只属于扩展/诊断范围，混进来 AP 与上一轮不可比。
+        evaluation = np.isin(cache["sample_id"], sorted(outer.lists.main_test))
+        check_evaluation_counts(cache["split"], label, evaluation)
+        core = run_core(cache, label, case, evaluation)
 
         lists = outer.lists
         binding = content_hash(dict(config=config, parents=provenance["parents"]))
@@ -580,9 +588,7 @@ def main(argv=None):
                 score_scope="test",
             )
             headline[name] = _headline(reports[name])
-            per_case[name] = per_case_table(
-                values, label, case, cache["split"] == "test", used[name]
-            )
+            per_case[name] = per_case_table(values, label, case, evaluation, used[name])
         recorder.log_epoch(
             {
                 f"{name}_{metric}": headline[name][metric]
