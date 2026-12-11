@@ -76,7 +76,7 @@
 | process_count / error_rate / unmatched_count | — | — | — | 无意义，见下 |
 
 - 三个退化字段的 calibration q90 是浮点噪声（约 1e-14、1e-38、1e-21），fit q90 落在下限 1e-4 上，比值跨 seed 在 1e2 到 1e33 之间乱跳。参照在这三个字段上实际由下限决定。
-- `event_count` 与 `observation_count` 的 fit q90 稳定地约为 calibration 的一半，原因未查明。
+- `event_count` 与 `observation_count` 的 fit q90 稳定地约为 calibration 的一半。写作本节时原因未查明；事后补充诊断见 `postdiag-results.md` §2：两个不依赖 A0 的对照预测器同一比值约 1.0，差距来自 A0 在这两个字段上的训练内残差偏小，不是 fit 与 calibration 的数据差异。
 - 该比值在 D、C 两个臂里与 B 相同（同一个参照）。
 
 **诊断 3：preserve 正窗超出哪些字段**

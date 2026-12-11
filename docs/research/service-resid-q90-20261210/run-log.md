@@ -17,8 +17,11 @@
 | T6 | 2134551 | C/D 核心模块与测试 | `src/service/modeling/resid_quantile.py`、`tests/test_service_resid_quantile.py`（并给 `resid_q90.py` 加了共用的 `excess_from_bounds`） |
 | T7 | a7cca24 | C/D 脚本、冻结配置与测试 | `scripts/service_resid_quantile.py`、`configs/service/tt_gru_resid_quantile_gpu_b_v1.json`、`tests/test_service_resid_quantile_script.py` |
 | T8 | a799f35 | C1/D1 汇总与门 G_D | `resid_quantile_summary.json`、`d-results.md`、`scripts/service_resid_quantile_summary.py` |
-| 补充诊断 | ae39767 | 事后诊断脚本与测试（未运行，见末节） | `scripts/service_resid_q90_postdiag.py`、`tests/test_service_resid_q90_postdiag.py` |
+| 补充诊断 | ae39767 | 事后诊断脚本与测试（首版，gpu-b 首跑失败，见末节） | `scripts/service_resid_q90_postdiag.py`、`tests/test_service_resid_q90_postdiag.py` |
 | 诊断补齐 | 7fffe4b | 预登记诊断 1、3 的逐 seed 数值 | `b-results.md`、`d-results.md` |
+| run-log | 08da023 | 本文件首版 | `run-log.md` |
+| T9 审计 | a4fbe4a | 审计记录与 3 处文档修正 | `t9-audit.md`、`b-results.md`、`d-results.md`、`run-log.md` |
+| 补充诊断修复 | f126329 | 修 `load_cache` 未定义，补 4 个加载路径测试 | `scripts/service_resid_q90_postdiag.py`、`tests/test_service_resid_q90_postdiag.py` |
 
 ## 远端部署
 
@@ -29,6 +32,8 @@ gpu-b 上 `git fetch origin` 会 TLS 超时，一律用 bundle：本机 `git bun
 | `resid-7897a8f` | 7897a8f | `703de86aee5e27b8d3944f8285fdfb148df6220624f4e7621b7b33d08fec9598` |
 | `resid-683908b` | 683908b | `1deb654f5e43ec9a0c52266dcbcd0d982062aff8966dcc3ec4f9326a66248371` |
 | `resid-a7cca24` | a7cca24（detached） | `c30bf41b13ce70df17180bdcf9f0536f17e679769f95d55aea5e94d18eea5f48`（远端 `/tmp/resid-a7cca24.bundle`） |
+| `resid-a4fbe4a` | a4fbe4a（detached） | `928428089740cc2f54b0c692521f8493b2736398e322348d7cc103a95a406357`（补充诊断首跑，失败，见补充诊断一节） |
+| `resid-f126329` | f126329（detached） | `70fb8c7f228244696ac6338c72eaf6ea52d1d992a67b34c982e6661b30f8f737`（补充诊断成功运行） |
 
 `resid-7897a8f` 的 worktree 已注销，目录和其中的输出还在。
 
@@ -85,13 +90,31 @@ done
 - 汇总在 gpu-b 的 `resid-a7cca24` 内运行 `scripts/service_resid_quantile_summary.py`，参数为 `--run-root <resid-a7cca24/outputs/service> --b-run-root <resid-683908b/outputs/service> --tag 20261210-a --out docs/research/service-resid-q90-20261210/resid_quantile_summary.json`。
 - 结果文件当时只留在 worktree 里，a799f35 才入库；入库时脚本经 black 格式化，json 补了末尾换行。
 
-## 补充诊断（已入库，未运行）
+## 补充诊断（事后，不计入判据，cuda 环境只读 B 臂产物）
 
-- 脚本 `scripts/service_resid_q90_postdiag.py`（sha256 `8d080844fc314819dcc03f6c75c0c95ce9a1a41bb05c7b0221d6a6748ae98bcb`）与测试 `tests/test_service_resid_q90_postdiag.py`（sha256 `bfbc4b63086782c6d0f824f72cd8d760bdb61883cdaa3655ff1b25d8fc24e45f`）在 ae39767 入库，本机 20 个测试通过。
-- 部署到 gpu-b 被自动模式的安全分类器拦下（git bundle 与 rsync 两个文件都被拒），尚未运行。
-- 放行后的运行方式：按上节部署到 `resid-<sha>` 干净 worktree，然后
-  `PYTHONPATH=$PWD python scripts/service_resid_q90_postdiag.py --prepared <同 B> --preparation <同 B> --label-bundle <同 B> --b-run-root ~/Code/Repos/interface-health-runs/resid-683908b/outputs/service --tag 20261210-a --out <新路径>/resid_q90_postdiag.json`。
-- 脚本只读 B 臂产物，重建的参照、超出量、q99 阈值、逐 Case 表与已发布产物逐项核对，不一致即失败。
+- 脚本 `scripts/service_resid_q90_postdiag.py` 与测试 `tests/test_service_resid_q90_postdiag.py` 首版在 ae39767 入库（本机 20 个测试通过）。部署到 gpu-b 时先被自动模式的安全分类器拦下（`git bundle` 与 `rsync` 都被拒，理由是 gpu-b 不在可信目的地列表）。用户在 `~/.claude/settings.json` 的 `autoMode.environment` 里把 gpu-b 加入可信目的地后重试放行。
+- **首次运行失败**：`resid-a4fbe4a`（detached @ a4fbe4a，bundle sha256 `928428089740cc2f54b0c692521f8493b2736398e322348d7cc103a95a406357`，本机与远端一致）。`_load_seed` 里 `load_cache` 没有 `b_script.` 前缀，读 cache 时抛 `NameError`（脚本第 490 行），rc=1，用时约 1 分 26 秒。输出目录 `outputs/service/resid-q90-postdiag-20261211-a` 已创建但为空。原因：首版测试只覆盖纯函数，没有执行 `_load_seed` 与 `main`。
+- **修复**：f126329 补 `b_script.` 前缀并加 4 个加载路径测试（本机 24 个通过）。
+- **成功运行**：`resid-f126329`（detached @ f126329，bundle sha256 `70fb8c7f228244696ac6338c72eaf6ea52d1d992a67b34c982e6661b30f8f737`，本机与远端一致），运行前 `git status --porcelain` 为空。输出 `outputs/service/resid-q90-postdiag-20261211-a/resid_q90_postdiag.json`，三个 seed 均记录 `device = cuda`，rc=0，约 2 分 18 秒。
+- 命令（路径已展开 `~`）：
+
+```bash
+W=~/Code/Repos/interface-health-runs/resid-f126329
+O=$W/outputs/service/resid-q90-postdiag-20261211-a
+I=~/Code/Repos/interface-health/outputs/service
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W \
+python scripts/service_resid_q90_postdiag.py \
+  --prepared $I/model-task9-prepared-20261208-v3-refilter \
+  --preparation $I/preparation-exploratory-20261020-task4 \
+  --label-bundle $I/tt-labels-a-v3-pool-dns-excluded-20261027-worktree \
+  --b-run-root ~/Code/Repos/interface-health-runs/resid-683908b/outputs/service \
+  --tag 20261210-a --out $O/resid_q90_postdiag.json
+```
+
+- 产物回传：rsync 到本机后核对 sha256，本机与 gpu-b 同为 `bff89b79ff9c80970b6b8dd70884f83861f8fa7ca797298b06513e77bdba1e12`（205159 字节）。入库版本只比它多一个文件末尾换行（205160 字节，sha256 `eb5a26af545bb0bfa528884ad787b85d038c4f8e6b7036d205791cb7a818db4d`），与另两份 summary 的处理一致。结果说明见 `postdiag-results.md`。
+- 脚本与测试的最终 sha256（gpu-b 的 `resid-f126329` 与本机一致）：`scripts/service_resid_q90_postdiag.py` `6b4215b89b784a7341acc95dc9b351ba2df5331a0093895bb869586f29a70910`，`tests/test_service_resid_q90_postdiag.py` `38d19cd4e92ca1572465a469dc130330dd566a65800f08492a89637f10e15c81`。
+- 脚本只读 B 臂产物。重建的参照、超出量、q99 阈值与逐 Case 表和已发布产物逐项核对，三个 seed 均一致，不一致即失败。
+- 这次运行**没有**经过 T9 审计的 A–G 复核；其结果只作解释性线索，不进任何判定。
 
 ## T9 审计
 
