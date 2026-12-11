@@ -1,0 +1,15 @@
+{
+  "schema_version": "service-gru-resid-quantile-v1",
+  "variants": ["C1", "D1"],
+  "embedding_dim": 16,
+  "mlp_hidden": 64,
+  "tau": 0.9,
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "epochs": 50,
+  "shrinkage_count": 32,
+  "relative_floor": 0.1,
+  "absolute_floor": 0.0001,
+  "quantile": 0.9
+}
