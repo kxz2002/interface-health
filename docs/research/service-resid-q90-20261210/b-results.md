@@ -37,7 +37,7 @@
 - B1 的增益主要在整体 AP。preserve 召回上，seed1 低于 A0，seed42 的 DISKIO 与 A0 持平，所以 B1 不过路径 Q。
 - B2 的 preserve 召回三个 seed 都高于 A0，但整体 q99 召回和 AP 下降明显，触发 Q 的红线。
 - 诊断 2：四个恒定字段在 calibration Normal 超出量中占比约 6.5%（最高 1% 的窗约 12.8%），三个 seed 一致。Normal 的 q99 不由它们决定，没有重蹈 σ 塌缩。
-- 诊断 1：`error_rate` 的 fit / calibration q90 比值约 1e33（fit 上 q90 ≈ 0），由 §3 的恒定字段下限处理；`memory_usage_ratio` 的最大比值约 36。
+- 诊断 1：比值 = fit q90 / calibration q90。`process_count`、`error_rate`、`unmatched_count` 的 calibration q90 是浮点噪声（约 1e-14、1e-38、1e-21），fit q90 落在下限 1e-4 上，比值跨 seed 在 1e2 到 1e33 之间乱跳，没有含义；这三个字段的参照实际由下限决定。其余字段的比值中位数在三个 seed 上稳定：`cpu_cores` 1.04–1.08，`duration_*` 0.77–1.03，`max_matched_fraction` 0.95–1.09，`matched_template_count` 0.88–1.20，`memory_usage_ratio` 1.48–2.00（服务间离散，最大 36），`event_count` 0.46–0.48，`observation_count` 0.46–0.47。逐字段表见 d-results.md 诊断 1。
 - 诊断 3：preserve 正窗上 `cpu_cores`、`process_count`、`memory_usage_ratio` 的超出率基本为 100%，`matched_template_count` 为 97%–100%。
 - 诊断 4：A0 value_loss 在 calibration Normal 上均值约 0.264、标准差约 0.371；B 的超出量在 Normal 窗上均值约 0.10–0.15、标准差约 0.30–0.34；三个 seed 几乎一致。
 - 所有结论均为“在本协议下、探索性”。

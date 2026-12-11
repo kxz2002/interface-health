@@ -58,7 +58,54 @@
 
 ## 预登记诊断（不计入判据）
 
-诊断 1（fit 与 calibration q90 比值）与诊断 3（preserve 正窗超出哪些字段）的数值在 `resid_quantile_summary.json` 的 `diagnostics` 中，本文不展开，归档前补读。
+**诊断 1：fit 与 calibration 的 q90 比值（B 参照，比值 = fit q90 / calibration q90）**
+
+各字段在 25 个服务上的比值中位数，逐 seed：
+
+| 字段 | seed1 | seed2 | seed42 | 读法 |
+|---|---|---|---|---|
+| cpu_cores | 1.08 | 1.04 | 1.04 | 接近 1 |
+| duration_mean_ms | 1.03 | 1.01 | 0.96 | 接近 1 |
+| duration_p95_ms | 0.89 | 0.85 | 0.93 | 接近 1 |
+| duration_max_ms | 0.84 | 0.80 | 0.77 | 略低 |
+| max_matched_fraction | 0.95 | 0.99 | 1.09 | 接近 1 |
+| matched_template_count | 1.11 | 0.88 | 1.20 | 接近 1，服务间离散大（最大 54） |
+| memory_usage_ratio | 2.00 | 1.64 | 1.48 | 偏高，服务间离散大（最大 36） |
+| event_count | 0.48 | 0.46 | 0.47 | 约为一半 |
+| observation_count | 0.46 | 0.47 | 0.46 | 约为一半 |
+| process_count / error_rate / unmatched_count | — | — | — | 无意义，见下 |
+
+- 三个退化字段的 calibration q90 是浮点噪声（约 1e-14、1e-38、1e-21），fit q90 落在下限 1e-4 上，比值跨 seed 在 1e2 到 1e33 之间乱跳。参照在这三个字段上实际由下限决定。
+- `event_count` 与 `observation_count` 的 fit q90 稳定地约为 calibration 的一半，原因未查明。
+- 该比值在 D、C 两个臂里与 B 相同（同一个参照）。
+
+**诊断 3：preserve 正窗超出哪些字段**
+
+任一字段超出 q90 的正窗比例：
+
+| 臂 | CPU_preserve（seed 1/2/42） | DISKIO_preserve（seed 1/2/42） |
+|---|---|---|
+| B | 1.00 / 0.90 / 0.97 | 1.00 / 0.97 / 1.00 |
+| C | 1.00 / 0.90 / 0.95 | 1.00 / 0.97 / 0.97 |
+| D | 1.00 / 0.97 / 0.95 | 1.00 / 1.00 / 1.00 |
+
+B 参照下各字段的超出率（三个 seed）：
+
+| 字段 | CPU_preserve | DISKIO_preserve |
+|---|---|---|
+| cpu_cores | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| process_count | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| memory_usage_ratio | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 0.97 |
+| matched_template_count | 0.97 / 0.23 / 0.26 | 1.00 / 0.29 / 0.55 |
+| max_matched_fraction | 0.59 / 0.05 / 0.13 | 0.58 / 0.13 / 0.21 |
+| observation_count | 0.13 / 0.05 / 0.05 | 0.45 / 0.13 / 0.16 |
+| event_count | 0.08 / 0.10 / 0.23 | 0.37 / 0.18 / 0.24 |
+| duration_* | 0.03–0.38 | 0.05–0.21 |
+| error_rate、unmatched_count | 0.00 | 0.00 |
+
+- 正窗的超出量集中在 `cpu_cores`（B 参照下每窗平均超出 18–24，DISKIO 为 11–13）；`process_count` 每窗平均超出 0.67（CPU）与 3.36（DISKIO），`memory_usage_ratio` 为 0.7–2.2，其余字段都在 1 以下。
+- `process_count` 的超出是下限造成的：参照为 1e-4，正窗取值偏离 fit 恒定值即超出。
+- 正窗几乎都超出 q90，但 q99 召回没有跟着升高（B1 的 preserve 召回见 b-results.md，D1 见上文）。预登记诊断到此为止。
 
 **诊断 5：calibration Normal 上 q̂ 的覆盖率（目标 0.9）**
 
