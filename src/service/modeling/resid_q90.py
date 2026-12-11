@@ -22,28 +22,34 @@ class Q90Reference:
     floor: np.ndarray
 
 
-def _validate(errors, observed, services):
+def _validate_residuals(errors, observed):
     errors = np.asarray(errors, dtype=float)
     observed = np.asarray(observed)
-    services = np.asarray(services)
     if (
         errors.ndim != 2
         or errors.shape[1] != N_FIELDS
         or observed.shape != errors.shape
         or observed.dtype != bool
-        or services.shape != (len(errors),)
     ):
-        raise ValueError("Residual shape, boolean observed mask or services shape is invalid")
+        raise ValueError("Residual shape or boolean observed mask is invalid")
     if np.isnan(errors).any():
         raise ValueError("Residuals must not contain NaN, even at unobserved positions")
     if not np.isfinite(errors[observed]).all():
         raise ValueError("Observed residuals must be finite")
     if (errors[observed] < 0).any():
         raise ValueError("Observed squared residuals must be nonnegative")
+    # 观测位外的值可能是任意填充（含极端值），统一清零，后续任何运算都不得读到原值。
+    return np.where(observed, errors, 0.0), observed
+
+
+def _validate(errors, observed, services):
+    errors, observed = _validate_residuals(errors, observed)
+    services = np.asarray(services)
+    if services.shape != (len(errors),):
+        raise ValueError("Residual q90 services shape is invalid")
     if any(not isinstance(name, str) or not name for name in services.tolist()):
         raise ValueError("Residual q90 requires nonempty string service IDs")
-    # 观测位外的值可能是任意填充（含极端值），统一清零，后续任何运算都不得读到原值。
-    return np.where(observed, errors, 0.0), observed, services
+    return errors, observed, services
 
 
 def fit_q90_reference(errors, observed, services, fit_ids_mask) -> Q90Reference:
@@ -84,6 +90,18 @@ def fit_q90_reference(errors, observed, services, fit_ids_mask) -> Q90Reference:
     )
 
 
+def excess_from_bounds(errors, observed, bounds) -> np.ndarray:
+    # B 的服务级参照与 C/D 的逐窗网络输出共用这一处计算，两者的评分差异只能来自 bounds。
+    errors, observed = _validate_residuals(errors, observed)
+    bounds = np.asarray(bounds, dtype=float)
+    if bounds.shape != errors.shape:
+        raise ValueError("Bounds shape must match the residual shape")
+    if not np.isfinite(bounds).all():
+        raise ValueError("Bounds must be finite")
+    excess = np.where(observed, np.maximum(errors - bounds, 0.0), 0.0)
+    return excess.sum(1) / np.maximum(observed.sum(1), 1)
+
+
 def excess_loss(errors, observed, services, reference: Q90Reference) -> np.ndarray:
     errors, observed, services = _validate(errors, observed, services)
     unknown = sorted(set(services.tolist()) - set(reference.q90))
@@ -92,8 +110,7 @@ def excess_loss(errors, observed, services, reference: Q90Reference) -> np.ndarr
     bounds = (
         np.stack([reference.q90[name] for name in services.tolist()]) if len(errors) else errors
     )
-    excess = np.where(observed, np.maximum(errors - bounds, 0.0), 0.0)
-    return excess.sum(1) / np.maximum(observed.sum(1), 1)
+    return excess_from_bounds(errors, observed, bounds)
 
 
 def _score_pair(first, second):
