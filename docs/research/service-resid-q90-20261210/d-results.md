@@ -142,3 +142,4 @@ q̂ 与 B 参照的逐字段相关（seed1，D / C）：cpu_cores 0.875 / 0.960�
 - 只有三个 seed，ΔAP 的 seed 间波动（-0.0017 到 +0.0028）大于均值，D−B、D−C 的符号不稳。
 - 判据 1 的通过只比门槛多 0.00085，换一个 seed 集合可能翻转。
 - 所有结论仅限本协议（selected17、v3 评估、calibration Normal q99 阈值），且为探索性。
+- C 臂的打乱范围：spec §5.2 写"在 fit 内按服务打乱"，plan T6 写"fit 内训练时和 calibration/test 评分时各自在同 split、同服务内置换"。实现按 plan，calibration、test 评分时 C 的输入隐状态取自同 split、同服务的另一窗，不是 fit 窗。结局由判据 1 与判据 2 决定，两者都不涉及 C，这处措辞差异不改变结局。

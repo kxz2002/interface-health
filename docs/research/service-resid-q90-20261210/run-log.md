@@ -81,7 +81,7 @@ done
 | resid-quantile-d-seed2-20261210-a | 3cb6327fe1a64dfe82cae1ffd093dce4 | cpu |
 | resid-quantile-d-seed42-20261210-a | 97486191ed7a473eb9abd65b691baa98 | cpu |
 
-- C/D 只读 B 的 `cache.npz`，不重跑 A0；MLP 在 cpu 上训练和评分，不占 GPU。
+- C/D 只读 B 的 `cache.npz`，不重跑 A0；MLP 在 cpu 上训练和评分，不占 GPU。`provenance.device` 的 `"cpu"` 是脚本里写死的，不是运行时探测。
 - 汇总在 gpu-b 的 `resid-a7cca24` 内运行 `scripts/service_resid_quantile_summary.py`，参数为 `--run-root <resid-a7cca24/outputs/service> --b-run-root <resid-683908b/outputs/service> --tag 20261210-a --out docs/research/service-resid-q90-20261210/resid_quantile_summary.json`。
 - 结果文件当时只留在 worktree 里，a799f35 才入库；入库时脚本经 black 格式化，json 补了末尾换行。
 
@@ -95,4 +95,4 @@ done
 
 ## T9 审计
 
-独立审计已派发（只读），结果待补。
+独立 subagent 只读审计，结果见 `t9-audit.md`。发现 3 处文档问题已改（b-results.md 的 ΔAUROC 舍入、B2 路径 P 不过的理由、诊断 4 的数值范围），其余为记录项。
