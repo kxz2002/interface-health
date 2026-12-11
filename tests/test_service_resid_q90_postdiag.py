@@ -3,12 +3,15 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from scripts import service_resid_q90 as b_script
 from scripts import service_resid_q90_postdiag as script
+from scripts.service_model import _reference
 from src.service.modeling.resid_q90 import excess_loss, fit_q90_reference
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -359,3 +362,182 @@ def test_cross_seed_table_has_one_row_per_field_and_seed():
 def test_synthetic_cache_passes_the_b_arm_verifier():
     cache, _, _, _, _ = synthetic()
     b_script.verify_cache(copy.deepcopy(cache))
+
+
+ARTIFACT_FILES = {
+    "cache": "cache.npz",
+    "resolved_config": "config.json",
+    "reference_state": "reference_state.json",
+    "thresholds": "thresholds.json",
+    "window_scores": "window_scores.parquet",
+    "per_case_q99": "per_case_q99.json",
+    "model": "model.pt",
+}
+
+
+def seed_run_dir(tmp_path, cache, label, case, seed=1):
+    run_dir = tmp_path / f"resid-q90-seed{seed}-20261210-a"
+    (run_dir / "run").mkdir(parents=True)
+    np.savez(run_dir / "run/cache.npz", **cache)
+    data = published(cache, label, case)
+    (run_dir / "run/config.json").write_text(
+        json.dumps({"schema_version": "service-gru-resid-q90-v1", "seed": seed})
+    )
+    (run_dir / "run/reference_state.json").write_text(json.dumps(data["reference_state"]))
+    (run_dir / "run/thresholds.json").write_text(json.dumps(data["thresholds"]))
+    (run_dir / "run/per_case_q99.json").write_text(json.dumps(data["per_case"]))
+    pd.DataFrame({"excess": data["excess"]}).to_parquet(
+        run_dir / "run/window_scores.parquet", index=False
+    )
+    (run_dir / "manifest.json").write_text(
+        json.dumps(
+            {
+                "provenance": {
+                    "device": "cuda",
+                    "parents": {
+                        "baseline": {"path": str(tmp_path / "baseline")},
+                        "prepared": {"path": str(tmp_path / "prepared")},
+                    },
+                }
+            }
+        )
+    )
+    return run_dir
+
+
+def label_tables(cache, label, case):
+    outer = SimpleNamespace(
+        labels=pd.DataFrame({"sample_id": cache["sample_id"], "label": label}),
+        lists=SimpleNamespace(main_test=set(cache["sample_id"][cache["split"] == "test"].tolist())),
+    )
+    tables = SimpleNamespace(
+        labels=pd.DataFrame({"sample_id": cache["sample_id"], "label": label, "case_id": case})
+    )
+    return tables, outer
+
+
+def patch_loader(monkeypatch, cache, values, context):
+    monkeypatch.setattr(script, "check_run", lambda run: None)
+    monkeypatch.setattr(
+        script, "artifact", lambda run, manifest, name: run / "run" / ARTIFACT_FILES[name]
+    )
+    monkeypatch.setattr(
+        script.torch,
+        "load",
+        lambda *args, **kwargs: {"config": {"training": {"seed": 1}}, "availability_prior": {}},
+    )
+    monkeypatch.setattr(
+        script,
+        "temporal_inputs",
+        lambda outer, windows, availability_prior=None: dict(
+            ids=cache["sample_id"].tolist(),
+            feature_order=list(script.FIELDS),
+            observed=cache["observed"],
+            values=values,
+            context=context,
+        ),
+    )
+    monkeypatch.setattr(script.b_script, "check_evaluation_counts", lambda *args, **kwargs: None)
+
+
+def test_load_seed_reads_the_published_b_artifacts(tmp_path, monkeypatch):
+    cache, label, case, values, context = synthetic()
+    run_dir = seed_run_dir(tmp_path, cache, label, case)
+    baseline = tmp_path / "baseline"
+    baseline.mkdir()
+    (baseline / "manifest.json").write_text(json.dumps({"artifacts": {"model": {}}}))
+    tables, outer = label_tables(cache, label, case)
+    patch_loader(monkeypatch, cache, values, context)
+    loaded = script._load_seed(run_dir, outer, tables)
+    assert loaded["seed"] == 1
+    assert loaded["device"] == "cuda"
+    assert loaded["baseline"] == str(tmp_path / "baseline")
+    np.testing.assert_array_equal(loaded["cache"]["r"], cache["r"])
+    np.testing.assert_array_equal(loaded["values"], values)
+    assert loaded["evaluation"].sum() == (cache["split"] == "test").sum()
+    out = script.run_seed(
+        loaded["cache"],
+        loaded["label"],
+        loaded["case"],
+        loaded["evaluation"],
+        loaded["values"],
+        loaded["context"],
+        loaded["published"],
+    )
+    assert out["windows"] == {"fit": 160, "calibration": 120, "test": 80}
+
+
+def test_load_seed_rejects_a_run_that_is_not_a_b_arm_run(tmp_path, monkeypatch):
+    cache, label, case, values, context = synthetic()
+    run_dir = seed_run_dir(tmp_path, cache, label, case)
+    (run_dir / "run/config.json").write_text(json.dumps({"schema_version": "other", "seed": 1}))
+    tables, outer = label_tables(cache, label, case)
+    patch_loader(monkeypatch, cache, values, context)
+    with pytest.raises(ValueError, match="not a B arm run"):
+        script._load_seed(run_dir, outer, tables)
+
+
+def test_label_tables_rejects_labels_that_differ_from_the_prepared_run():
+    cache, label, case, _, _ = synthetic()
+    tables, outer = label_tables(cache, label, case)
+    flipped = label.copy()
+    flipped[0] = 1.0 - flipped[0]
+    outer.labels["label"] = flipped
+    with pytest.raises(ValueError, match="labels"):
+        script._label_tables(tables, outer, cache)
+
+
+def test_main_writes_every_seed_and_the_cross_seed_table(tmp_path, monkeypatch):
+    cache, label, case, values, context = synthetic()
+    prepared = tmp_path / "prepared"
+    prepared.mkdir()
+    (prepared / "manifest.json").write_text("{}")
+    loaded = dict(
+        device="cuda",
+        baseline="baseline",
+        cache=cache,
+        label=label,
+        case=case,
+        evaluation=cache["split"] == "test",
+        values=values,
+        context=context,
+        published=published(cache, label, case),
+        prepared=_reference(prepared),
+    )
+    monkeypatch.setattr(
+        script,
+        "read_prepared",
+        lambda path: (SimpleNamespace(config={}, hashes={}, versions={}), SimpleNamespace(), {}),
+    )
+    monkeypatch.setattr(
+        script, "load_inputs", lambda *args, **kwargs: SimpleNamespace(hashes={}, versions={})
+    )
+    monkeypatch.setattr(
+        script,
+        "_load_seed",
+        lambda run_dir, outer, tables: {
+            **loaded,
+            "seed": int(run_dir.name.split("seed")[1].split("-")[0]),
+        },
+    )
+    out = tmp_path / "postdiag.json"
+    script.main(
+        [
+            f"--prepared={prepared}",
+            f"--preparation={tmp_path / 'preparation'}",
+            f"--label-bundle={tmp_path / 'bundle'}",
+            f"--b-run-root={tmp_path / 'runs'}",
+            "--tag=20261210-a",
+            f"--out={out}",
+        ]
+    )
+    data = json.loads(out.read_text())
+    assert data["note"].startswith("post-hoc")
+    assert set(data["seeds"]) == {"1", "2", "42"}
+    assert data["seeds"]["42"]["device"] == "cuda"
+    assert set(data["cross_seed"]) == {
+        "calibration_coverage",
+        "median_ratio",
+        "median_predictor_ratio",
+        "persistence_predictor_ratio",
+    }

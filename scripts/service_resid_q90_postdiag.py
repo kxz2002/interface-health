@@ -487,7 +487,7 @@ def _load_seed(run_dir, outer, tables):
     config = json.loads(artifact(run_dir, manifest, "resolved_config").read_text())
     if config.get("schema_version") != b_script.EXPECTED_CONFIG["schema_version"]:
         raise ValueError(f"{run_dir} is not a B arm run")
-    cache = load_cache(artifact(run_dir, manifest, "cache"))
+    cache = b_script.load_cache(artifact(run_dir, manifest, "cache"))
     b_script.verify_cache(cache)
     baseline = Path(manifest["provenance"]["parents"]["baseline"]["path"])
     check_run(baseline)
