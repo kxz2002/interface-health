@@ -43,3 +43,4 @@
 3. **修正 `observation_count` / `event_count` 的参照后重测 B1。** 诊断给出了偏低的原因，但没有测修正后的效果；这两个字段占 calibration Normal 全部超出量约 35%，但在最高 1% 的窗里只占约 17%，预计对 q99 阈值影响有限，需要实测。
 4. **B1 与 043 误差校准尚未在同协议下配对。** 若要回答“静态残差参照与误差校准谁更好”，需要同 seed、同阈值、同窗口集重跑。
 5. **CPU / DISKIO 漏报未改善。** 054 起就存在的问题，本轮路径 Q 未通过；`cpu_cores` 在 preserve 正窗上几乎总是超出，但与 Normal 的重叠决定了 q99 召回上不去，需要新的特征或新的数据而非新的头。
+6. **按字段取最大超出量的线索（待预登记，未测）。** preserve 正窗的超出量几乎全在 `cpu_cores` 一个字段上，被 B1 的 12 字段平均稀释；`cpu_cores` 单字段在两个 preserve Case 上召回 0.87 / 0.92。字段是看着测试集标签挑的，只能当线索。假设、约束与失败条件见 `docs/research/service-resid-q90-20261210/clue-b-arm.md`；面向外部评估的整轮摘要见同目录 `external-review-summary.md`。
