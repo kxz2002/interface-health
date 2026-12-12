@@ -1,7 +1,7 @@
 # 055 · 残差 q90 超出量与分位数网络：静态参照有一条很薄的线索，分位数网络无额外贡献
 
 - **日期**: 2026-12-12
-- **PR**: 待提（分支 `exp/service-resid-q90-20261210`）· **Commit**: `e506062`…`cc8576f` + 本文档
+- **PR**: #49（分支 `exp/service-resid-q90-20261210`）· **Commit**: `e506062`…`cc8576f` + 本文档
 - **类型**: Experiment / Feature / Docs / Test
 - **影响域**: Service 先验 GRU、`src/service/modeling/{resid_q90,resid_quantile}.py`、`scripts/service_resid_{q90,quantile}*.py`、`configs/service/tt_gru_resid_{q90,quantile}_gpu_b_v1.json`、`docs/research/service-resid-q90-20261210/`
 
