@@ -1,0 +1,8 @@
+{
+  "schema_version": "service-gru-resid-q90-v1",
+  "shrinkage_count": 32,
+  "relative_floor": 0.1,
+  "absolute_floor": 0.0001,
+  "quantile": 0.9,
+  "variants": ["B1", "B2"]
+}

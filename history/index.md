@@ -4,7 +4,7 @@
 
 详细文档放 [`entries/`](./entries/)。
 
-最新研究记录：[054 · PAF / PAF-G 与 OPL 头：两轮架构尝试均为负结果](entries/054-paf-opl-negative.md)。前序见 [053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)、[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
+最新研究记录：[055 · 残差 q90 超出量与分位数网络：静态参照有一条很薄的线索，分位数网络无额外贡献](entries/055-resid-q90-thin-clue.md)。前序见 [054 · PAF / PAF-G 与 OPL 头：两轮架构尝试均为负结果](entries/054-paf-opl-negative.md)、[053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)、[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
 
 ## 使用约定
 
@@ -83,6 +83,7 @@
 | [052](./entries/052-prototype-memory-d4-gate.md) | 2026-12-07 | Experiment / Docs / Test | 原型记忆瓶颈 D4 前提检验：冻结规则 H0 成立但差值主要来自 case 构成，不实现模块，分支收尾 | Service 先验 GRU、scripts/service_protomem_d4.py、tests/test_service_protomem_d4.py、docs/research/service-prototype-memory-20261206/ |
 | [053](./entries/053-gaf-gpg-v3-negative.md) | 2026-12-09 | Experiment / Docs | GAF / GPG 的 v3 评估：三条新臂全部无增益，邻居选择与观测条件化均无可测收益；记录 5 个后续方向 | Service 先验 GRU、configs/service/tt_temporal_prior_gru_{gaf,gaf_const,gpg_h,gpg_c,gpg_random}_gpu_b_v1.json、docs/research/service-prior-module-20261207/ |
 | [054](./entries/054-paf-opl-negative.md) | 2026-12-10 | Experiment / Feature / Docs / Test | PAF / PAF-G 条件密度与 OPL 头两轮均判负；σ 塌缩诊断、事后探针与 V5 对照留档 | Service 先验 GRU、src/service/modeling/{density,paf,paf_stress,paf_calibration}.py、src/service/modeling/temporal.py（OplPredictor）、scripts/service_paf_*.py、configs/service/tt_temporal_prior_{paf,paf_g,opl}_gpu_b_v1.json、docs/research/service-flow-20261209/ |
+| [055](./entries/055-resid-q90-thin-clue.md) | 2026-12-12 | Experiment / Feature / Docs / Test | 残差 q90 超出量（B1）与条件分位数网络（D1）：B1 的 ΔAP +0.0103 仅略过门槛、CPU / DISKIO 漏报未改善，分位数网络无额外贡献，不命名新架构；事后诊断与独立审计留档 | Service 先验 GRU、src/service/modeling/{resid_q90,resid_quantile}.py、scripts/service_resid_*.py、configs/service/tt_gru_resid_{q90,quantile}_gpu_b_v1.json、docs/research/service-resid-q90-20261210/ |
 
 ---
 
@@ -166,8 +167,8 @@
 
 |影响域|Entry|
 |---|---|
-|src/service/, configs/service/, scripts/service_experiment.py, scripts/prepare_service_data.py|033, 036, 039（时序先验、BERT与调参）, 040（机制消融与有界停止）, 041（当前窗语义收尾）, 042（原GRU有界改进、Normal闸门及MLflow核验）, 043（四方向独立验证与架构审计）, 044（八方向探索与分组GRU）, 051（AR / RBF 选型与停止决策）, 052（原型记忆 D4 脚本与前提检验，不实现模块）, 054（PAF / PAF-G 密度头、OPL 头、缺失压力与校准脚本）|
-|tests/test_service_*, tests/test_gru_*, docs/research/service-*|033, 035（新批研究目标、归档与后续入口）, 036（训练前准备）, 042（Normal闸门、因果残差及有界搜索）, 043（四方向、字典与context审计）, 044（内外checkpoint、分数重放与MLflow）, 051（配对消融档案与复盘）, 052（D4 测试、结论与分解脚本）, 054（PAF / OPL 测试、诊断数据、探针与 V5 对照）|
+|src/service/, configs/service/, scripts/service_experiment.py, scripts/prepare_service_data.py|033, 036, 039（时序先验、BERT与调参）, 040（机制消融与有界停止）, 041（当前窗语义收尾）, 042（原GRU有界改进、Normal闸门及MLflow核验）, 043（四方向独立验证与架构审计）, 044（八方向探索与分组GRU）, 051（AR / RBF 选型与停止决策）, 052（原型记忆 D4 脚本与前提检验，不实现模块）, 054（PAF / PAF-G 密度头、OPL 头、缺失压力与校准脚本）, 055（残差 q90 参照与分位数网络模块、脚本与配置）|
+|tests/test_service_*, tests/test_gru_*, docs/research/service-*|033, 035（新批研究目标、归档与后续入口）, 036（训练前准备）, 042（Normal闸门、因果残差及有界搜索）, 043（四方向、字典与context审计）, 044（内外checkpoint、分数重放与MLflow）, 051（配对消融档案与复盘）, 052（D4 测试、结论与分解脚本）, 054（PAF / OPL 测试、诊断数据、探针与 V5 对照）, 055（B / D 臂测试、事后诊断、总表与独立审计）|
 |AGENTS.md, CLAUDE.md, .gitignore, 新批selected17数据交接|035|
 |src/service/labeling/、scripts/label_service_data.py、TT标签版本与验收|037, 045|
 |scripts/service_revaluate_temporal.py、v3评价与历史模型分数复用|045, 051|
