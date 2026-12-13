@@ -1,7 +1,7 @@
 # 056 · 固定 max 聚合（M1）：补回 CPU / DISKIO 漏报，但整体与其他 Case 大面积退步，未过门 G_M
 
 - **日期**: 2026-12-13
-- **PR**: 待定（分支 `exp/service-resid-max-20261212`，自 `exp/service-resid-q90-20261210`）· **Commit**: `05be77b`…`d3f4f29` + 本文档
+- **PR**: #50（分支 `exp/service-resid-max-20261212`，自 `exp/service-resid-q90-20261210`，base 暂为该分支，#49 合并后改到 master）· **Commit**: `05be77b`…`d3f4f29` + 本文档
 - **类型**: Experiment / Test / Docs
 - **影响域**: Service 先验 GRU、`src/service/modeling/resid_q90.py`（`max_excess_from_bounds`、`score_m1`、`_excess_matrix`）、`scripts/service_resid_q90_max.py`、`tests/test_service_resid_q90_max*.py`、`docs/research/service-resid-q90-20261210/`
 
@@ -39,4 +39,4 @@
 2. **残差评分路线按预登记结束，下一步是跨模态预测的 brainstorming。** 不在 M1 上继续调参，也不据此改 B1 的定位：A0 仍是主模型，B1 仍是评分对照（055）。
 3. **选择器（按 Case 或按字段挑权重）不是 M1 的延续。** 能否同时保住 HTTPABORT 与 CPU / DISKIO 是另一个假设；按预登记它需要新的独立批次，建议规模为 2 次新 Normal、2 次独立 CPU 注入、2 次独立 DISKIO 注入，另加一类 A0 擅长的故障做退化检查。
 4. **`observation_count` / `event_count` 的参照偏低仍未修**（055 TODO 3），也没有在 M1 上测；它与 max 聚合是两个独立假设，没有合并做。
-5. **“增益来自静态 q90 评分规则”的表述仍偏强**（外部评估指出相减参照与截零、服务级与全局参照没有分离）。055、PR #49 正文与 `external-review-summary.md` 里的这句话尚未软化，是否改由用户决定。
+5. **“增益来自静态 q90 评分规则”的表述已软化，B1 三处改动仍未拆开。** 外部评估指出相减参照、截零、服务级对全局参照没有分离。055、`d-results.md`、`external-review-summary.md` 与 PR #49 正文已改为“分位数网络在静态参照之上没有可测的额外增益”，不再归因到评分规则（16b55f2）；要真正回答增益来自哪一处，仍需分别对照（055 TODO 7）。
