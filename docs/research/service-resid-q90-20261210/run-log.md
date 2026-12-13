@@ -119,3 +119,30 @@ python scripts/service_resid_q90_postdiag.py \
 ## T9 审计
 
 独立 subagent 只读审计，结果见 `t9-audit.md`。发现 3 处文档问题已改（b-results.md 的 ΔAUROC 舍入、B2 路径 P 不过的理由、诊断 4 的数值范围），其余为记录项。
+
+## M1（固定 max 聚合）运行（分支 `exp/service-resid-max-20261212`）
+
+预登记 `max-agg-prereg.md`（05be77b），实现与测试 08a8422、d3f4f29。M1 不训练、不重跑 A0，只读 B 臂三个 seed 的 `cache.npz` 重新评分。结果与判定见 `max-results.md`，汇总 json 为 `resid_q90_max.json`。
+
+- **部署**：`resid-d3f4f29`（detached @ d3f4f29），bundle sha256 `679ff34f708ef27a20b4f0b4042bdae3a4795ed912f1b62ec01c41bd0740d41a`（28657234 字节），本机与 gpu-b 一致。运行前 `git status --porcelain` 为空；脚本、两个测试文件与 `resid_q90.py` 的 sha256 与本机逐文件一致。
+- **先决检查**：gpu-b 上同一 worktree 内 `test_service_resid_q90_max.py`、`test_service_resid_q90_max_script.py`、`test_service_resid_q90_script.py` 共 87 个测试通过。
+- **运行**：一次，未重跑。设备无关（只做 numpy 重评分），输出 `outputs/service/resid-q90-max-20261212-a/resid_q90_max.json`，日志只打印失败判据列表 `["vs_a0.redline", "vs_b1.redline", "guard.other_cases"]`，rc=0。
+- **一致性检查**：三个 seed 的 A0 与 B1 都和已发布 B 臂产物逐项一致（参照状态、headline 指标、逐 Case q99 表、q99 阈值、`window_scores` 的三列），脚本才输出 M1；`resid_q90_max.json` 的 `reproduced_b_artifacts` 记录了这五项。
+- **产物回传**：scp 到本机后核对 sha256，本机与 gpu-b 同为 `233830859e618558505f594b1db5a7f02eadcebd0f41561ff41c4630902ddce7`（211898 字节）。入库版本只比它多一个文件末尾换行（211899 字节，sha256 `15402fbe0aeedf102fc36188a92a7884858f9c6a75afb174d2e459153c8b088b`），与其他 summary 的处理一致。
+- 命令（路径已展开 `~`）：
+
+```bash
+W=~/Code/Repos/interface-health-runs/resid-d3f4f29
+B=~/Code/Repos/interface-health-runs/resid-683908b/outputs/service
+I=~/Code/Repos/interface-health/outputs/service
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W \
+python scripts/service_resid_q90_max.py \
+  --prepared $I/model-task9-prepared-20261208-v3-refilter \
+  --preparation $I/preparation-exploratory-20261020-task4 \
+  --label-bundle $I/tt-labels-a-v3-pool-dns-excluded-20261027-worktree \
+  --b-run 1=$B/resid-q90-seed1-20261210-a --b-run 2=$B/resid-q90-seed2-20261210-a --b-run 42=$B/resid-q90-seed42-20261210-a \
+  --output $W/outputs/service/resid-q90-max-20261212-a
+```
+
+- **这次运行没有经过独立 subagent 审计**：只有脚本内置的 B 臂复现检查与单元测试。结果文档里的数字是我从 json 直接读出并复核的，没有第二个读者核对。
+- **部署前的 gpu-b 失联**：首次 scp 与两次只读 ssh 检查曾报 `Connection closed`，已向用户报告并等待恢复；恢复后从头重做部署，没有改端口或 ssh 配置，也没有改为本机运行（那会偏离预登记的运行环境）。
