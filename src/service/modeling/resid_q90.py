@@ -90,7 +90,7 @@ def fit_q90_reference(errors, observed, services, fit_ids_mask) -> Q90Reference:
     )
 
 
-def excess_from_bounds(errors, observed, bounds) -> np.ndarray:
+def _excess_matrix(errors, observed, bounds):
     # B 的服务级参照与 C/D 的逐窗网络输出共用这一处计算，两者的评分差异只能来自 bounds。
     errors, observed = _validate_residuals(errors, observed)
     bounds = np.asarray(bounds, dtype=float)
@@ -98,8 +98,19 @@ def excess_from_bounds(errors, observed, bounds) -> np.ndarray:
         raise ValueError("Bounds shape must match the residual shape")
     if not np.isfinite(bounds).all():
         raise ValueError("Bounds must be finite")
-    excess = np.where(observed, np.maximum(errors - bounds, 0.0), 0.0)
+    return observed, np.where(observed, np.maximum(errors - bounds, 0.0), 0.0)
+
+
+def excess_from_bounds(errors, observed, bounds) -> np.ndarray:
+    observed, excess = _excess_matrix(errors, observed, bounds)
     return excess.sum(1) / np.maximum(observed.sum(1), 1)
+
+
+def max_excess_from_bounds(errors, observed, bounds) -> np.ndarray:
+    # M1 与 B1 读同一个超出量矩阵，只有聚合不同：未观测位与未超出位都是 0，所以没有观测位的窗得 0，
+    # 观测位外的任意值也不可能成为最大值。
+    _, excess = _excess_matrix(errors, observed, bounds)
+    return excess.max(1)
 
 
 def excess_loss(errors, observed, services, reference: Q90Reference) -> np.ndarray:
@@ -131,3 +142,8 @@ def score_b1(excess, availability_loss) -> np.ndarray:
 def score_b2(a0_score, excess) -> np.ndarray:
     a0_score, excess = _score_pair(a0_score, excess)
     return a0_score + excess
+
+
+def score_m1(max_excess, availability_loss) -> np.ndarray:
+    max_excess, availability_loss = _score_pair(max_excess, availability_loss)
+    return max_excess + availability_loss
