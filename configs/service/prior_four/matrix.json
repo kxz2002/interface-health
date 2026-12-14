@@ -1,0 +1,26 @@
+{
+  "schema": "service-prior-four-matrix-v1",
+  "seeds": [
+    1,
+    2,
+    42
+  ],
+  "arms": [
+    "A0",
+    "A-CS",
+    "A-split",
+    "B-RKF",
+    "B-KF",
+    "C-CA",
+    "C-all",
+    "D-DLN",
+    "D-free"
+  ],
+  "main": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+  "local": "tt_per_case_balanced_v2_pool_dns_excluded",
+  "tie_tolerance": 0.001,
+  "local_cases": [
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em",
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em"
+  ]
+}

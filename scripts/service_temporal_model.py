@@ -30,6 +30,9 @@ from scripts.service_model import (
 from src.service.modeling.availability import fit_availability
 from src.service.modeling.config import content_hash
 from src.service.modeling.evaluation import annotate_calibration, calibrate, evaluate_run
+from src.service.modeling.prior_four import ARCHITECTURE as PRIOR_FOUR_ARCHITECTURE
+from src.service.modeling.prior_four import SCHEMA as PRIOR_FOUR_SCHEMA
+from src.service.modeling.prior_four import validate_arm
 from src.service.modeling.temporal import (
     VALUE_CORRECTION_MODELS,
     VALUE_CORRECTION_SCHEMAS,
@@ -53,6 +56,7 @@ ARCHITECTURE_SCHEMAS = {
     "service-temporal-prior-paf-g-v1": "paf_g_flow",
     "service-temporal-prior-opl-v1": "opl_gru",
     **VALUE_CORRECTION_SCHEMAS,
+    PRIOR_FOUR_SCHEMA: PRIOR_FOUR_ARCHITECTURE,
 }
 
 
@@ -112,6 +116,15 @@ def validate_temporal_config(config):
         training_keys.add("value_prediction")
     if architecture:
         training_keys.add("architecture")
+    paired = (
+        isinstance(config, dict)
+        and isinstance(config.get("training"), dict)
+        and ("paired_order" in config["training"])
+    )
+    if paired:
+        training_keys.add("paired_order")
+    if architecture == PRIOR_FOUR_ARCHITECTURE:
+        training_keys.add("correction")
     if architecture == "gaf_gru":
         training_keys.add("condition_mode")
     if architecture == "gpg_gru":
@@ -200,6 +213,18 @@ def validate_temporal_config(config):
     ):
         raise ValueError("Unsupported temporal experiment protocol")
     settings = config["training"]
+    if paired and (
+        settings["paired_order"] is not True
+        or schema not in {"service-temporal-prior-v1", PRIOR_FOUR_SCHEMA}
+        or config["context_windows"] != 4
+        or settings["hidden_dim"] != 32
+        or config["availability_prior"]["source"] != "normal_fit_per_service"
+    ):
+        raise ValueError("Unexpected paired prior-GRU protocol")
+    if architecture == PRIOR_FOUR_ARCHITECTURE:
+        if not paired:
+            raise ValueError("Prior-four arms require paired order")
+        validate_arm(settings["correction"])
     for name in ["hidden_dim", "epochs", "batch_size"]:
         if type(settings[name]) is not int or settings[name] < 1:
             raise ValueError("Temporal dimensions, epochs and batch size must be positive integers")
@@ -272,6 +297,8 @@ def main(argv=None):
     validate_temporal_config(config)
     if "architecture" in config["training"] and args.method != "gru":
         raise ValueError("Independent GRU architectures require method gru")
+    if config["training"].get("paired_order") and args.method != "gru":
+        raise ValueError("Paired prior-GRU protocol requires method gru")
     if args.text_cache_run is not None and "text_embedding" not in config:
         raise ValueError("Text cache requires the BERT architecture")
     if args.seed is not None:
