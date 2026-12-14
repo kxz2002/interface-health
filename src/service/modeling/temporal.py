@@ -28,6 +28,7 @@ def temporal_inputs(
     prepared,
     context_windows: int = 4,
     *,
+    sample_ids=None,
     availability_prior=None,
     text_embeddings=None,
     availability_prior_scope="per_service",
@@ -42,7 +43,12 @@ def temporal_inputs(
         raise ValueError("Unsupported temporal feature mode")
     if type(context_windows) is not int or context_windows < 1:
         raise ValueError("Temporal context must have a positive integer length")
-    ids = sorted(prepared.sample_ids)
+    if sample_ids is None:
+        ids = sorted(prepared.sample_ids)
+    else:
+        ids = sorted(sample_ids)
+        if not ids or len(ids) != len(set(ids)) or not set(ids) <= set(prepared.sample_ids):
+            raise ValueError("Temporal sample_ids must be a nonempty subset of prepared IDs")
     if text_embeddings is not None:
         text_embeddings = np.asarray(text_embeddings, dtype=np.float32)
         if (
@@ -258,18 +264,43 @@ class PriorFourPredictor(TemporalPredictor):
             torch.random.default_generator.manual_seed(seed + 1000)
             self.correction = make_correction(self.correction_spec, hidden_dim)
 
-    def forward(self, context, prior_logits=None, text_context=None):
+    def forward(self, context, prior_logits=None, text_context=None, correction_mode="full"):
         if text_context is not None:
             raise ValueError("Prior-four architectures accept numeric context only")
+        if correction_mode not in {"full", "off", "stop"}:
+            raise ValueError("Prior-four correction_mode must be one of: full, off, stop")
+        if correction_mode != "full" and self.correction_spec["arm"] != "A-split":
+            raise ValueError("Explicit prior-four correction modes require the A-split arm")
         _, hidden = self.recurrent(context)
         prediction = self.output(hidden[-1])
-        dv, dl = self.correction(context, hidden[-1])
-        value, logits = prediction[:, :12] + dv, prediction[:, 12:] + dl
+        if correction_mode == "off":
+            value, logits = prediction[:, :12], prediction[:, 12:]
+        else:
+            correction_hidden = hidden[-1].detach() if correction_mode == "stop" else hidden[-1]
+            dv, dl = self.correction(context, correction_hidden)
+            value, logits = prediction[:, :12] + dv, prediction[:, 12:] + dl
         if prior_logits is not None:
             if prior_logits.shape != logits.shape:
                 raise ValueError("Temporal prior logits must match batch and modalities")
             logits = logits + prior_logits
         return value, logits
+
+    def export_backbone(self):
+        device = next(self.parameters()).device
+        dtype = self.recurrent.weight_ih_l0.dtype
+        with torch.random.fork_rng(devices=[]):
+            backbone = TemporalPredictor(
+                input_dim=self.recurrent.input_size,
+                hidden_dim=self.recurrent.hidden_size,
+            ).to(device=device, dtype=dtype)
+        backbone.load_state_dict(
+            {
+                name: tensor.detach().clone()
+                for name, tensor in self.state_dict().items()
+                if name.startswith(("recurrent.", "output."))
+            }
+        )
+        return backbone
 
     def project_after_step(self):
         if self.correction_spec["arm"] == "D-DLN":
@@ -907,7 +938,12 @@ def _paf_components(model, tensors):
     )
 
 
-def _model_forward(model, inputs, tensors, selected):
+def _model_forward(model, inputs, tensors, selected, correction_mode=None):
+    if correction_mode is not None:
+        if not isinstance(model, PriorFourPredictor):
+            raise ValueError("correction_mode is only supported by prior-four models")
+        if correction_mode not in {"full", "off", "stop"}:
+            raise ValueError("Prior-four correction_mode must be one of: full, off, stop")
     if isinstance(model, _PafBase):
         return _paf_components(model, tensors)
     extra = {}
@@ -922,6 +958,14 @@ def _model_forward(model, inputs, tensors, selected):
             [lookup.get(services[index], -1) for index in selected],
             device=tensors["context"].device,
             dtype=torch.long,
+        )
+    if isinstance(model, PriorFourPredictor):
+        return model(
+            tensors["context"],
+            tensors["prior_logits"],
+            tensors.get("text_context"),
+            correction_mode="full" if correction_mode is None else correction_mode,
+            **extra,
         )
     return model(tensors["context"], tensors["prior_logits"], tensors.get("text_context"), **extra)
 
@@ -989,13 +1033,100 @@ def modulation_diagnostics(model, tensors, batch_size=1024):
     return {}
 
 
-def train_temporal(prepared, inputs, settings, progress=None, validation_ids=None):
+@torch.inference_mode(False)
+def fit_gradient_diagnostics(model, inputs, tensors, selected, correction_mode=None):
+    """Report numeric/BCE gradients of the fixed Normal fit probe without updating state."""
+    recurrent = getattr(model, "recurrent", None)
+    if recurrent is None:
+        raise ValueError("Fit gradient diagnostics require a shared GRU recurrent module")
+    device = next(model.parameters()).device
+    previous_mode = recurrent.training
+    devices = (
+        [device.index if device.index is not None else torch.cuda.current_device()]
+        if device.type == "cuda"
+        else []
+    )
+    try:
+        # fork_rng is needed because a diagnostic forward must not consume the training RNG;
+        # train mode is still required for cuDNN GRU to retain intermediates for autograd.
+        with torch.random.fork_rng(devices=devices):
+            recurrent.train()
+            with torch.enable_grad():
+                output = _model_forward(model, inputs, tensors, selected, correction_mode)
+                if isinstance(model, _PafBase):
+                    raise ValueError("Fit gradient diagnostics do not support PAF models")
+                if isinstance(model, OplPredictor):
+                    prediction, logits, mask_logits = output
+                    _, value_loss, availability_loss, _ = opl_loss(
+                        prediction,
+                        logits,
+                        mask_logits,
+                        tensors["values"],
+                        tensors["observed"],
+                        tensors["availability"],
+                    )
+                else:
+                    prediction, logits = output
+                    _, value_loss, availability_loss = temporal_loss(
+                        prediction,
+                        logits,
+                        tensors["values"],
+                        tensors["observed"],
+                        tensors["availability"],
+                    )
+                parameters = tuple(recurrent.parameters())
+                gradients = [
+                    torch.autograd.grad(
+                        loss.mean(),
+                        parameters,
+                        retain_graph=position == 0,
+                        allow_unused=True,
+                    )
+                    for position, loss in enumerate((value_loss, availability_loss))
+                ]
+    finally:
+        recurrent.train(previous_mode)
+
+    flattened = []
+    for gradients_for_loss in gradients:
+        flattened.append(
+            torch.cat(
+                [
+                    (gradient if gradient is not None else torch.zeros_like(parameter)).reshape(-1)
+                    for parameter, gradient in zip(parameters, gradients_for_loss)
+                ]
+            )
+        )
+    norms = [float(gradient.norm()) for gradient in flattened]
+    cosine = float(torch.nn.functional.cosine_similarity(*flattened, dim=0)) if all(norms) else None
+    return dict(
+        fit_ids=[inputs["ids"][int(index)] for index in selected],
+        value_loss=float(value_loss.mean().detach()),
+        availability_loss=float(availability_loss.mean().detach()),
+        shared_gru_gradient_norms=norms,
+        shared_gru_gradient_cosine=cosine,
+    )
+
+
+def train_temporal(
+    prepared,
+    inputs,
+    settings,
+    progress=None,
+    validation_ids=None,
+    *,
+    record_clip_rate=False,
+    record_fit_gradients=False,
+):
     indices = _fit_indices(prepared, inputs)
     if validation_ids is not None:
         # G1 的验证集必须与拟合集不相交，否则逐 epoch 验证 NLL 不再能反映泛化。
         overlap = set(validation_ids) & set(prepared.lists.fit)
         if not validation_ids or overlap:
             raise ValueError("Validation IDs must be nonempty and disjoint from fit IDs")
+    correction_mode = settings.get("correction_mode")
+    if correction_mode == "off":
+        raise ValueError("Prior-four training cannot use correction_mode='off'")
     set_seed(settings["seed"])
     device = torch.device(settings["device"])
     vocabulary = sorted(set(inputs["identity"].iloc[indices].canonical_service_id.astype(str)))
@@ -1016,16 +1147,26 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
         tensors["neighbor_features"] = torch.as_tensor(
             inputs["neighbor_features"][indices], device=device
         )
+    probe_size = min(128, len(indices))
+    probe_indices = indices[:probe_size]
+    probe_tensors = {name: tensor[:probe_size] for name, tensor in tensors.items()}
     history = []
     started = time.perf_counter()
     for epoch in range(1, settings["epochs"] + 1):
         model.train()
         total = 0.0
+        clipped = batches = 0
         order = torch.randperm(len(indices), device=device, generator=generator)
         for start in range(0, len(order), settings["batch_size"]):
             selected = order[start : start + settings["batch_size"]]
             batch = {name: tensor[selected] for name, tensor in tensors.items()}
-            output = _model_forward(model, inputs, batch, indices[selected.cpu().numpy()])
+            output = _model_forward(
+                model,
+                inputs,
+                batch,
+                indices[selected.cpu().numpy()],
+                correction_mode=correction_mode,
+            )
             if isinstance(model, _PafBase):
                 loss = output["score"].mean()
             elif isinstance(model, OplPredictor):
@@ -1053,9 +1194,12 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
                 raise ValueError("Nonfinite temporal training loss")
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
-            nn.utils.clip_grad_norm_(
+            norm = nn.utils.clip_grad_norm_(
                 model.parameters(), settings["gradient_clip"], error_if_nonfinite=True
             )
+            if record_clip_rate:
+                clipped += int(norm > settings["gradient_clip"])
+                batches += 1
             optimizer.step()
             if isinstance(model, PriorFourPredictor):
                 model.project_after_step()
@@ -1065,6 +1209,16 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
             mean_loss=total / len(indices),
             elapsed_seconds=time.perf_counter() - started,
         )
+        if record_clip_rate:
+            record["clip_rate"] = clipped / batches
+        if record_fit_gradients:
+            record["fit_gradients"] = fit_gradient_diagnostics(
+                model,
+                inputs,
+                probe_tensors,
+                probe_indices,
+                correction_mode=correction_mode,
+            )
         if paired:
             from .config import content_hash
 
@@ -1092,7 +1246,12 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
     return model, history
 
 
-def score_temporal(model, inputs, ids, batch_size=256):
+def score_temporal(model, inputs, ids, batch_size=256, *, correction_mode=None):
+    if correction_mode is not None:
+        if not isinstance(model, PriorFourPredictor):
+            raise ValueError("correction_mode is only supported by prior-four models")
+        if correction_mode not in {"full", "off", "stop"}:
+            raise ValueError("Prior-four correction_mode must be one of: full, off, stop")
     lookup = {sample_id: index for index, sample_id in enumerate(inputs["ids"])}
     ids = sorted(ids)
     indices = [lookup[sample_id] for sample_id in ids]
@@ -1114,7 +1273,9 @@ def score_temporal(model, inputs, ids, batch_size=256):
                 tensors["neighbor_features"] = torch.as_tensor(
                     inputs["neighbor_features"][selected], device=device
                 )
-            output = _model_forward(model, inputs, tensors, selected)
+            output = _model_forward(
+                model, inputs, tensors, selected, correction_mode=correction_mode
+            )
             if isinstance(model, _PafBase):
                 components = [
                     output["score"],

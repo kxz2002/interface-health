@@ -1,0 +1,20 @@
+{
+  "schema": "service-prior-off-matrix-v1",
+  "seeds": [7, 13, 23, 37, 73],
+  "training_arms": ["A0", "A-split"],
+  "inference_paths": ["A0", "A-Full", "A-Off"],
+  "main": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+  "local": "tt_per_case_balanced_v2_pool_dns_excluded",
+  "tie_tolerance": 0.001,
+  "normal_alarm_delta_limit": 0.002,
+  "positive_recall_delta_limit": -0.01,
+  "required_same_direction_pairs": 4,
+  "local_cases": [
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em",
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em"
+  ],
+  "protected_cases": [
+    "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em",
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em"
+  ]
+}
