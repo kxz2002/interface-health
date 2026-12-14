@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import time
 
@@ -15,6 +16,9 @@ from src.utils.seed import set_seed
 from .availability import availability_prior_logits
 from .neighbors import load_neighbors, neighbor_inputs, neighbors_sha256
 from .paf import PAF_MODELS, _PafBase, verify_paf_metadata
+from .prior_four import ARCHITECTURE as PRIOR_FOUR_ARCHITECTURE
+from .prior_four import SCHEMA as PRIOR_FOUR_SCHEMA
+from .prior_four import make_correction
 from .training import EXECUTION, RESOURCE
 
 LOGGER = logging.getLogger(__name__)
@@ -238,6 +242,51 @@ class TemporalPredictor(nn.Module):
         if reference is not None:
             prediction = prediction + reference
         return prediction, logits
+
+
+class PriorFourPredictor(TemporalPredictor):
+    architecture = PRIOR_FOUR_ARCHITECTURE
+
+    def __init__(self, hidden_dim, correction, seed):
+        super().__init__(hidden_dim=hidden_dim)
+        self.correction_spec = {
+            "arm": correction["arm"],
+            "parameters": dict(correction["parameters"]),
+        }
+        # Keep the A0 initialization and the caller's RNG stream independent of the branch.
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(seed + 1000)
+            self.correction = make_correction(self.correction_spec, hidden_dim)
+
+    def forward(self, context, prior_logits=None, text_context=None):
+        if text_context is not None:
+            raise ValueError("Prior-four architectures accept numeric context only")
+        _, hidden = self.recurrent(context)
+        prediction = self.output(hidden[-1])
+        dv, dl = self.correction(context, hidden[-1])
+        value, logits = prediction[:, :12] + dv, prediction[:, 12:] + dl
+        if prior_logits is not None:
+            if prior_logits.shape != logits.shape:
+                raise ValueError("Temporal prior logits must match batch and modalities")
+            logits = logits + prior_logits
+        return value, logits
+
+    def project_after_step(self):
+        if self.correction_spec["arm"] == "D-DLN":
+            self.correction.project_()
+
+
+def paired_order_generator(seed, device):
+    return torch.Generator(device=device).manual_seed(seed + 2000)
+
+
+def prior_four_initial_sha256(model):
+    hasher = hashlib.sha256()
+    for prefix, module in (("recurrent", model.recurrent), ("output", model.output)):
+        for name, tensor in module.state_dict().items():
+            hasher.update(f"{prefix}.{name}\0{tensor.dtype}\0{tuple(tensor.shape)}\0".encode())
+            hasher.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+    return hasher.hexdigest()
 
 
 GAF_CONDITION_DIM = 7
@@ -644,6 +693,16 @@ def build_temporal_model(
     inputs, settings, service_vocabulary=None, *, fit_indices=None, constant_condition=None
 ):
     architecture = settings.get("architecture", "shared_gru")
+    if architecture == PRIOR_FOUR_ARCHITECTURE:
+        if (
+            inputs["context"].shape[1:] != (4, 28)
+            or inputs.get("text_embedding_dim", 0)
+            or settings["hidden_dim"] != 32
+            or settings.get("value_prediction", "absolute") != "absolute"
+            or settings.get("paired_order") is not True
+        ):
+            raise ValueError("Prior four requires the paired absolute hidden32 numeric GRU")
+        return PriorFourPredictor(settings["hidden_dim"], settings["correction"], settings["seed"])
     if architecture in VALUE_CORRECTION_MODELS:
         if inputs["context"].shape[1:] != (4, 28) or inputs.get("text_embedding_dim", 0):
             raise ValueError("Value correction requires four numeric history windows")
@@ -726,6 +785,7 @@ def temporal_model_metadata(model):
             if isinstance(
                 model,
                 (
+                    PriorFourPredictor,
                     GAFPredictor,
                     GPGPredictor,
                     MaskedARPredictor,
@@ -768,6 +828,8 @@ def temporal_model_metadata(model):
             if model.condition_mode == "constant"
             else None
         )
+    elif isinstance(model, PriorFourPredictor):
+        metadata["correction"] = model.correction_spec
     elif isinstance(model, (GPGPredictor, OplPredictor, _PafBase)):
         metadata.update(model.architecture_metadata())
     return metadata
@@ -800,6 +862,13 @@ def restore_temporal_model(checkpoint, inputs, device="cpu"):
         metadata is None or metadata.get("architecture") != architecture
     ):
         raise ValueError("Independent architecture checkpoint metadata mismatch")
+    if (schema == PRIOR_FOUR_SCHEMA or architecture == PRIOR_FOUR_ARCHITECTURE) and (
+        schema != PRIOR_FOUR_SCHEMA
+        or architecture != PRIOR_FOUR_ARCHITECTURE
+        or settings != config_settings
+        or metadata.get("correction") != settings.get("correction")
+    ):
+        raise ValueError("Prior-four checkpoint protocol or arm mismatch")
     constant_condition = None
     if architecture == GAFPredictor.architecture:
         if metadata.get("condition_mode") != settings.get("condition_mode"):
@@ -931,6 +1000,9 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
     device = torch.device(settings["device"])
     vocabulary = sorted(set(inputs["identity"].iloc[indices].canonical_service_id.astype(str)))
     model = build_temporal_model(inputs, settings, vocabulary, fit_indices=indices).to(device)
+    paired = settings.get("paired_order") is True
+    generator = paired_order_generator(settings["seed"], device) if paired else None
+    fit_initial = prior_four_initial_sha256(model) if paired else None
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=settings["lr"], weight_decay=settings["weight_decay"]
     )
@@ -949,7 +1021,7 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
     for epoch in range(1, settings["epochs"] + 1):
         model.train()
         total = 0.0
-        order = torch.randperm(len(indices), device=device)
+        order = torch.randperm(len(indices), device=device, generator=generator)
         for start in range(0, len(order), settings["batch_size"]):
             selected = order[start : start + settings["batch_size"]]
             batch = {name: tensor[selected] for name, tensor in tensors.items()}
@@ -985,12 +1057,22 @@ def train_temporal(prepared, inputs, settings, progress=None, validation_ids=Non
                 model.parameters(), settings["gradient_clip"], error_if_nonfinite=True
             )
             optimizer.step()
+            if isinstance(model, PriorFourPredictor):
+                model.project_after_step()
             total += float(loss.detach()) * len(selected)
         record = dict(
             epoch=epoch,
             mean_loss=total / len(indices),
             elapsed_seconds=time.perf_counter() - started,
         )
+        if paired:
+            from .config import content_hash
+
+            ordered_ids = [inputs["ids"][int(index)] for index in indices[order.cpu().numpy()]]
+            record.update(
+                initial_backbone_sha256=fit_initial,
+                ordered_fit_ids_sha256=content_hash({"ids": ordered_ids}),
+            )
         if validation_ids is not None:
             record["validation_nll"] = float(
                 score_temporal(model, inputs, validation_ids).score.mean()

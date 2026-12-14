@@ -4,7 +4,7 @@
 
 详细文档放 [`entries/`](./entries/)。
 
-最新研究记录：[056 · 固定 max 聚合（M1）：补回 CPU / DISKIO 漏报但整体与其他 Case 大面积退步，未过门 G_M](entries/056-resid-max-agg-negative.md)。前序见 [055 · 残差 q90 超出量与分位数网络：静态参照有一条很薄的线索，分位数网络无额外贡献](entries/055-resid-q90-thin-clue.md)、[054 · PAF / PAF-G 与 OPL 头：两轮架构尝试均为负结果](entries/054-paf-opl-negative.md)、[053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)、[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
+最新研究记录：[057 · 先验 GRU 四方向均未达标，A 组关闭旁路的事后线索](entries/057-prior-four-gru.md)。前序见 [056 · 固定 max 聚合（M1）：补回 CPU / DISKIO 漏报但整体与其他 Case 大面积退步，未过门 G_M](entries/056-resid-max-agg-negative.md)、[055 · 残差 q90 超出量与分位数网络：静态参照有一条很薄的线索，分位数网络无额外贡献](entries/055-resid-q90-thin-clue.md)、[054 · PAF / PAF-G 与 OPL 头：两轮架构尝试均为负结果](entries/054-paf-opl-negative.md)、[053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)、[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
 
 ## 使用约定
 
@@ -85,6 +85,7 @@
 | [054](./entries/054-paf-opl-negative.md) | 2026-12-10 | Experiment / Feature / Docs / Test | PAF / PAF-G 条件密度与 OPL 头两轮均判负；σ 塌缩诊断、事后探针与 V5 对照留档 | Service 先验 GRU、src/service/modeling/{density,paf,paf_stress,paf_calibration}.py、src/service/modeling/temporal.py（OplPredictor）、scripts/service_paf_*.py、configs/service/tt_temporal_prior_{paf,paf_g,opl}_gpu_b_v1.json、docs/research/service-flow-20261209/ |
 | [055](./entries/055-resid-q90-thin-clue.md) | 2026-12-12 | Experiment / Feature / Docs / Test | 残差 q90 超出量（B1）与条件分位数网络（D1）：B1 的 ΔAP +0.0103 仅略过门槛、CPU / DISKIO 漏报未改善，分位数网络无额外贡献，不命名新架构；事后诊断与独立审计留档 | Service 先验 GRU、src/service/modeling/{resid_q90,resid_quantile}.py、scripts/service_resid_*.py、configs/service/tt_gru_resid_{q90,quantile}_gpu_b_v1.json、docs/research/service-resid-q90-20261210/ |
 | [056](./entries/056-resid-max-agg-negative.md) | 2026-12-13 | Experiment / Test / Docs | 固定 max 聚合（M1，k=1）：CPU / DISKIO preserve 召回升到 0.87 / 0.93，但 AP 降 0.112、HTTPABORT 召回 1.0→0.0、TRANSACTION 0.998→0.498，未过门 G_M；按预登记结束残差评分路线，转向跨模态预测 | Service 先验 GRU、src/service/modeling/resid_q90.py（max_excess_from_bounds、score_m1）、scripts/service_resid_q90_max.py、tests/test_service_resid_q90_max*.py、docs/research/service-resid-q90-20261210/ |
+| [057](./entries/057-prior-four-gru.md) | 2026-12-14 | Experiment / Test / Docs | 先验 GRU 九臂三 seed：四候选均未达标，保留 A0；A-CS/A-split 关闭旁路仅为事后线索，优先验证训练分工 | Service 先验 GRU、prior_four、统一复评、结果归档与复盘 |
 
 ---
 
@@ -168,12 +169,12 @@
 
 |影响域|Entry|
 |---|---|
-|src/service/, configs/service/, scripts/service_experiment.py, scripts/prepare_service_data.py|033, 036, 039（时序先验、BERT与调参）, 040（机制消融与有界停止）, 041（当前窗语义收尾）, 042（原GRU有界改进、Normal闸门及MLflow核验）, 043（四方向独立验证与架构审计）, 044（八方向探索与分组GRU）, 051（AR / RBF 选型与停止决策）, 052（原型记忆 D4 脚本与前提检验，不实现模块）, 054（PAF / PAF-G 密度头、OPL 头、缺失压力与校准脚本）, 055（残差 q90 参照与分位数网络模块、脚本与配置）, 056（max 聚合：`resid_q90.py` 新增 max_excess_from_bounds / score_m1 与共用超出量矩阵、M1 重评分脚本）|
-|tests/test_service_*, tests/test_gru_*, docs/research/service-*|033, 035（新批研究目标、归档与后续入口）, 036（训练前准备）, 042（Normal闸门、因果残差及有界搜索）, 043（四方向、字典与context审计）, 044（内外checkpoint、分数重放与MLflow）, 051（配对消融档案与复盘）, 052（D4 测试、结论与分解脚本）, 054（PAF / OPL 测试、诊断数据、探针与 V5 对照）, 055（B / D 臂测试、事后诊断、总表与独立审计）, 056（M1 单元与脚本测试、预登记、结果与诊断）|
+|src/service/, configs/service/, scripts/service_experiment.py, scripts/prepare_service_data.py|033, 036, 039（时序先验、BERT与调参）, 040（机制消融与有界停止）, 041（当前窗语义收尾）, 042（原GRU有界改进、Normal闸门及MLflow核验）, 043（四方向独立验证与架构审计）, 044（八方向探索与分组GRU）, 051（AR / RBF 选型与停止决策）, 052（原型记忆 D4 脚本与前提检验，不实现模块）, 054（PAF / PAF-G 密度头、OPL 头、缺失压力与校准脚本）, 055（残差 q90 参照与分位数网络模块、脚本与配置）, 056（max 聚合：`resid_q90.py` 新增 max_excess_from_bounds / score_m1 与共用超出量矩阵、M1 重评分脚本），057（先验 GRU 四方向配对训练、机制消融和统一复评）|
+|tests/test_service_*, tests/test_gru_*, docs/research/service-*|033, 035（新批研究目标、归档与后续入口）, 036（训练前准备）, 042（Normal闸门、因果残差及有界搜索）, 043（四方向、字典与context审计）, 044（内外checkpoint、分数重放与MLflow）, 051（配对消融档案与复盘）, 052（D4 测试、结论与分解脚本）, 054（PAF / OPL 测试、诊断数据、探针与 V5 对照）, 055（B / D 臂测试、事后诊断、总表与独立审计）, 056（M1 单元与脚本测试、预登记、结果与诊断），057（四方向测试、结果归档、独立复算与旁路诊断）|
 |AGENTS.md, CLAUDE.md, .gitignore, 新批selected17数据交接|035|
 |src/service/labeling/、scripts/label_service_data.py、TT标签版本与验收|037, 045|
 |scripts/service_revaluate_temporal.py、v3评价与历史模型分数复用|045, 051|
-|src/service/modeling/、scripts/service_model.py、模型 fit/score/evaluate 产物链|038
+|src/service/modeling/、scripts/service_model.py、模型 fit/score/evaluate 产物链|038，057（`scripts/service_temporal_model.py`、`scripts/service_prior_four.py`、`prior_four*.py`）|
 |神经基线（PatchAD/KAN-AD/TimesNet）与微服务领域基线（scripts/service_trace_features.py、scripts/service_domain_baselines.py）|046, 047
 |评价口径：per-case 单类缺口与 per-case v2 split（scripts/build_service_eval_split.py、configs/service/tt_evaluation_splits_v1.json）|048, 049
 |跨数据集 SN（src/service/modeling/sn_adapter.py、scripts/run_sn_prior_gru.py、scripts/audit_sn_prior_gru.py、configs/service/sn_temporal_prior_gpu_v1.json）|050
