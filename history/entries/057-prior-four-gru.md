@@ -1,7 +1,7 @@
 # 057 · 先验 GRU 四方向均未达标；A 组关闭旁路的事后线索
 
 - **日期**: 2026-12-14
-- **PR**: `exp/prior-gru-four-20261213` → `master`（基点 `4d30fe8`） · **Commit**: `75443da`（审查后实现）及本记录
+- **PR**: #52（`exp/prior-gru-four-20261213` → `master`，基点 `4d30fe8`） · **Commit**: `75443da`（审查后实现）、`6cb8167`（结果与复盘）
 - **类型**: Experiment / Test / Docs
 - **影响域**: `src/service/modeling/temporal.py`、`prior_four*.py`、`scripts/service_temporal_model.py`、`scripts/service_prior_four.py`、`configs/service/prior_four/`、`tests/test_service_prior_four*.py`、`docs/research/service-prior-four-20261213/`
 

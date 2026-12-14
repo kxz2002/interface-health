@@ -43,6 +43,8 @@
 
 ## 2026-12-14：本机归档与审查后版本
 
+仓库的 `evidence/runs.json` 经提交钩子补末尾换行，JSON 内容与原件一致；逐字节验签使用本机批次下的原件。
+
 - 已从 gpu-b 同步 63 份文件到本机 `outputs/service/prior-four-formal-20261214-v1/`（Git 忽略）：七份清单和 JSON、27 份训练 manifest、29 份退出状态。按 [summary.json](summary.json) 的 `audit.hashes` 和 `audit.source_manifests` 核对文件 SHA256，核对全部退出码及预检与复评协议。复评原件派生的摘要除批次路径外一致；[review-data.json](review-data.json) 内 27 组主表指标与原件差值均 ≤1e−12。
 - 仓库附 [运行目录映射](evidence/runs.json)、[训练源码清单](evidence/code.sha256)、[复评源码清单](evidence/evaluated-v2.code.sha256) 和 [复评辅助清单](evidence/evaluated-v2.support.sha256)。清单相对路径基于各自的远端隔离 checkout；大产物和逐样本复算用的 Parquet 仍在 gpu-b。原始 `evaluated-v2/summary.json` 与仓库精简版同名，`audit.hashes` 指向原件。
 - 另同步复评版 `scripts/service_prior_four.py` 和 `src/service/modeling/prior_four_diagnostics.py` 到本机批次下 `eval-source/`，核对 SHA256 与审查后差异。提交钩子另对源码执行了 isort/Black；分支上的这两份源码和测试含[复盘](review.md)中的修复与回归测试，不能据原清单要求其逐字节相同。审查后四个目标测试文件 44 passed、3 项 CUDA-only skipped；矩阵校验通过。
