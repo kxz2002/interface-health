@@ -1,0 +1,22 @@
+{
+  "schema_version": "service-a-temporal-m0-v1",
+  "date": "2026-12-14",
+  "novelty_source": "/tmp/ih-prior-off-review-20261214-yS1Wod/novelty.md",
+  "novelty_conclusion": "candidate only; do not claim first use of auxiliary training or branch removal",
+  "data_scope": "selected17 Service data and current accepted v3/v5 evaluation bundles",
+  "training_protocol": "Normal-only fit; independent Normal calibration; Fault and controlled positives evaluation only",
+  "input_exclusions": ["phase", "target", "case_id", "injection_window", "probe_result"],
+  "context": {"windows": 4, "window_ms": 15000, "width": 28},
+  "candidate_arms": ["A-Temporal", "A-Temporal-Unordered", "A-Temporal-NoDelta"],
+  "formal_training_authorized": false,
+  "gpu_training_started": false,
+  "shared_core_modified": false,
+  "m1_stop_rules": {
+    "min_held_out_ids": 100,
+    "min_summary_coverage": 0.8,
+    "signal_ratio_threshold": 0.95,
+    "required_signal_folds": 2,
+    "max_normal_alarm_delta_mean": 0.002,
+    "max_normal_alarm_delta_fold": 0.01
+  }
+}

@@ -86,7 +86,7 @@
 | [055](./entries/055-resid-q90-thin-clue.md) | 2026-12-12 | Experiment / Feature / Docs / Test | 残差 q90 超出量（B1）与条件分位数网络（D1）：B1 的 ΔAP +0.0103 仅略过门槛、CPU / DISKIO 漏报未改善，分位数网络无额外贡献，不命名新架构；事后诊断与独立审计留档 | Service 先验 GRU、src/service/modeling/{resid_q90,resid_quantile}.py、scripts/service_resid_*.py、configs/service/tt_gru_resid_{q90,quantile}_gpu_b_v1.json、docs/research/service-resid-q90-20261210/ |
 | [056](./entries/056-resid-max-agg-negative.md) | 2026-12-13 | Experiment / Test / Docs | 固定 max 聚合（M1，k=1）：CPU / DISKIO preserve 召回升到 0.87 / 0.93，但 AP 降 0.112、HTTPABORT 召回 1.0→0.0、TRANSACTION 0.998→0.498，未过门 G_M；按预登记结束残差评分路线，转向跨模态预测 | Service 先验 GRU、src/service/modeling/resid_q90.py（max_excess_from_bounds、score_m1）、scripts/service_resid_q90_max.py、tests/test_service_resid_q90_max*.py、docs/research/service-resid-q90-20261210/ |
 | [057](./entries/057-prior-four-gru.md) | 2026-12-14 | Experiment / Test / Docs | 先验 GRU 九臂三 seed：四候选均未达标，保留 A0；A-CS/A-split 关闭旁路仅为事后线索，优先验证训练分工 | Service 先验 GRU、prior_four、统一复评、结果归档与复盘 |
-| [058](./entries/058-prior-off-20261214.md) | 2026-12-14 | Experiment / Feature / Test / Docs | A-Off 五 seed 配对训练通过三项保护门；A-Stop 近似持平，保留 A0、不自动替换 | Service 先验 GRU、src/service/modeling/temporal.py、scripts/service_prior_off*.py、tests/test_service_prior_off*.py、docs/research/service-prior-off-20261214/ |
+| [058](./entries/058-prior-off-20261214.md) | 2026-12-14 | Experiment / Feature / Test / Docs | A-Off 通过三项保护门；A-Stop 近似持平；T/G/H 的独立下游探索未超 A-Off，保留 A0 | Service 先验 GRU、src/service/modeling/、scripts/service_prior_off*.py、tests/test_service_*.py、docs/research/service-prior-off-20261214/ |
 
 ---
 

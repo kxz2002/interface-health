@@ -202,10 +202,13 @@ score = value_loss + availability_loss
 
 ### gpu-b 冻结代码和运行目录
 
-- 代码：`/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/code-m4`
-- M3 锁定：`/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2`
-- M4 评测：`/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m4-20261214-astop-s7-r3`
-- M4 评测结果：`/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m4-20261214-astop-s7-r3/evaluation-r2`
+以下路径相对于 `gpu-b:~/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/`：
+
+- 代码：`code-m4/`
+- M3 锁定：`prior-off-m3-20261214-s7-r2/`
+- M4 评测结果：`prior-off-m4-20261214-astop-s7-r3/evaluation-r2/`
+
+入库的裁剪汇总见 [result-summary.json](result-summary.json)，不包含逐样本数据或 checkpoint。
 
 M4 `evaluation-r2` 的关键产物为 `summary.json`、`comparisons.json`、`protocol.json`、`manifest.json`、`provenance.json`，以及各 seed/path 的 `*-main.parquet`、`*-local.parquet` 和 `*-calibration.parquet`。M4 provenance 记录的 Git revision 为 `bb810a53a2ed8fae482109939ebc5c5df24344a4`，评测结果 manifest SHA256 为 `0ebb6493c3d6b33294eec1ef802bb7abccf65598eaa455bbb2f75890251b0885`；代码 SHA256 为 `e8ee9d7f55cfba187557f400308d91d3ff091b93fd858c66d4e0cabffba7ba4c`。
 

@@ -1,0 +1,17 @@
+{
+  "schema_version": "service-a-temporal-v1",
+  "name": "A-Temporal-Unordered",
+  "summary_mode": "unordered",
+  "context_windows": 4,
+  "context_width": 28,
+  "hidden_dim": 32,
+  "branch_dim": 16,
+  "value_head_dim": 12,
+  "availability_head_dim": 3,
+  "training": {
+    "loss": "masked_value_mse_plus_modality_bce",
+    "inference_paths": ["full", "off"],
+    "normal_only_fit": true,
+    "independent_normal_calibration": true
+  }
+}
