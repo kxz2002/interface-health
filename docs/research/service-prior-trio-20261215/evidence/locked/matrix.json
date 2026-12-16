@@ -1,0 +1,29 @@
+{
+  "schema": "service-prior-trio-review-v0.2",
+  "status": "draft_not_run",
+  "base_commit": "15a70c40a9e41bb69c85f990088594503db204c2",
+  "seeds": [7, 13, 23, 37, 73],
+  "anchors": ["A0", "A-split"],
+  "primary_full": ["L3-Full", "LBP-Full", "NODE-Full"],
+  "common_full_controls": ["A-Single-Full", "A-Full"],
+  "family_controls": {
+    "L3": ["L1", "L3-Dense", "L3-Linear"],
+    "LBP": ["LBP-Add", "LBP-Mask", "LBP-Shift"],
+    "NODE": ["NODE-Fixed", "NODE-Stump"]
+  },
+  "full_contrasts": [["L3", "LBP"], ["L3", "NODE"], ["LBP", "NODE"]],
+  "arm_order": ["A0", "A-split", "A-Single", "L3", "L1", "L3-Dense", "L3-Linear", "LBP", "LBP-Add", "LBP-Mask", "LBP-Shift", "NODE", "NODE-Fixed", "NODE-Stump"],
+  "added_trainable": {
+    "A0": 0, "A-split": 1311, "A-Single": 1311,
+    "L3": 1311, "L1": 1311, "L3-Dense": 1311, "L3-Linear": 1284,
+    "LBP": 1311, "LBP-Add": 1311, "LBP-Mask": 1311, "LBP-Shift": 1311,
+    "NODE": 1314, "NODE-Fixed": 738, "NODE-Stump": 1134
+  },
+  "main": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+  "local": "tt_per_case_balanced_v2_pool_dns_excluded",
+  "primary_rule": "mean_paired_auroc_delta_gt_zero_and_mean_paired_ap_delta_gt_zero_vs_A0",
+  "tie_tolerance": null,
+  "protection_vs_A0": {"normal_alarm_delta_max": 0.002, "recall_delta_min_per_protected_case": -0.01, "same_path_votes_min": 4},
+  "automatic_replacement": false,
+  "counts": {"new_runs": 60, "checkpoints": 70, "paths_per_seed": 27, "paired_full_off": 65, "calibrations": 135, "score_tables": 270}
+}

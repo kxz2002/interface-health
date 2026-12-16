@@ -103,8 +103,9 @@ pytest tests/
 
 ## Experiment Tracking & Reproducibility
 - 每次实验记录 config snapshot + git commit/dirty + 数据集版本 + seed + 稳定 train/cal/eval ID + 逐样本分数。
-- Service 实验在 gpu-b 远端运行，输出 `outputs/service/<run_id>`，已存在拒绝覆盖；checkpoint/Parquet/MLflow 留远端，Git 只提交配置、源码和小型摘要。gpu-b 同步规范见 `AGENTS.md` §7。
+- Service 实验在 gpu-b 远端运行，输出 `outputs/service/<run_id>`，已存在拒绝覆盖；checkpoint/Parquet/MLflow 留远端，Git 提交配置、源码和轻量实验归档。gpu-b 同步规范见 `AGENTS.md` §7。
 - seed 用 `src/utils/seed.py`，PyTorch 与 NumPy 同时设置。
+- **实验 PR 归档门槛**：凡报告训练、推理、复评或诊断结果的 PR（含负结果），开 PR 前必须按[实验 PR 清单与正文模板](docs/agents/experiment-pr.md)归档并核验机器可读结果、评价协议、运行来源和校验清单；正文链接到同一 PR 内的证据。仅有 Markdown 表、截图或远端路径不算完成归档。没有产出结果的基础设施 PR 不受此门槛约束，但不得声称已完成实验验证。
 
 ## Code Style
 - pre-commit（isort + black）；函数签名加 type hints；训练逻辑与模型定义分离；日志用 `logging`。

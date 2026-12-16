@@ -2,9 +2,11 @@
 
 本仓库历次 PR/迭代的轻量索引。**开发新功能前先扫这里**，按影响域找相关 entry，再决定是否打开详细文档。
 
+三架构配对实验及后续候选：[059 · PG-LISTA / PG-LBP / PG-NODE](entries/059-service-prior-trio-20261215.md)。
+
 详细文档放 [`entries/`](./entries/)。
 
-最新研究记录：[058 · A-Off 五 seed 配对训练与 A-Stop 机制消融](entries/058-prior-off-20261214.md)。前序见 [057 · 先验 GRU 四方向均未达标，A 组关闭旁路的事后线索](entries/057-prior-four-gru.md)、[056 · 固定 max 聚合（M1）：补回 CPU / DISKIO 漏报但整体与其他 Case 大面积退步，未过门 G_M](entries/056-resid-max-agg-negative.md)、[055 · 残差 q90 超出量与分位数网络：静态参照有一条很薄的线索，分位数网络无额外贡献](entries/055-resid-q90-thin-clue.md)、[054 · PAF / PAF-G 与 OPL 头：两轮架构尝试均为负结果](entries/054-paf-opl-negative.md)、[053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)、[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
+前序研究记录：[058 · A-Off 五 seed 配对训练与 A-Stop 机制消融](entries/058-prior-off-20261214.md)、[057 · 先验 GRU 四方向均未达标，A 组关闭旁路的事后线索](entries/057-prior-four-gru.md)、[056 · 固定 max 聚合（M1）：补回 CPU / DISKIO 漏报但整体与其他 Case 大面积退步，未过门 G_M](entries/056-resid-max-agg-negative.md)、[055 · 残差 q90 超出量与分位数网络：静态参照有一条很薄的线索，分位数网络无额外贡献](entries/055-resid-q90-thin-clue.md)、[054 · PAF / PAF-G 与 OPL 头：两轮架构尝试均为负结果](entries/054-paf-opl-negative.md)、[053 · GAF / GPG 的 v3 评估：三条新臂全部无增益](entries/053-gaf-gpg-v3-negative.md)、[052 · 原型记忆瓶颈 D4 前提检验与分支收尾](entries/052-prototype-memory-d4-gate.md) 与 [051 · 服务先验 GRU 的 AR / RBF 配对消融](entries/051-prior-gru-ar-rbf-ablation.md)。跨数据集记录见 [050](entries/050-eadro-sn-prior-gru-cross-dataset.md)，前序评价见 [049](entries/049-per-case-evaluation-v2.md)，微服务领域基线见 [047](entries/047-microservice-domain-baselines.md)，通用神经基线见 [046](entries/046-neural-baselines-v3.md)。
 
 ## 使用约定
 
@@ -87,6 +89,7 @@
 | [056](./entries/056-resid-max-agg-negative.md) | 2026-12-13 | Experiment / Test / Docs | 固定 max 聚合（M1，k=1）：CPU / DISKIO preserve 召回升到 0.87 / 0.93，但 AP 降 0.112、HTTPABORT 召回 1.0→0.0、TRANSACTION 0.998→0.498，未过门 G_M；按预登记结束残差评分路线，转向跨模态预测 | Service 先验 GRU、src/service/modeling/resid_q90.py（max_excess_from_bounds、score_m1）、scripts/service_resid_q90_max.py、tests/test_service_resid_q90_max*.py、docs/research/service-resid-q90-20261210/ |
 | [057](./entries/057-prior-four-gru.md) | 2026-12-14 | Experiment / Test / Docs | 先验 GRU 九臂三 seed：四候选均未达标，保留 A0；A-CS/A-split 关闭旁路仅为事后线索，优先验证训练分工 | Service 先验 GRU、prior_four、统一复评、结果归档与复盘 |
 | [058](./entries/058-prior-off-20261214.md) | 2026-12-14 | Experiment / Feature / Test / Docs | A-Off 通过三项保护门；A-Stop 近似持平；T/G/H 的独立下游探索未超 A-Off，保留 A0 | Service 先验 GRU、src/service/modeling/、scripts/service_prior_off*.py、tests/test_service_*.py、docs/research/service-prior-off-20261214/ |
+| [059](./entries/059-service-prior-trio-20261215.md) | 2026-12-15 | Experiment / Test / Docs | 三架构五 seed 统一复评：L3-Off 胜 A0，稀疏结构证据不足；保留全量轻量结果与审计 | Service 先验 GRU、prior_trio、Full/Off、结果归档 |
 
 ---
 
@@ -177,5 +180,6 @@
 |scripts/service_revaluate_temporal.py、v3评价与历史模型分数复用|045, 051|
 |src/service/modeling/、scripts/service_model.py、模型 fit/score/evaluate 产物链|038，057（`scripts/service_temporal_model.py`、`scripts/service_prior_four.py`、`prior_four*.py`）|
 |神经基线（PatchAD/KAN-AD/TimesNet）与微服务领域基线（scripts/service_trace_features.py、scripts/service_domain_baselines.py）|046, 047
+|三架构 Full/Off 配对（src/service/modeling/prior_{trio,lista,lbp,node}.py、configs/service/prior_trio/、scripts/service_prior_trio*.py、tests/test_service_*.py、docs/research/service-prior-trio-20261215/）|059|
 |评价口径：per-case 单类缺口与 per-case v2 split（scripts/build_service_eval_split.py、configs/service/tt_evaluation_splits_v1.json）|048, 049
 |跨数据集 SN（src/service/modeling/sn_adapter.py、scripts/run_sn_prior_gru.py、scripts/audit_sn_prior_gru.py、configs/service/sn_temporal_prior_gpu_v1.json）|050

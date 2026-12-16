@@ -41,6 +41,8 @@
 
 重采准备见 [Train-Ticket 重采问题清单](../dataset-recollection-issues.md)：Service/Endpoint 跨层对齐、标签证据、故障覆盖与采集验收；不覆盖现行协议。
 
+本批后续见 [PG-LISTA / PG-LBP / PG-NODE 五 seed 实验归档](../service-prior-trio-20261215/README.md)：完整 Full/Off 和消融结果、选型边界、远端证据与校验文件。
+
 数据根为 `data/tt_service_20261017_004546/`；唯一正式入口是其中 `batch_control/final_acceptance/selected_cases.json` 的17项allowlist。`_handoff/migration_summary.json` 是复制完成门禁，`_handoff/path_map.json` 解析原路径。未知窗口不补健康0；禁止目录glob混入失败attempt或旧new_merge。
 
 旧 `service-method-admission.md`、`service-minimal-v1*.md` 和原/tmp中的Go/No-Go记录按各自旧批次/历史目标解读，**不作为当前轻量原型开发禁令**。保留其原件和负向结果，不以本页重新解释为当时已通过。
