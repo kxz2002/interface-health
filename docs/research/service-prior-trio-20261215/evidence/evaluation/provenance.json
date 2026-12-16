@@ -1,0 +1,807 @@
+{
+  "checkpoint_lock_sha256": "52e3ea4fc1caac554ace30a5f164848ef85bd3a7db4a497ac371df6e5b795e16",
+  "checkpoints": {
+    "13": {
+      "A-Single": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "5cd11eef55d95f88cafbff471470dd44fb1e09468cbe775cb51fa5766eb15da8",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s13/manifest.json",
+        "manifest_sha256": "5ee13350f681a6322e0de21e64db4e8d6e582ebc950caf57e883275ad305cab9"
+      },
+      "A-split": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "3e4bd3b8ba7c1cc368dc473592f07949b69bc1f5d0bdbe499337ee053873df1a",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s13/manifest.json",
+        "manifest_sha256": "e7d46f6e16e9bb050bde57edeb53524523d7ff35cce6a9744e5e082a6dad8c06"
+      },
+      "A0": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "c0afb656b5cbc21d694987f88b9032d612585797b00e10ae5d2e81f05462f7cb",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s13/manifest.json",
+        "manifest_sha256": "cb6d2dd11c2a35a9a66a517bf28b6076c4948135e6be87eb9272d55ebd6c51cc"
+      },
+      "L1": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "b32d146a6e74bdc894dbb3a921adef1c45b75be5b816e3ded18e86d887ef3a1e",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s13/manifest.json",
+        "manifest_sha256": "22e961b87c82b8405ed6508759cd6f0a8277ef3317518852f34906a49812490d"
+      },
+      "L3": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "4509fc63e1f19d1fa1be2f3c6bf1c6cdc7eede2261559f6588bc2474ebe23644",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s13/manifest.json",
+        "manifest_sha256": "b20e86f035279f704b782d383c8b4e30b5554d6431c4461fd5b77e8f5327c6de"
+      },
+      "L3-Dense": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "9f3d53900f955d6427e9b07bd571687ba42eaa49437193a2f358d26e57c33d7f",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s13/manifest.json",
+        "manifest_sha256": "31b81bdd7b037d458ca072bd8e12c922c2f053e46480d584b8662f8b7d63538c"
+      },
+      "L3-Linear": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "e68ce3c8dcf174314b8b8ea1baa16e8be078db763234696fcba149fab65fb650",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s13/manifest.json",
+        "manifest_sha256": "acbdfa31cb5c92ca739eee7d0b34d20d8ef22ba271befb1bba3e9f471bf8ac71"
+      },
+      "LBP": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "dd2b511196be17546c803d6b65bf1a2d017cbcfda23757157e75d08a78a8557c",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s13/manifest.json",
+        "manifest_sha256": "1e6268381363bcbaf2a6afeb09847a642eb639de19fd2f449476439acf4fbe68"
+      },
+      "LBP-Add": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "3a7d30425f0def276b1c7619d7deab12fb60b46bfd68c496eb558bcb61e0568d",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s13/manifest.json",
+        "manifest_sha256": "6c10c5c4adbf65ba9043f519ab1e9f1878e76d85baa6813c630cf41e10ee6cbc"
+      },
+      "LBP-Mask": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "ba43c76451975aeeaba96ce26e36fd2cd05ec008015c8e3c311b05760213b62d",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s13/manifest.json",
+        "manifest_sha256": "10cbae6e8de9572298f271d7ea2435f1e087fecb9108f7fd8523f72a2c0de1e4"
+      },
+      "LBP-Shift": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "8f2e482801f6c775d888ac080c3c3737d48263b8d6e346ff0307ed4790822496",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s13/manifest.json",
+        "manifest_sha256": "d525bcc75c3f3b4600671adb510f0e5b85b5e1e4cf5e71dd40baf083f8b26546"
+      },
+      "NODE": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "462d2c98ebf10d5dd4f7a0a6549cd79d2a3b32deec337390821fd24b3e58e503",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s13/manifest.json",
+        "manifest_sha256": "d77cb033090d41d4dd0c1def655cccab77737c4ec71aa7b7d8b67696a660087a"
+      },
+      "NODE-Fixed": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "71160ffb16ca37bc5a8aba6c891c65dd58cc0c1c726a0a78aa108db158cb8705",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s13/manifest.json",
+        "manifest_sha256": "55eea651c0edd53e9bd83fe2b1fa322345041a0d1085bce2c556bc5c113622fc"
+      },
+      "NODE-Stump": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s13/run/checkpoint.pt",
+        "checkpoint_sha256": "5f6e5b941480533af28606d2430d214426392549c4a080187c99cb7ce258e415",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s13/manifest.json",
+        "manifest_sha256": "ca49b59f6e0aec5768fd63a6abe847746461518654ce864a5dc774c7657cdbe3"
+      }
+    },
+    "23": {
+      "A-Single": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "ce931f4280322e82b34ce1ea4889ab30208e7c9c77ea8d36e0b14c97879f79f6",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s23/manifest.json",
+        "manifest_sha256": "cdb1a610f3f4159a867113ac22fff897077d1d7a1763dae94a51c542e7ec8f10"
+      },
+      "A-split": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "4bf0a1be30bb5e578ee3250f3205017ec3cb1335f095e1428c347131f4fb8b45",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s23/manifest.json",
+        "manifest_sha256": "280a523617d0a007dba057c70d524e52e0fa2742e6a70a5b03aee8854938ba5e"
+      },
+      "A0": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "b460f8d95e764e69b4e66b34bb5245984d599eb5348d7a06bb2af8abaab52719",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s23/manifest.json",
+        "manifest_sha256": "6f09ecd1c00d9e1c027e4385a8fc76bd664eb2fda63ede82060fa9a309a70387"
+      },
+      "L1": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "ae001f37d8432325f6819b47cd93a6a71e19a528029d5dcc5b5162c9427db8ac",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s23/manifest.json",
+        "manifest_sha256": "7753bc5ca97d2c955b25040469a992bd44d8f7fc6768d63c0ccc3d929cdaeb25"
+      },
+      "L3": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "285c2f55215f6903f272581de6a40a473e1af694f0d82b14e7469c6371fd70b3",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s23/manifest.json",
+        "manifest_sha256": "dc11369039304b713b803839ce1898b0c1e30368a304cfcd115374acfece8481"
+      },
+      "L3-Dense": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "eca0f78e26e1d66aa27c8b5b85144465e9d37fa6d0b4bc4a604492c47b80256e",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s23/manifest.json",
+        "manifest_sha256": "682b91837bc2f224f2b4bf2cf7643c99cdc3d600ebf2fbaaf7fd551e0a2d8629"
+      },
+      "L3-Linear": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "e0d7ff205cd9b738b76367a1d2e7111308a44d14bd9ae0b35683ddbd57fe6633",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s23/manifest.json",
+        "manifest_sha256": "414dee13a353fe0f4cb2ee6bd8b050098335d2e13081a40eab7b8c677e66ec3e"
+      },
+      "LBP": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "7e60d7e210fc5cd6fdbf0a87d17c899f8b142de2cd401f907389d4dadabbba88",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s23/manifest.json",
+        "manifest_sha256": "508abc41bb99a263dbfa46ed6148d9a32f8892b6b8404b293db9c7be4b727718"
+      },
+      "LBP-Add": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "d7ffabafc2e5e93f592d4e404861afba0f6fb3b62b51c303c49b8bfdb2ef796f",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s23/manifest.json",
+        "manifest_sha256": "1f96b44a3068471241a322dede927bfeb342891bc0434682754f6e4cd4bd4413"
+      },
+      "LBP-Mask": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "fa7a20b56e1a622834a25de6e850f2b5acdc27b6013384d3885eaea5caec39ed",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s23/manifest.json",
+        "manifest_sha256": "e6237a92bc92decfb95a7f84dddfa29970f0e4ac30fc9021c1574433369bb747"
+      },
+      "LBP-Shift": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "b67d6da6078b1b051b3ab54950e09e283ae37be04acd2d6656422ad0fdb757b6",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s23/manifest.json",
+        "manifest_sha256": "d9a4d843c8702919ff1388f73cd109a3f117eb74e14f1c37f22886d72ec6a6d4"
+      },
+      "NODE": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "82e890f11844f03275a2dee38c2e2f496a8120571db0453c8c6b2241e7a46f9a",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s23/manifest.json",
+        "manifest_sha256": "34dcec160ba88300a4f7c7f5a5c3c306efe0f427c9aed66f31815115604625ce"
+      },
+      "NODE-Fixed": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "ec0808117a6bea7606fa5826691b6fb3c2aec07eaf4ee26442cbfa5f00a39dcf",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s23/manifest.json",
+        "manifest_sha256": "879bce63e3ede84b1d33f6abb8f0863557c930ddad411718fd33da7efb5aaf4b"
+      },
+      "NODE-Stump": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s23/run/checkpoint.pt",
+        "checkpoint_sha256": "6ebbd7377d94c96e1e8d765101ea9e0f165279c8000635b49e6d35cc0f173d4f",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s23/manifest.json",
+        "manifest_sha256": "4185f14043ac4d696942126b1662300f318401446fe7bfb2112c5d89fb21f512"
+      }
+    },
+    "37": {
+      "A-Single": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "22aaa0bbbd17462e24b708969b8f5222da1922efb7d5a5f67b922b2ce0123922",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s37/manifest.json",
+        "manifest_sha256": "36a857d46e496a5e2899baa457d63c2cead0a2eb3fdae63f2fd2aae49e325d17"
+      },
+      "A-split": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "1812debb472346b746daec6a74e056a05788a31344be46613e237a34811bafe9",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s37/manifest.json",
+        "manifest_sha256": "110d65f1eebd11a290073acb679adcc643eabfd0da9d209941d72062da80df7b"
+      },
+      "A0": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "7a266e7b13497c34a7c194a6795f63129c20de4a131ef3a3ecbd74270aa045e8",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s37/manifest.json",
+        "manifest_sha256": "9b93d7e7ef1a02934323b73f5f9184c84fb8f76dc096d17667c6edf259167a52"
+      },
+      "L1": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "5dcb6701a69b1d9097a543fd4242c9d6b38c001ae90ec6a12b2855a64411ef29",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s37/manifest.json",
+        "manifest_sha256": "e1219c2c491e3162c233822a30b742337224485ffd87fea47d1d6f3b7350b7d0"
+      },
+      "L3": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "69772565d73f5219dacf54992b01e4204703658206c8dc72ed523d952050b3d0",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s37/manifest.json",
+        "manifest_sha256": "b4d72ce4f16a3a15b7dfa9a5aeece9c1b2a929da3be32893349a32df6b7cb3c2"
+      },
+      "L3-Dense": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "5bfefcb50b27719d53fcb9c0349b2afeb1bd4caa34cc609f7e89eeb40ed1e8c8",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s37/manifest.json",
+        "manifest_sha256": "6ed8bb7b5085c057ccfec9bba4be82e836d3670d556a2f839304c68eaf6ccc6a"
+      },
+      "L3-Linear": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "a29769a7a4869ab8fa0cc18323a29511ff2ce4d08d6fa0107a8eee7172762425",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s37/manifest.json",
+        "manifest_sha256": "a4af2220b7003a133d561a62fdd9027e0e21325a8b235e80933727736bff8109"
+      },
+      "LBP": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "381dbe48f78b3147b923d4b2b1f3074c7665fb3d54a5821e95ab3e5cd5168519",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s37/manifest.json",
+        "manifest_sha256": "689fffc462edafbd1dea91146b7b3628282f223c0182633199e2d620b5b1a206"
+      },
+      "LBP-Add": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "e120279d62f944baeb6bc8c09c9e5f64b450db9a05e523d556241d47e2ac1382",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s37/manifest.json",
+        "manifest_sha256": "b4bf6b74417eac9c09ec4c9cba7732d7517285366c68b68ce30c971f9181356e"
+      },
+      "LBP-Mask": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "dc79494b85a07b8bb1a8385c5e8c48b7d8d21b7c3f11a882b324f4ae510fafab",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s37/manifest.json",
+        "manifest_sha256": "c44dd8681fbfdd5e65e19abccfb29fe36580798d73c7e4b1058735f02ee0e0ae"
+      },
+      "LBP-Shift": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "defe83d169d9837c7080ad174c9bbea082e5b990a634150d11129b21a6d4fe43",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s37/manifest.json",
+        "manifest_sha256": "0e12882278391dde16fbcd4868aba7d2470a713b7f78ae2a373f7db3ad56fc00"
+      },
+      "NODE": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "a99ba499332d4033344fa439876a595a4429d6e0f014e0baaab447963627be69",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s37/manifest.json",
+        "manifest_sha256": "28e294cf531ab3574a34a37fce7c3dd87e978c9087eeae82f6e24ef51cc8a60d"
+      },
+      "NODE-Fixed": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "d7fe4fbed06d0dc2808ead0f1069087cb57d9a5cdd2a00176ed0914b92dcbf27",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s37/manifest.json",
+        "manifest_sha256": "78e56347ead3bd2258e8af8398f701e2053f7a75e3fbcd228398b95b78f1baf4"
+      },
+      "NODE-Stump": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s37/run/checkpoint.pt",
+        "checkpoint_sha256": "0d877c329f939b6f5dc3f5fe4db3f104091c12033f6f231f3f7dee0dec8fee5c",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s37/manifest.json",
+        "manifest_sha256": "ec7fa1fc37529d7e505e2907f0a5f6568717ca86981feee9cc4cf3a8473e1bcd"
+      }
+    },
+    "7": {
+      "A-Single": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "4622cd44f23d791623462d873418464f1ccf0c1170e3336f70c7c619a399d091",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s7/manifest.json",
+        "manifest_sha256": "b8e5c17fb435895f3a5970edec60d6c8179f60c3a3103a3de14bc4858f029850"
+      },
+      "A-split": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "67948f4f127146ef4497c11c276d597a88eaaa964f613de7fa76ece849f693c8",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s7/manifest.json",
+        "manifest_sha256": "0f13d4826988d6f8e6bc041ea150be2659b59a9727e080d505f881a17e42ce56"
+      },
+      "A0": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "3a3a7ef7eb37a5f0bf58de7b9e83a746fa47cf49e62e18936867859944d93f39",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s7/manifest.json",
+        "manifest_sha256": "4f922269f746e3a266080ebcb911870a56fac3c444f45247e8c8d8dde371d035"
+      },
+      "L1": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "00be07895063577277e3450529d484cf997ce590f1ee391f38f113d4cdd63faa",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s7/manifest.json",
+        "manifest_sha256": "c79aeea462c8e93dfc4e659f72f156d2989ec59f5ea600f0a8b98ff68f45fd99"
+      },
+      "L3": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "1e7ab6cba496044c439dfd619efcc53b960bd60c44e8f192467a85b5874e5ea5",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s7/manifest.json",
+        "manifest_sha256": "4001b54c8c3dba253b90dfdad1049c012e300ebee45b07de98ced1426c76f068"
+      },
+      "L3-Dense": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "59bfb489178a5e5b6984cb3a0d37cbede34412d7ad4b7d8be6c6a9e695c1f14e",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s7/manifest.json",
+        "manifest_sha256": "8511b669247483025a3ac447438cd7bc1f4a09299a2fcc05175052972095b7d0"
+      },
+      "L3-Linear": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "b9b3b63f25dc1f21770e0a736588a525f875c6c5f35e97caa91189ede4007347",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s7/manifest.json",
+        "manifest_sha256": "36a9fde72958a079e63b35eedd5b2170e3588adfc47ca0bfcd333902632d92a2"
+      },
+      "LBP": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "83610cc6963584b6e2043338a96dee5708b984cd97bcf8effce04b03f46c5176",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s7/manifest.json",
+        "manifest_sha256": "722a831cb1b4f067773b5c97e65ae231ee65d76a45ba51f58c7fb81a46c344e7"
+      },
+      "LBP-Add": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "e9207f39a69b037a028883e95e0d6b1e3c3ef8ef5ce5c9b37f8015e0b107a75f",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s7/manifest.json",
+        "manifest_sha256": "4fd8c86eadf961f5a6196f0c80d3be4e0c864d1131406c2eeb7ba8d022b1b018"
+      },
+      "LBP-Mask": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "8594d9d6e29976dfcae9649be3c705a9348b1c5360916353aab2df55fe6fff95",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s7/manifest.json",
+        "manifest_sha256": "39a5d3741caa81c423ce9ad9fc50bd4899786bda26abf53d69d77b0b0563f108"
+      },
+      "LBP-Shift": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "5bf21ce5dd111c2ec83e7af5a8ff54328591ff10d03d6540b408186f1d0d44a5",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s7/manifest.json",
+        "manifest_sha256": "26e20914801f77a11795284f8b8fa5188cddbbe69ab24904158290edbf608a67"
+      },
+      "NODE": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "a0ac6df36fd3bd54bd37edbb48a11da6460f9379013abf66edf1530d78ddd6e3",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s7/manifest.json",
+        "manifest_sha256": "2e4076584dd47e8d4ddca45145f08d0cd7d2267e7306c23a5d0af81f3fd76707"
+      },
+      "NODE-Fixed": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "aeb6cb3fcc3a149657a50b20d0aba3aff911eb2c001ccc92919e3f24463aaa75",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s7/manifest.json",
+        "manifest_sha256": "2b622018ca6d47bb3c74998acd80eb4bc1a4812cdd28b7003a061c77c899921b"
+      },
+      "NODE-Stump": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s7/run/checkpoint.pt",
+        "checkpoint_sha256": "8341168095e87c3b132b707e9a50f19eb5be2b9130086fc18fd51455b50cd823",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s7/manifest.json",
+        "manifest_sha256": "1e7b8d89b98e549dd175e3be5413263a105e1b0805e2d161199aceb213493057"
+      }
+    },
+    "73": {
+      "A-Single": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "0e3276eaef1f2a1676169635fee045454e0bfb1a99caea57ac70213cc3cbbe7a",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s73/manifest.json",
+        "manifest_sha256": "d065b7b76392cab157eeb5dad7744c5c0189af0b8c7d7e794cc479b800d05ea2"
+      },
+      "A-split": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "1113c49f9a59f241bffbe5c84082912d667de84b7424fafce112cad8b2d0c837",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s73/manifest.json",
+        "manifest_sha256": "abcdf258784e300d29cad72497e1e9da40a6af024b7b70cce7463925da7da011"
+      },
+      "A0": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "16343d6b9ab23751a4c8a708b3731771462bd87afae69c4388d651b1d879dc04",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s73/manifest.json",
+        "manifest_sha256": "10ea61bcffc49528798b31e444b3a2387a39f5a13299c60cdf4aaf8c538a4653"
+      },
+      "L1": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "d3cf0392078cd8ac40bde2c3e2e0524d3a9c5d9570c106a1d55456eff50f6e34",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s73/manifest.json",
+        "manifest_sha256": "68c64d67218eb4bad7e57e6a8c363c71389b3c4eec8c7cd19e10950f4a01e534"
+      },
+      "L3": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "90e2115253ca2047ad973aff025291132f107c76b7096b10429533df12659e34",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s73/manifest.json",
+        "manifest_sha256": "2103f719e201ad5cbc9c0fed97f4bf110102301b05889a1b6dc74ea86e3dd997"
+      },
+      "L3-Dense": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "157df559324bb155979368af64aa005afc7369b37e1d9abd967e1ea041e613e9",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Dense-s73/manifest.json",
+        "manifest_sha256": "4eeb7dc21bdeb5e46b4aaa8fea3f3fb913bc0bd67b37d4026643a11f4310ba3a"
+      },
+      "L3-Linear": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "e51700d164230c36b1a6600dad385990306731355dce5846539fba603e659b9e",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-Linear-s73/manifest.json",
+        "manifest_sha256": "c53dc196c2490e4fa70978615b5d38f894a18f368191a64a5813d87f01385631"
+      },
+      "LBP": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "4cc7d2f9ef9bd19d8c7ad86a94d6cd6e7154ce82cdda8a79d50bf7be2435c44b",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-s73/manifest.json",
+        "manifest_sha256": "614b30e353af82d7ae8c7412d1b8c7d28c6eedecfe4758771eec5b7db3d37f69"
+      },
+      "LBP-Add": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "e958c3f964a87cd0c91dc44f14607ef48ef30edf472dfeb5deaad63a64dea2bd",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Add-s73/manifest.json",
+        "manifest_sha256": "e1aa0f1fc3460a92f7ac912757270f1e1d2e2b28f4b65a72304bb423540e7227"
+      },
+      "LBP-Mask": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "7a907886e3ab11c6d53788476245588c83bcafef1a5dccc22f4afb17a620b72d",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Mask-s73/manifest.json",
+        "manifest_sha256": "a525949157e7ea05db00e07bbda85449e4e9d452517b7fd68b96293cd549dd9a"
+      },
+      "LBP-Shift": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "b826c69b5bf7829cb17e1e7d23935c95c380117678a3b45c4448a999a9608042",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/LBP-Shift-s73/manifest.json",
+        "manifest_sha256": "80e2bc5b5ebd3296d1ad0ea7d673e63797860f383bb364efc88bd377f66aa877"
+      },
+      "NODE": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "41106edfbb52426bb349a9d39398a1a465fed2ce0c444cc4d1e0bfb478ff68ed",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-s73/manifest.json",
+        "manifest_sha256": "420f07a3a27cdc4ad3948990a4d0e28cdd7b9be2747b591315e8e790adda4482"
+      },
+      "NODE-Fixed": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "a04a7c4049da4c8564729f9b4a206bcb1649706b277d15a9ec6bbe80fdd7ed13",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Fixed-s73/manifest.json",
+        "manifest_sha256": "7f6c2a9efc3234b16176212452126d80d7b6c54ded31ffc280b9149a19d8395f"
+      },
+      "NODE-Stump": {
+        "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s73/run/checkpoint.pt",
+        "checkpoint_sha256": "87eba6ed9afc558925349d91fe8abbe36adda66c48989bba6824c6db71357e8a",
+        "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/NODE-Stump-s73/manifest.json",
+        "manifest_sha256": "34de12eccf05219831600029ff86a290eb60cf11d4088b5f19334eec107098fd"
+      }
+    }
+  },
+  "historical_evaluation": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/evaluation",
+  "historical_evaluation_sha256": "756fb4eed968e605bcdccc3a5183bff850e1389bc6770d6bb653f0a12fbec9cf",
+  "matrix_sha256": "dbc72a30c55450bb615a05435c8887ba1a8ee7e07b7a9c55a62825fa24ca1d6f",
+  "pairing": {
+    "13": {
+      "device": "cuda",
+      "dtype": "torch.float32",
+      "initial_backbone_sha256": "182750dd63098330bbd991cbcebb74cab451e995b09ecff4662f8221200cb387",
+      "ordered_fit_ids_sha256": [
+        "cc89402eda4209b7d05f2201726f329b0149b6f6e3fc61028f1a754f75deb351",
+        "c605f9128df1c3a0c98b0148af081c352a029901220e0379e9bcfd0810612f05",
+        "951978f324dba656c8db8966fd1ebcfebe43dc9dcbe34b2d414c7521c004dc85",
+        "08ada304373e87630b72a64201357342bc57ae99857fe25a98ba383d52cbfba3",
+        "db3e4326e6a0562047b84e3c6aa82540c1a4f1d79a9289a39f7e69bd15a2fb11",
+        "5dfa5c10867ad283a9f09f79ea1f0f8bb9ca80f8c2c032eccf0980042d87d032",
+        "4b11a952c8038f05c2142ca091af0b9221fab03f1e4dbe6942226a81edb7cbd2",
+        "b559bb48f8c039c7702e85171921d5e28509ce5b97079a23784b3f3804a3be66",
+        "e33ce98b59ba795d1ec3a96c34fa2d91f918d99757c2a8030b55c7e9dd958f56",
+        "0310db3bc680dcecc88b36e8440d333d569e010504d09d9fbe6ae2801d399c05",
+        "f56600cec4806e08203e62a04ad141ecaa3f2fe01e05658d2a57f4f10e0e8d62",
+        "f93daf361b308052b79cd5dcecaf586b576ffcc8357e8f604c33d4695755961f",
+        "bcdd81d01f6b0fc51c7e90f8b80a9dbe8a3fde461f98b16f74341c9f62a4ba04",
+        "2cb7d1cb88ab78cd397f2ff8c7caf68a83fea941311e8afece25655ad4cad694",
+        "90faeda45e19287afa17af301e97adff6cbce9fc3eba51b3695e48bf5306fe80",
+        "e2961be19eda37abb09f794d65864bc897703cebf85fdb1101067f87092bb891",
+        "29dac6c2e25063959c22e7dec68b666ea6966ae0975fcfd3ec212d303474759b",
+        "3699a4503f1b17ea25cec1ecd1dfb3c82455514c3a19ff8534791820cf865e52",
+        "9ec4b26ece92496965e82b36abc86a5c798629c90d1753ba3efae5612379b7f8",
+        "891bee1e5c2679f9bd2e39c2ff11d9683778034ff83937dc8d1663c7f827fb5d",
+        "2721e590b1dbb862dd3e065da4b3e5d735ff9c3d73d9160e0fa7756f0668a024",
+        "19d6cddb2dd8440bbd39e61ca4ca726df2741246e348cd113f5e16fa2cd45cb0",
+        "54d3f82baa11bc54c23ea249e22613b2b0d3e4a4a1d78baeaafab9a9dc9c0d7c",
+        "b835962957b7d45cc7817560582e5990fdfa30e7be3a0e9d675df45679441eea",
+        "bc22f6a70dd441b6aa1ab903c7f60c2e1646f3c7dce1c9ca579b4e63c2349680",
+        "7db453fe6e51d5a9fef3433224b6ca412bdf784a1b4e5e32c722e1c697070d72",
+        "d88abe17481bc54843d1f19e655d80608dc7f23b8814b9d0c83f5fb14ad9c218",
+        "80dadee49d2daa24e1986da6030eeec054e9c3b390e509502025f43dfb5dc12d",
+        "4fa3044c814d48c5b08c54709809396b900a2f740ffaab8fd53f59c525a47a73",
+        "7395154ffd473d99094e2f91d16d308688cb241835c7a5af11dc72ad4d610133",
+        "542374c81e710595502d1c9b98b977baa697b8f50ec89f1674ae81948e7707a5",
+        "feefb78c6aef8e2bec937b085ca3c015c9841cff8af99e05441126e5fee6f441",
+        "abd23a7f33f209169c7312f0ba1e7d132d676e5da9f86855eca4949e042af51d",
+        "d80323cb7b53a93fd06ff85a6efeb068138200446cb87701a655a844826f6f1f",
+        "1c80a81364d80b8d9076d5530fdd8087b9bf5e4eb2bfc0fb232a73b0b646d9ce",
+        "5330e52ee79f985feeea9c39e9af2d65e5261a005ea77e855031c2ace150f181",
+        "765769698ef54f756698b015125871f960fe543cc296bd288219691aea311641",
+        "2ede45b2268ebc9b28a1cabf73f523052bcf4a53c82c63a00cec9639096d11a5",
+        "e4a0a6e921fe15b57b05df0395387be04834da1ce8e1ac2d6925c3b0e16f61a7",
+        "044e57ffbf13e14308458ad366b597e83e1f2d8676c5a47f6f51bd5ce1563e22",
+        "99c2b0155658c8c6fe9929b74a670c783c922c8a9ab1194a4c29c12c9b94ac4d",
+        "f21172ef6e6ffeef02a048177e6df0269bd57d981464b531d45a543abe15835e",
+        "a744a6746896391841d38febfa2ee6f556559482faa5c7c2f417f1544e71e51e",
+        "1ceb25b3fed8e6e125d67541c9a13351be227b5830f8b7e702f44c3abb8467e5",
+        "2a1f4c1e4abf22e3c1cf55ef86ce06c29133b021b4e12029a1366fbead9c9d1b",
+        "4185d83a058a65fb2471b990358f1c9d2197568c513fcca524419cd24df18dab",
+        "b7206e4ae59fd3c1ae94d1e577004a002a6871b5cec688881640f2697e046c7c",
+        "2b6159326f89d5f2e164454c1ba2d9eb12682d6973ee9998687c0894b3762125",
+        "7108126a60b77a1ba8525eaf5d13da5cddb35bb86acdb42eb28d5c19ff18edde",
+        "fe25913e1268107520bc50fe2715bf9e741f4c4df6f22047523162d3c20d604d"
+      ]
+    },
+    "23": {
+      "device": "cuda",
+      "dtype": "torch.float32",
+      "initial_backbone_sha256": "5e9e5339afe3a3c2ac393f57d12b243a30fe5cd8c09f9f576053343ed234a840",
+      "ordered_fit_ids_sha256": [
+        "397f556328880b5fb0d852fc15a44f518ded16d6b98c4ba07f5e220b75080290",
+        "16a5944875fa72874eaf30c7ce38019ee8502f9ace850069eb1cec625048b555",
+        "de132f9f27df344cb454323955ca8216257cdb6dd866065ed1bd763faf7275a5",
+        "9c1bdc24c87ef3bdf8eca0349c9c057c423ee9c6c12e50c6694425a7be350b48",
+        "77e74f91ed732f0c1d0a170d7ab0aeb4db182dba895b228b44edfcb210befc5d",
+        "0e77b2c40483a0039fd26597d96e15d93d5cb6b42365c81bebc552e97cbfe169",
+        "c7b68d11f97fc140912dccfeb330f51a40e6974274d6d644b5c9a6cd4eb69e7f",
+        "b48c741eb6b22e493627b71465bb2cac5b521ed373e7a6cda9dbcbb4de335ea0",
+        "e3570efd9bdfeb26f382514fc40ad55e1ec9338c135f8db703838afbb9cfb5c7",
+        "59dbf500760dde3f0c2667b330fb3a2decd92e7b71086cfeb55c49552ef7ac21",
+        "97365d67a69f1f5bfa284d963c28812e0878a464a35c0a69725c1a9c510d181c",
+        "807d020c954128793f9fc248ee24b4445fecc59cccf55fded923574540cff327",
+        "1ec9a15b4be50b647f3dd03fa79817cab6b4f244a51ebab171bd854bb2b0df22",
+        "5b8374e84b0f8f6cf22b93751b7556c575c93b2b48436b1466ec74d876111818",
+        "d37efc7c9e30d0241d0e66bc027b5a4f2910bf7b3ab90dadf1dc1745e7d36755",
+        "789c1b1eeb265eea353ef34d6671b73ca591632fe55197b6aa8479d224e35098",
+        "6c11a3272aff737b386d5b5f0c945002121cb9c7106c168966a9adb025d4296d",
+        "a56f463693ed0b64f063abe668548bc2b25f7b74036c648dc08819c6bda0964a",
+        "24c7585acb3148026cfef303c239b8a5657fd890c1f64d20a915fd5e217de4ad",
+        "830be4bf9f91665bb95d05f704ac75646eea6b730e007a44da4822e235a819dc",
+        "8aab440f96b8e78912cb2be26ee5e657c9b88090eb132ec55d3b6e624c488b6a",
+        "ff34679cfb51237094fa55025547dbf9b7b63e0614b5c2d64364881f61a83b55",
+        "911710d81e2a1ab8f3a9d648014acdce1ff8b29d160ec28f1230a0702b841457",
+        "ee4a47caa642cb8af26fdb029fc9221b76e422631c4e4a4ce6111a1958259b19",
+        "1981ee8aa47536efe395cc2053b27b678615df98ae58b49ea383188c316c7c53",
+        "d5b63e21e0e30956a05acbb820304b9f2f8e85d7064d915688e724a8b2cb93d0",
+        "03e25635f6c57202f829aaf50279aede0019a9e73f340e12ada9ec516bbdf2d4",
+        "df5ffa41d095fbea02481e87418b5ad87683d498baa26548b0b54d6bd508eccf",
+        "24c4a8665a07f071493dff9fae25be8dca59866ec0bc62e59c5acf31f3dc50d0",
+        "dd2ac375d95d8f17ef79a6d377ed2be4be7ed6eac74b453b5d1dea7b09438914",
+        "98ee443c948db371b6ca2bd77ccf5023015d91ffba55a007dbbf9c02cd924cb4",
+        "5977e0c37feaea46830e2bde6e39498fe877bf218aa716af63b7208e0496bd57",
+        "4761dc29be79a1fa217f0d759e62b6207e5ec148cfd519d6ee48686da73dbbcf",
+        "f183d0363f893edb8522d29431fbd058f133d2926ca384afe1bd33c80ce8d1c0",
+        "d22708127153873f9a646267661f8392c23a7df0235b7c838743b70e17630926",
+        "66d2943704ad4422102f620d66621188bc7984eb0dda5692ccb56be3a8a7a043",
+        "89c3babc49d9171dee15873c64e9d400eeaac0796893543d4f11afd8fd86cc43",
+        "de8dc5323987718ca40d869e61729859e60992380675356e835626b9c72a35a9",
+        "bd67a4f8aba535d275dacd9587c5026c3f53fbe788ada90886133c55e3b95cd3",
+        "4435602cf6c69cdf7981447e1a9807854be888e2c5998428706c235f6a1e41fc",
+        "b8326a09c3b7c09ef69d456257e8be4305102dba66990f007ec769a5c09bfe77",
+        "4d74143e26d61a432e923c4cd0b037c56a57aea349ae75ba011b50e1123e264c",
+        "ce1e1d40adc6b5c505a3fffd7eb0637a594bb7fd0db75d8686c1fb15d10e1266",
+        "13a88fa3fce67587e0f89940130645ba0e1c46b23937cb573c5f609ca557dbd9",
+        "8663772f58a005919b906ed2005743e1953925145113adb07895e8ca685e5f39",
+        "3acd87fadaaca40a85f6f91b822d9a96ee3e7c2476e963fb5dea78ff284ce790",
+        "74123a0e5cead2983e13e820a58c7f6baa89092f79d9b31eb97bfb2ace33084c",
+        "7f859eebdcfc4122952e35787950348a009d36e8e1de442899b864463c8e6289",
+        "c7582ea39921673ba6f7eedc6bbbe945c88fbb9e7c158ded5ee7b5403a1ab11f",
+        "b9f4fab7d97c59f0db93c6ddac8d4a36dac0f3538e11d5f62fbb85f028e9e1b7"
+      ]
+    },
+    "37": {
+      "device": "cuda",
+      "dtype": "torch.float32",
+      "initial_backbone_sha256": "a3c9b70dd9582ad86b2cbadcbdf4d228f1b60aa5e2944c4ba5f9136dd017a2e9",
+      "ordered_fit_ids_sha256": [
+        "a554720459fccfb82b2f06859548cca1a9ae264b6ff77994d992f1a33eb48b4c",
+        "bfc99fd349ababee47c38e6fcf81abed7cdb8b6827483bbb736d3484759dbe3a",
+        "885420137f1904013a230cd18d41414cdb1185154d9d3d8fdcf5203783bb8398",
+        "48fd52a69cd251484dc492bff34a50bcb4b5791ed8f8d7a4e5cd39e8a2ef774b",
+        "bb3e6d0b4182e3befead4bceed14c5fbfd27aefb6a5e23bd5b98b9408d03eaa2",
+        "17c5c1ba5d9f08984ff0518a2cfa07fe3c4c78e37e71beda8f09c03c42756dd5",
+        "4def30ab1f1ed7a0a70bb68531fd8149da98d88273f602b27cbf38562086ca50",
+        "07531899c14092fa9405e69df2477d727b1ef110daf409d3ecfe56f21371fd3f",
+        "739516d9d92435c8624a280f52631dcd4a7b1549a311b6ffa2c71a824fbe473a",
+        "329641672d1f74b1f0e6076539eadd1a2a72d54208996fc2d0ccca4e9cac77ed",
+        "29a07b3ce656628ae5385114131ec38a38706ef118b4afd482b95775f270eab6",
+        "56e6d2cb2477a060d124947ec9089f53b184e8b07278771098b64efd3db313c9",
+        "0016cd78010e8481f8054873bac03f21743fa14e5b42e2bd3ef410d5e8a99749",
+        "9d19a666d4a4e393605dc9ad4a51d41ac55da9a44101b83757d04bc1b9330232",
+        "598310dcff6690d17ae3d2c29ffffe8ba1fe784f32b0a11c009619e73ce340e4",
+        "fed6d0c5dd3657819f6f3e424017900e00c9d45c121fea3994a76e4623853de4",
+        "985828b2a94abecda883327277e52cee10b2124149f9e7303cc6db7a19619cf9",
+        "7a4f8c68f3b90ab22468ce2aec2083b006e1a50cd0983e94ce46b7b356d6e5a3",
+        "a6bd2d70f26d9c8a47419b67e560a3ef0487f52cf82228205664320870dcbad8",
+        "cf0879ee46febcc6a574366301c6b08b70c86bec44d576342328b27a37261a51",
+        "89b9e519ddcb2103ed4c4d087f9cfb3737db1fbfec7c6cbc9a6d9a3afcfc3e7a",
+        "d81630b67b7bb6913b7f443fb45da12576f56a76138aee18c14c47f7ef943652",
+        "cf316bf67b97748c812480b10446227ddb7418f34e849fb2fa80c824206702ad",
+        "b0e17ab640ed0a70a829607fa7e41fd000c1b25d1a82f99e41a87e341e13a3c0",
+        "7e5d787095461c390d1f75b5e7352ddb01aef3e73b5af11b9e81a107b7c51fe3",
+        "b9bd66dbb9dcb9c13fc74a4031324a4e0c3e4527593e729b823fe6b5b98eeb22",
+        "41f96d813fe0d56916fbaa13bff3ffd5a79aa9087fce5962b367c5a930255be8",
+        "1e22cb1dd312bd0643cd15be24f4e7b33fab9797f94d26b9756df0e947e477a6",
+        "6567a297edb2b8aebf63f5b0409bcbdee15111bd92905b9d33dce419e6dcc8c7",
+        "6b7d431b5b952c6e936b35c47928c2e93a58585982ccf5738008296476b3d637",
+        "1286d3a309a6a2e12eacac20509ed7631e58740dad49bd06e1a1b6fb298e6a7e",
+        "4bcba8daafb5cfd5686c24f7133e525580cae0b7fe2af0800a98560dc174a82a",
+        "8d56c79164b94a8fae6b8055ce5f78733fee7e436ba632a1cacf9741c7a4dbf9",
+        "82b28d157cbc50e36cbe32f73ec60e5c6ff9b930d4f1167acb281ea3fe48a360",
+        "b99283915a2ff2523006b87b945afba958c6350ebb4a05457489b77e9f33c058",
+        "b283acb9d93d0cebcd7472a2d16d61adbba583c90af6a2149295e870a8385641",
+        "1cc13b8c0e6d12caf65705f70a7e4cc5b0882597a2ef937905c02c104ab6810f",
+        "9acdc4fe82af203d703e7c3542f08bab4a634b33b18335680291fc9749aa34a3",
+        "c4b6847787056bff59d88f71dc4d5e8b27d625b70459edd9159f8585e2e6d0fd",
+        "87f5d49c24471df818713ff6f248214f23d18aa83fd73423d6bfd6269dc83425",
+        "57b52a4dcb193a4ffab52f21240b8c127578d1bee6b4edc22af9da3460cb7db2",
+        "8a751535bbca7b93c88e6994b46321eff9839c29be439f618f72fc314a87a7c8",
+        "5002b44562f5c6f276d6cb199337da0917b6fb2f38081599332c5ce38ac95a0b",
+        "a48e590dc223368267a72b65e23aef773fa1121bceaa7924a72e65cae08883a2",
+        "c48f1efd6b8afef4b3f56cbfa96028bd49f7ef8d7961900b9c52f709de33c37b",
+        "c43b33c42afba309879d583f99e85aca13e72acb8cd9af9d45b60d6be55cc924",
+        "4db3a34e96a4b09a1156e860552415321054eeecea208e006cbc6707c0f0c6a4",
+        "8c9d2726915451954c6184d6fb225941fca9b8af4206bcb1464068bc54aad2cc",
+        "ceeae0bd9ca42ef10b5afbafe535e1286450631d31607ac5c9be09beafac8f46",
+        "cfa8da8c20f468b7c4ad87d6f71762a9347464a3518b6b5e0c580336618b273f"
+      ]
+    },
+    "7": {
+      "device": "cuda",
+      "dtype": "torch.float32",
+      "initial_backbone_sha256": "c42a0512785eaaaac07568012938afa9ada2c85c937bd558015e15cb12306917",
+      "ordered_fit_ids_sha256": [
+        "7314c9b4483b9448c041023d8de65fe921861e558a1813d7431986f71819c8b7",
+        "4614d291b934ba0c852f49c3e838c10d3f4c0a6d6cee1491da6d9326f1021ebb",
+        "c531f7c34982c40ee285d78ff23e57ae31d6d67b9628dbe659bb512803127953",
+        "b974ca351079fbab1124dcdd428eb5cecc18a4486262dacf37e271a3884bf975",
+        "488aedf5a3f862168e9d5639a7c57ccedafb5a8940cdbfbe370992622f442206",
+        "b8d2de6dd873cdd725db0b078d4bc4fb2ba06993f1ab182ee22f8667d73ea5ea",
+        "45707ae670b3e02062fd14e9c44138ae326ad0a7dad28d9032e241e903aca888",
+        "aee523157473672c2e17ef8b0767d81c4348e0968b3cf8514f282eda0fff119d",
+        "6f98d38c870fb6e956de3a30e2817c87ec2da539a65fcd87132bff0c3f523a9b",
+        "3885d99a02e5c280e5501a4f78935bc30d1b529f8c70e77d9b788afc77589048",
+        "eafd7970f4d1e7749e0f69973fcc9e8a0ad9ac8e44003e8466fbebec9e4714e3",
+        "501ad9ea0b55be7ab55957a99c019be5c85ff6e594356deb7a1afbc8609ceeea",
+        "d4798a380bd328567744ccfc309c21bdba2f2eb2aedf136ea5487a02b21b279d",
+        "a501d7d1f5f1aa8cb4cf9b466e0888de001f2531265e736d5f8674deeff0f742",
+        "ebd6803c3f2868dbfb369c904a87134c6fbcf38b8a6083af36f2c0a209fc8c25",
+        "5c873a6b05b8b0a0f45c2201691298417c88823151a3b4599134d30c8d992ca3",
+        "0d5ac5d714558fa8549ddff2f85686ad31f368199a9aa8e4cb0b03632392cf7f",
+        "f4571a3310ac26e3a5dff5355aadcaa6ae7b0b873eeff742872c7f713d281549",
+        "cb33eae64a4bfeffa34355427feea072055062da7edb6ba39c425037891dac91",
+        "44d5b4c4f53c649ffcfb71afb417ed5148f163e165481c00e23f973c2cc96444",
+        "579970ac89078b4e9b7a340a6ebce8c433706eee4a4a6d9cb0f936a24ffe1b5e",
+        "dbf002a3aa0542cf9bd302920f81cfd6f14121c521aa827d8263467a66ea07e7",
+        "6b057a2e9f56dbb7b26f819cecbbea52164e842badbda0578c797a523c41f32f",
+        "210cc3713b97a642e8f76533045776492e767d783e6beb0d6260ce5c62762ef7",
+        "d9221c2cae2c3ff5ba8a5e4d7f57927948e8bf8b255e24873703faeebf79fcc8",
+        "047c4a83db7022ce925b67e118d9cb301e712a20c106b68ba83c670a36a65917",
+        "332475b24ffbecbec6c33c48b1811e99841ca99ade0a65ac38e89eb6bdf3567b",
+        "4f1f185ab1788da11a6f3b24748cac66c8fa2361e3192c6cd7419568dc47d612",
+        "64fa401172b5aaa0418ee5fbb130cfc4e692e1f60b33a3273db0a632cea7b8b3",
+        "2053399b70da6a32c0653056f2c3ab0509b388a6a7023e4e32cd5c6a71791f46",
+        "939bdc45db7c3cac50d7e5c0710a463f207fe29949f97f0d05f3b479b3200f29",
+        "9efeddf8feeb36d88dc1ee6e77553a0b411fc0c127f9a0ddb8e12a45a4f36e83",
+        "ffda0f2c28a8ba4865ce74bdd3782452e7474c784f4308b1c530b4e457764d51",
+        "278c3dbd8818103a7aac4e71f55f839f6bc7cf96d01cb810ae7c10dc18744269",
+        "83aef6c709d9aa3d38a4c0040a57f356a8b676a858eaecdad76a93f220a05cfd",
+        "3cab51e2924dabc2dc392908f573a5e2536694493c0e98d04f8d88f3ccbd2671",
+        "fd56863642711e99c5256d3ef8762ddb31a9c09b6c1fa7df4137fb693f21b137",
+        "717abbc76f2b6909ca23111ecdb5a0267640a0a05aea10c344c2634c85ef4464",
+        "5351d952b5ed6e124cf220a635420c1d2d672d24bb515c6789d6a9bbe3537578",
+        "d3db550e6827e2a215b3de733090e80a176d578c91ba59d256deea6f0d081c5f",
+        "bda5d902500f574df0baec50594be23dd9dbc8248614a967a716835fcfc7c322",
+        "4549466b85cb3cd9f03afbad7d41f0205c8ac3eaac6ab30f5d56ed5d974e4377",
+        "ba225c2d6be64fa9403405646404e87edc653bedf98519b21eb44fcb864df8ed",
+        "be0b818c2bd8ae0b5c4e45e2fa188abd3a217c80f98b9e75b97d24d57d591dd6",
+        "674e29c21664dcbc908e1ff9bf4275aa9f26786f837a541df2f6921b1cc7de81",
+        "c07fc73290a3545a0055a6be904332b39d80bed473d8a266500599a102ec414c",
+        "09cda674383ea14bbae3c0a32c747abd922718552a1d0a59e8f454c663297a94",
+        "a23d7416beb641505730aca967f11e4c404fca4fae083a80e6b2c9830dcb3002",
+        "5b6363ee5bd24fde1d7df93ded468cb78b0de175eb66ef82997736e89e28c552",
+        "36f55a364f67957cd70cc3241a43aa9250a2a642201ddee4c5e048f496f7e301"
+      ]
+    },
+    "73": {
+      "device": "cuda",
+      "dtype": "torch.float32",
+      "initial_backbone_sha256": "5322cd275ead927e571e44ccdb55f27678431da9e80e1ffead4ec50e82a70331",
+      "ordered_fit_ids_sha256": [
+        "55ab854f1e784948e9689b78e7ff9013ca59dea959846a737935e17b814625b9",
+        "2bf20532114adcb96a979f7f4e644e95727cb493dc1a1e633bf0960434fcdf3d",
+        "a88096a7391fbdbdbdf001c646ec33c95d400581f0c29f54076fd22a6e7fbe0d",
+        "3ea795bebdc3599181b111b364b5626c303aeb78ad61400a4cf3b2d48158f98f",
+        "59933773ff41ecddd00a7220a21042be54802b78ff23f521a7e45891c0a1a4dc",
+        "cf6c10a8e6ec3bcb93dce13bb707e95ed99adfee5fc65b24916635903e15f64a",
+        "2b0e10485d6768c1d9519b494e66231490a1baae5c561b5cb595a442d16225f0",
+        "db0e11785e5b6236ceb3723483a3472760f21b6e1626f2fb8ae0c44d75db4370",
+        "b748630492846a4ad234c992d801e27c8506c9943ee14ddd73c95495ac344026",
+        "55e0b78c0b9de1af20bdd640eb6c62997ba1686152ea8213e6cd42dfc64d7b84",
+        "468c97c8a2fcdaad3d28987e92114040417341a4e2eb1ef63f18b85c4eaf9349",
+        "c6b51feacc868ba950e8d65a4bc387861e1a64314f275618e001a766b5376035",
+        "04fc71ea306a31be35061c58b07387daaa875e40ab6162477ecebfc425829822",
+        "e856bfbe46c3539389a512c42d4a60d97036fd39e30f81551eba0f0060607b05",
+        "5dd112c6acf0a455477704aa61c44f0e22c062e51e6e2b9389c3ef55c05acdfb",
+        "b1a0074ab04da4b9fd3839dc04f88795ef70c41814bc702d7d1f482f9f83f369",
+        "e34509eda25dc3d15d41b87a9e20f899cbb763e1d2ff7ce666b9205fffeb4f31",
+        "19cf2dbebc785018e0d7502fc4740cd95db7e8ee96f25e6604854f4ea677d514",
+        "5d48ab1cb2b01387b7df1a27d0b97daecb0cb459349e2ff64dca9bb617ebd662",
+        "d414b920a9f51b319a6d626a14bfd78fe1776bcbef872a391d9b89711b78db9b",
+        "8780cd92c67e002c349e9e9c68fc23fee60fcf9f216693279aa3b243d0fb01b3",
+        "b0a8a976ac82275c943e0bd791f5f982e70857299b82b5c4e8a0dd9147f1b286",
+        "34e9e50792002dc13fdfce0eeaab6c84d6af9d97dedb41c5cb162da26b0f733d",
+        "de0dc13c799dea7c6599429050b8f0c1a76ccde72742d20c0cccbcc121f390d6",
+        "568d8c59407308b79bd5f323e157222ae4145ebe0eafd461a60c06875c58a084",
+        "7539dc92cccfd1ed42e624db8956813c1aa9781a8cdcc16486c8507e01858065",
+        "83ef6b10bf9e967b007d774e0ae697a03dc8391d4d2a3f99dfcfe585e0566f21",
+        "85ce5d5e18d9f03aa9ad4e2d6c02922db7b98a30e0cb1db277d2c85ea3046c0e",
+        "9f0b48b4bf6fb1bbd115c3751eb1a649e2842a0db887a68d9eb41805be50c258",
+        "e0bc88f12e1d20e7bf3cc1a9387244d96459c1ab0bd94fc66c3537021d8929fb",
+        "09ebc6bd111de7bcd8f6394e853195788b85a7b5fced7d96c4ed3cdfa07180ba",
+        "18eeb3b52f87f2fc921d9e24ff525e01f99d4f7ab8bdf9afc4383c11f6ab6dcc",
+        "cf5416d38226a5f0410b46750da0e0832a48158d1f5874b3b4d08aefb12800ed",
+        "78614b0f13c958c34cd11224d23b706b875e88b88fab213933b271a86374fb14",
+        "fdebef18940a4e17ac06bfb6095cf7e4f182c7aa7c9c0bab9aa29a777e8c9844",
+        "6e00a5c4005e1eb9112cb7ac63d1fa0234f55536e82786c722817149805ce56b",
+        "e30aff1ab46877c453979eda182b57eb3cf17796eb6de5024a1ae8411ecf859f",
+        "a38d9bdc06804256f2e9ca256ca9200a01904025d1e70c85dcca7ec55fe65dfd",
+        "aabf3ff4ee3fc09afade3f1567fdd6646196a3dc15081ad7d88619c536d37c55",
+        "d27ec8af1ade0f748bb12b890957a8f3a96bb52ca6094a2c0ec14672a3f7ea56",
+        "51a15cda62cfeb276e6fdfc8a615d5d84870c7c0b5bf71f6073c907658e268e2",
+        "df9f146140386bdcd49e0ffeca49140e56e368f6300bb32381fe6d3fc22b4e41",
+        "9f56888d1a8606eb701548a6625541d061ac8381f6fdae79704a61b65fd0e63d",
+        "77938eddcd4c2465a832a5395714026ab50637ff43af16ee8a1cc1b3f7bd3fec",
+        "2814e2cb4949aaaa7cae463bb0aab14ef1981fd2abebeb2f80354fe184f7f7d1",
+        "a04c67cad2ee5fee790c9ee9dc4f03b9a9da77b648d3e0b7d12470748ddc9acd",
+        "9c022c9b5256f3d6b98bcff5727b177eb19798b30031c4238b99b059c227da24",
+        "694290fe1b4365b4b6d1315be17e4ad2c5cc979c60dfd068f0ae67c6c45c2a5d",
+        "5bfb4c39c21a15f433957601bec76f62d5d3f2a02b38050392da8affa1d823c3",
+        "eea7cc3c07ea5f04e5d7b5106c6d2dfaf8194c847a4e2aac6331413007e5a40c"
+      ]
+    }
+  },
+  "protected_inputs": [
+    "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/code",
+    "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2",
+    "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/code",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261208-v3-refilter",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v3-pool-dns-excluded-20261027-reviewed",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v5-per-case-expanded-normal-20261028-c",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v3-pool-dns-excluded-20261027-worktree",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/preparation-exploratory-20261020-task4/tt/resource_windows.parquet"
+  ],
+  "replay": "exact_same_device_and_dtype",
+  "score_batch_policy": "separate_sorted_ids_per_scope",
+  "score_batch_size": 256,
+  "score_runtime": {
+    "capability": [
+      8,
+      9
+    ],
+    "device": "cuda:0",
+    "dtype": "torch.float32",
+    "hardware": "NVIDIA GeForce RTX 4090 D",
+    "torch": "2.7.1+cu126"
+  },
+  "source": {
+    "commit": "15a70c40a9e41bb69c85f990088594503db204c2",
+    "data": {
+      "base_commit": "15a70c40a9e41bb69c85f990088594503db204c2",
+      "historical_evaluation_sha256": "756fb4eed968e605bcdccc3a5183bff850e1389bc6770d6bb653f0a12fbec9cf",
+      "historical_locks": {
+        "checkpoint-sha256.sha256": "1872bafa2ff9f4d2e6e6181a65ad6c898acb1962e64fd96f717cdbbccba9c1b9",
+        "checkpoint-sha256.tsv": "61e5d890604da2233fa97ce1a89886d9d5bc70a53c1a63237d284bdcbb868f54",
+        "code-path.txt": "46b4185d01f8bb8c167e112d49af1f59c0ccaae6e78d90ce20b5f4e1843c96ed",
+        "code.sha256": "9e02ac3519eac7e478f4c81ee1995e23a96061ea2792881a1843268752a2c649"
+      },
+      "historical_protocol_sha256": "88af611a6786eea7df667279380e3c560fdfa245369c7e00a7a9f53d625267e3",
+      "m3": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2",
+      "matrix_sha256": "dbc72a30c55450bb615a05435c8887ba1a8ee7e07b7a9c55a62825fa24ca1d6f",
+      "plan_sha256": "c01078f8ddb9f7b5ff914e352ee3158091f2d2e6f9a25535bf4464003cbacdd4",
+      "protected_inputs": [
+        "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2",
+        "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/code",
+        "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261208-v3-refilter",
+        "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v3-pool-dns-excluded-20261027-reviewed",
+        "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v5-per-case-expanded-normal-20261028-c",
+        "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v3-pool-dns-excluded-20261027-worktree",
+        "/home/u2024110110/Code/Repos/interface-health/outputs/service/preparation-exploratory-20261020-task4/tt/resource_windows.parquet"
+      ],
+      "runtime": {
+        "cuda": "12.6",
+        "default_dtype": "torch.float32",
+        "device_count": 1,
+        "gpu_name": "NVIDIA GeForce RTX 4090 D",
+        "numpy": "2.1.2",
+        "pandas": "2.2.3",
+        "platform": "Linux-5.15.0-156-generic-x86_64-with-glibc2.39",
+        "python": "3.12.15",
+        "torch": "2.7.1+cu126"
+      },
+      "spec_sha256": "b39c3751e082a2eee95a9ef3a54caea139536ee087cab8cf35d7d8c67fac1fbd"
+    },
+    "files": {
+      "configs/service/prior_trio/matrix.json": "dbc72a30c55450bb615a05435c8887ba1a8ee7e07b7a9c55a62825fa24ca1d6f",
+      "scripts/service_prior_trio.py": "ca6db451bcde3b7dca68a4240cb2ee7397856750a9714476f7db8fc95335c172",
+      "scripts/service_prior_trio_evaluate.py": "7a0b00d6b4b78e92229289902e31f635acd2896aab24c59d5275d66de00d85b1",
+      "scripts/service_prior_trio_protocol.py": "cf54fa0df102455d17e5bcc5859c135b844743ff741783f55de3728098cc55c4",
+      "scripts/service_prior_trio_train.py": "bc04746c14979d7ce9e831d6a10befcb7e3e63d3845aabd70156971782c704a9",
+      "src/service/modeling/prior_lbp.py": "a7cb57c9288d05a57ce1167904b6a20e8a042f0f0111fb26303a804efc7f40a6",
+      "src/service/modeling/prior_lista.py": "31c1685ab7155ea41ec2d078b841bd6156b0467abcdec73ac7c1180aada48231",
+      "src/service/modeling/prior_node.py": "c85d1757fb4e517ab4165b78dc8b302e3da4c6038f859c22a8d0c0ea26b1def8",
+      "src/service/modeling/prior_trio.py": "e48b5394bc83ffdddf470e4e7144bc3a14274b23f5fd8f64a30457811d3b95fd",
+      "tests/test_service_prior_lbp.py": "fcc986bdbcb70d78d43f1d267ce5b56f9529f963995a23388bb99492506785c2",
+      "tests/test_service_prior_lista.py": "ab7ccc79eba3263b338bddee4dba3abbf9fbb0e7b06699c3a183eecf13d23003",
+      "tests/test_service_prior_node.py": "49f81af0ecbd8902ecb54c5f04e460e1d56ccd638ee6f840c8f1c44dc205fb92",
+      "tests/test_service_prior_trio.py": "f77fc57192fa1ee0e0dc5b27add7ed1fb649b92d92744e7bd53c3bd040fff993",
+      "tests/test_service_prior_trio_evaluate.py": "a89a0918d9c5b58586849ddc96b6f9a39a81976bec9cf570a68c7dfa42a4c72a",
+      "tests/test_service_prior_trio_protocol.py": "865cbc6e203edb9ec93125633ee3d7c409eb50bee35de0d5b7f8c26e50a0b7ee",
+      "tests/test_service_prior_trio_train.py": "f2cb369714edd6d54a761c91ea7a22d9c1db8a6041e4baf4572437216b6c0d2e"
+    },
+    "matrix_sha256": "dbc72a30c55450bb615a05435c8887ba1a8ee7e07b7a9c55a62825fa24ca1d6f",
+    "preflight_sha256": "43580a4aff4f91bb2e4d29c987149a126f6cb2815e50e20674940965b97e46d4"
+  },
+  "statistical_atol": 1e-12
+}

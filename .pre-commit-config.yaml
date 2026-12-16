@@ -4,17 +4,21 @@ repos:
   hooks:
   - id: check-yaml
   - id: end-of-file-fixer
+    exclude: '^docs/research/service-prior-trio-20261215/evidence/(batch-status|report/audit)\.json$'
   - id: trailing-whitespace
   - id: check-json
   - id: check-added-large-files
+    exclude: '^docs/research/service-prior-trio-20261215/evidence/evaluation/(comparisons|protocol|summary)\.json$'
 
 - repo: https://github.com/PyCQA/isort
   rev: 5.13.2
   hooks:
     - id: isort
       args: ["--profile", "black"]
+      exclude: &frozen_audit_scripts '^docs/research/service-prior-trio-20261215/evidence/report/(external_audit|summarize_fit)\.py$'
 
 - repo: https://github.com/psf/black
   rev: 24.4.2
   hooks:
     - id: black
+      exclude: *frozen_audit_scripts

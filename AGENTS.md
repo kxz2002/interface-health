@@ -188,6 +188,7 @@ conda run -n interface python scripts/train_baseline_v0.py --cfg job
 - 格式沿用black/isort、type hints、logging；超参数写配置。sklearn适配无需继承torch.nn.Module；神经模块才沿用项目nn.Module约定。
 - feature/用于基础设施，baseline/用于经典基线，exp/用于实验迭代。提交仅相关文件，不自动push/merge或提交大parquet/raw。
 - 提交格式沿用CLAUDE： [Feature]、[Bugfix]、[Experiment]、[Data]、[Model]、[Refactor]、[Docs]、[Test]、[Chore]，格式为“[Type]: description”；不加Co-Authored-By。
+- **实验 PR 归档门槛**：凡报告训练、推理、复评或诊断结果的 PR（含负结果），开 PR 前必须按[实验 PR 清单与正文模板](docs/agents/experiment-pr.md)归档并核验机器可读结果、评价协议、运行来源和校验清单；正文链接到同一 PR 内的证据。仅有 Markdown 表、截图或远端路径不算完成归档。没有产出结果的基础设施 PR 不受此门槛约束，但不得声称已完成实验验证。
 - 合并PR前遵循项目history记录要求；读取skills-local/project-history/SKILL.md，新增entry并更新index。单纯只读调研/创建本指南不自行发PR或补造实验历史。
 - GitHub任务流程需要时阅读docs/agents/issue-tracker.md、triage-labels.md、domain.md及CONTEXT.md/docs/adr。不要无授权对外发送消息或发布结果。
 - 应用当前会话实际提供的技能和工具；不要为了匹配Claude流程自动安装技能、修改配置或启动多代理。ARIS链接是外部skill源，不修改其symlink目标。
