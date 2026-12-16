@@ -1,7 +1,7 @@
 # 059 · 三架构配对收尾：保留 PG-LISTA-Off 作为后续研究候选
 
 - **日期**: 2026-12-15（实验批次）
-- **PR**: 待创建 · **源码 Commit**: `59680e9`（基点 `15a70c40`，PR #53）
+- **PR**: #54 · **源码 Commit**: `59680e9`（基点 `15a70c40`，PR #53）
 - **类型**: Experiment / Test / Docs
 - **影响域**: `src/service/modeling/`、`configs/service/prior_trio/`、`scripts/service_prior_trio*.py`、`tests/test_service_*.py`、`docs/research/service-prior-trio-20261215/`
 
