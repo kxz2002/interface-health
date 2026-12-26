@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-26",
+  "branch": "docs/thesis-202612",
+  "current_focus": "协作规范已落地（AGREEMENT.md、state.json、progress.md、decisions.tsv，CLAUDE.md/AGENTS.md 指针）；下一步选范例论文并起草大纲",
+  "chapters": [],
+  "reference_papers": [],
+  "open_questions": [
+    "论文章节大纲尚未确定",
+    "范例论文尚未选定"
+  ],
+  "next_steps": [
+    "选定范例论文并读取其结构",
+    "起草章节大纲，写入 chapters"
+  ]
+}
