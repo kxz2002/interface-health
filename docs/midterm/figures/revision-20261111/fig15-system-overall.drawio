@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="UbeHKD34SqyggKBuYCkE" name="第 3 页">
+    <mxGraphModel dx="1414" dy="849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-2" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4fc;strokeColor=#8b9eb1;fontSize=30;fontColor=#243447;align=center;verticalAlign=top;spacingTop=15;" value="数据接入与处理层" vertex="1">
+          <mxGeometry height="150" width="750" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-3" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="多源观测接入" vertex="1">
+          <mxGeometry height="55" width="215" x="65" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-4" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="时间窗处理与对齐" vertex="1">
+          <mxGeometry height="55" width="215" x="305" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-5" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="服务与接口样本构造" vertex="1">
+          <mxGeometry height="55" width="215" x="545" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-6" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eef6ed;strokeColor=#8b9eb1;fontSize=30;fontColor=#243447;align=center;verticalAlign=top;spacingTop=15;" value="模型推理与检测层" vertex="1">
+          <mxGeometry height="150" width="750" x="40" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-7" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="离线模型加载" vertex="1">
+          <mxGeometry height="55" width="215" x="65" y="343" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-8" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="服务与接口独立推理" vertex="1">
+          <mxGeometry height="55" width="215" x="305" y="343" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-9" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="异常分数与事件生成" vertex="1">
+          <mxGeometry height="55" width="215" x="545" y="343" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-10" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff5e7;strokeColor=#8b9eb1;fontSize=30;fontColor=#243447;align=center;verticalAlign=top;spacingTop=15;" value="智能辅助排查层" vertex="1">
+          <mxGeometry height="150" width="750" x="40" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-11" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="两级检测结果对照" vertex="1">
+          <mxGeometry height="55" width="215" x="65" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-12" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="多源证据检索与核查" vertex="1">
+          <mxGeometry height="55" width="215" x="305" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-13" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="规则匹配与排查清单" vertex="1">
+          <mxGeometry height="55" width="215" x="545" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-14" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f2f3f5;strokeColor=#8b9eb1;fontSize=30;fontColor=#243447;align=center;verticalAlign=top;spacingTop=15;" value="基础组件层" vertex="1">
+          <mxGeometry height="530" width="225" x="835" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-15" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="后端接口&#xa;FastAPI" vertex="1">
+          <mxGeometry height="70" width="185" x="855" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-16" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="监控与交互界面&#xa;Vue" vertex="1">
+          <mxGeometry height="70" width="185" x="855" y="267" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-17" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="事件与版本存储&#xa;MySQL" vertex="1">
+          <mxGeometry height="70" width="185" x="855" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-18" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#8b9eb1;fontSize=20;fontColor=#243447;align=center;verticalAlign=middle;spacingTop=0;" value="模型与观测文件&#xa;运行日志" vertex="1">
+          <mxGeometry height="85" width="185" x="855" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-19" edge="1" parent="1" style="endArrow=block;strokeColor=#596777;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="415" y="230" as="sourcePoint" />
+            <mxPoint x="415" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aZHIe279Qtvl09ZnbTy8-20" edge="1" parent="1" style="endArrow=block;strokeColor=#596777;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="415" y="420" as="sourcePoint" />
+            <mxPoint x="415" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
