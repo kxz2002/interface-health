@@ -1,16 +1,44 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "branch": "docs/thesis-202612",
-  "current_focus": "协作规范已落地（AGREEMENT.md、state.json、progress.md、decisions.tsv，CLAUDE.md/AGENTS.md 指针）；下一步选范例论文并起草大纲",
+  "current_focus": "协作规范已落地；三篇范例论文已就位（本地文件，.gitignore 忽略）并定了别名；下一步读范例结构，与用户核对原则",
   "chapters": [],
-  "reference_papers": [],
+  "reference_papers": [
+    {
+      "alias": "风电",
+      "path": "docs/thesis/reference-theses/ref-m-thesis-01-bie-floating-wind-fault-detection.docx",
+      "degree": "硕士（学术学位）",
+      "author": "别冉虹",
+      "title": "面向浮式风电的智能故障检测方法研究与实现"
+    },
+    {
+      "alias": "本体",
+      "path": "docs/thesis/reference-theses/ref-phd-thesis-02-lang-deepwater-drilling-tsgen.pdf",
+      "degree": "博士（学术学位）",
+      "author": "郎凯",
+      "title": "本体驱动的深水钻井时序数据生成方法研究"
+    },
+    {
+      "alias": "完整性",
+      "path": "docs/thesis/reference-theses/ref-m-thesis-03-zhang-wellbore-integrity-multisource.docx",
+      "degree": "硕士（专业学位）",
+      "author": "张洪源",
+      "title": "多源数据驱动的井筒完整性评估方法研究与实现"
+    }
+  ],
   "open_questions": [
     "论文章节大纲尚未确定",
-    "范例论文尚未选定"
+    "范围：双层并重，还是以 Service 为主（见 CLAUDE.md 对 Endpoint 的定位）",
+    "贡献写法：学位论文要写主要贡献，如何与「不预先承诺增益、不把模型组合写成有效贡献」兼容",
+    "载体：终稿用 Word 还是 LaTeX，学校和学院的模板与章节要求",
+    "重采：#55 的 Train-Ticket 双层数据重采若改变现有数字，结果章必须最后写；重采计划待用户说明",
+    "范例文件只存在于本 worktree 的忽略目录，是否在仓库外另存一份备份",
+    "提交 25a8a50 的信息不符合 CLAUDE.md 的 `[Docs]: ...` 格式，是否修改待用户决定"
   ],
   "next_steps": [
-    "选定范例论文并读取其结构",
+    "读取三篇范例的结构，出结构分析并落盘到 docs/thesis/",
+    "与用户逐条核对原则，结果写入 decisions.tsv",
     "起草章节大纲，写入 chapters"
   ]
 }

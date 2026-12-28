@@ -5,3 +5,5 @@ date	decision	rationale	evidence
 2026-12-26	修改 CLAUDE.md 必须先出 claude-md-improver 报告和 diff，用户确认后再改	此前直接 Edit 被用户中断，已形成约定	用户 memory claude-md-update-via-skill
 2026-12-26	Anthropic harness 文章的三条经验不作硬性依据	整页取回失败，未复核原文	WebFetch 两次失败/中断
 2026-12-26	在 CLAUDE.md 和 AGENTS.md 各加一行指向 AGREEMENT.md 的指针	新 session 自动读到规范入口；该行不属于任何同名章节，不破坏两文件的同步约定	用户确认「把两个文件都改了吧」
+2026-12-28	范例论文按别名称呼：第一篇「风电」、第二篇「本体」、第三篇「完整性」；别名表放 state.json 的 reference_papers，AGREEMENT.md 只写解释规则	别名只在一处维护，路径变动时只改一处；「本体」「完整性」也是常用技术词，语境不明时先问不猜	docs/thesis/state.json reference_papers；docs/thesis/AGREEMENT.md 第 3 节
+2026-12-28	范例论文三个文件不入库，目录 docs/thesis/reference-theses/ 加入 .gitignore	用户决定不入库（未说明原因）；三个文件共约 50MB，其中 PDF 约 42MB。代价：文件只存在于本地，新 worktree 和新机器上没有	用户指令「这三个论文不进仓库，你就加入.gitignore吧」；.gitignore

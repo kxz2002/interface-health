@@ -28,6 +28,7 @@
 | 章节进度与未决问题 | `state.json` |
 | 进度叙述 | `progress.md` |
 | 已做决定及理由 | `decisions.tsv` |
+| 范例论文的别名与路径 | `state.json` 的 `reference_papers` |
 
 论文正文引用的每个数字，写作时必须能回溯到某个 entry 编号或配置文件；回溯不到的数字不写。
 
@@ -54,7 +55,11 @@
 - 架构图不加图底说明行；说明性小字不低于约 14px（2000px 宽画布）；箭头线要可见（SVG marker 用 `markerUnits="userSpaceOnUse"`）；少堆说明框。
 - 沿用 `docs/midterm/figures/` 的风格，drawio 源文件改完后重新导出。
 
-范例论文：只学结构与行文，不照搬句子。
+范例论文：
+- 只学结构与行文，不照搬句子。
+- 按别名称呼范例：别名与文件的对应只在 `state.json` 的 `reference_papers`（`alias` 字段）维护，这里不重复。用户说「某别名的文章」，就指那一篇。
+- 别名是常用词，语境不明时先问，不猜。
+- 范例文件被 .gitignore 忽略，只存在于本地目录 `docs/thesis/reference-theses/`。读不到时（新 worktree、新机器）如实报告，不凭记忆或猜测复述内容，向用户索取文件。
 
 ## 4. 分支一致
 
@@ -73,6 +78,7 @@
 - `chapters[].status` 取值：`not_started` / `outlined` / `drafting` / `drafted` / `reviewed` / `final`。
 - 章节确定后补入 `chapters`；未确定前保持空数组，并在 `open_questions` 记录。
 - 只记状态与指针，不复制 CLAUDE.md 或 entry 中的内容。
+- `reference_papers[]` 每项：`alias`（用户的称呼）、`path`、`degree`、`author`、`title`，均为字符串。
 
 ## 7. `decisions.tsv` 约定
 
