@@ -29,6 +29,7 @@
 | 进度叙述 | `progress.md` |
 | 已做决定及理由 | `decisions.tsv` |
 | 范例论文的别名与路径 | `state.json` 的 `reference_papers` |
+| 范例阅读要求与产出规范（读范例前必读） | `reading-protocol.md` |
 
 论文正文引用的每个数字，写作时必须能回溯到某个 entry 编号或配置文件；回溯不到的数字不写。
 

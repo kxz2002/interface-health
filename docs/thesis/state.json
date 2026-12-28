@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-12-28",
   "branch": "docs/thesis-202612",
-  "current_focus": "协作规范已落地；三篇范例论文已就位（本地文件，.gitignore 忽略）并定了别名；下一步读范例结构，与用户核对原则",
+  "current_focus": "细化范例阅读规范：产出形态、阅读权重、措辞冲突处理已定；观察清单、阅读节奏、笔记引用尺度待定",
   "chapters": [],
   "reference_papers": [
     {
@@ -34,11 +34,14 @@
     "载体：终稿用 Word 还是 LaTeX，学校和学院的模板与章节要求",
     "重采：#55 的 Train-Ticket 双层数据重采若改变现有数字，结果章必须最后写；重采计划待用户说明",
     "范例文件只存在于本 worktree 的忽略目录，是否在仓库外另存一份备份",
-    "提交 25a8a50 的信息不符合 CLAUDE.md 的 `[Docs]: ...` 格式，是否修改待用户决定"
+    "提交 25a8a50 的信息不符合 CLAUDE.md 的 `[Docs]: ...` 格式，是否修改待用户决定",
+    "用户与范例是否同校同模板未确认：格式部分先按通用习惯记录"
   ],
   "next_steps": [
-    "读取三篇范例的结构，出结构分析并落盘到 docs/thesis/",
-    "与用户逐条核对原则，结果写入 decisions.tsv",
+    "用户确认 reading-protocol.md 定稿",
+    "精读风电全文，写 reference-notes/风电.md，交用户过目",
+    "按同一格式精读完整性、本体",
+    "用户说明本文情况后，写 reference-synthesis.md，逐条核对采纳/不采纳，规则进 AGREEMENT.md",
     "起草章节大纲，写入 chapters"
   ]
 }
