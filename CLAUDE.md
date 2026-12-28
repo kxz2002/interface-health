@@ -2,6 +2,8 @@
 
 面向微服务系统的Service–Endpoint双层异常感知研究；两层独立建模与输出，保留现有Endpoint管线，并在独立Service数据快照上开展模型原型。
 
+论文写作协作：开工前先读 [docs/thesis/AGREEMENT.md](docs/thesis/AGREEMENT.md)（规范、状态、决策日志的唯一入口）。
+
 ## 当前研究目标（2026-10-19）
 
 研究总体目标是 **Service–Endpoint 双层异常感知**。Service 主任务是从 Metrics、Logs、Traces 等运行时观测，对 **Service×固定时间窗**输出正常/异常二分类及可选异常分数；Endpoint 模型独立输出 Endpoint×时间窗结果，后续按真实依赖关联。Service 报警不是 Endpoint 检测的前置条件。Operation、缺失处理、漂移和服务排序仅为可选模块或辅助任务。

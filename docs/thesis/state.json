@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "branch": "docs/thesis-202612",
+  "current_focus": "章节骨架已定（1 绪论/2 数据集/3-5 三项研究内容/6 总结）；风电、完整性、本体三篇笔记均已写完，待用户过目；之后写 reference-synthesis.md",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "绪论",
+      "status": "not_started",
+      "note": "暂缓；先写其他章"
+    },
+    {
+      "number": 2,
+      "title": "私有数据集（AnoMod）",
+      "status": "not_started",
+      "note": "含评估标签来源、评估指标公式与评估协议"
+    },
+    {
+      "number": 3,
+      "title": "研究内容一（标题待定）",
+      "status": "not_started",
+      "note": "开头自带相关技术一节"
+    },
+    {
+      "number": 4,
+      "title": "研究内容二（标题待定）",
+      "status": "not_started",
+      "note": "开头自带相关技术一节"
+    },
+    {
+      "number": 5,
+      "title": "系统设计与实现（研究内容三）",
+      "status": "not_started",
+      "note": "占位；系统尚未开发，待排期"
+    },
+    {
+      "number": 6,
+      "title": "总结与展望",
+      "status": "not_started",
+      "note": ""
+    }
+  ],
+  "reference_papers": [
+    {
+      "alias": "风电",
+      "path": "docs/thesis/reference-theses/ref-m-thesis-01-bie-floating-wind-fault-detection.docx",
+      "degree": "硕士（学术学位）",
+      "author": "别冉虹",
+      "title": "面向浮式风电的智能故障检测方法研究与实现"
+    },
+    {
+      "alias": "本体",
+      "path": "docs/thesis/reference-theses/ref-phd-thesis-02-lang-deepwater-drilling-tsgen.pdf",
+      "degree": "博士（学术学位）",
+      "author": "郎凯",
+      "title": "本体驱动的深水钻井时序数据生成方法研究"
+    },
+    {
+      "alias": "完整性",
+      "path": "docs/thesis/reference-theses/ref-m-thesis-03-zhang-wellbore-integrity-multisource.docx",
+      "degree": "硕士（专业学位）",
+      "author": "张洪源",
+      "title": "多源数据驱动的井筒完整性评估方法研究与实现"
+    }
+  ],
+  "open_questions": [
+    "章节骨架已定，3、4 章具体研究内容与小节划分待定（需用户说明本文方法与数据情况）",
+    "范围：双层并重，还是以 Service 为主（见 CLAUDE.md 对 Endpoint 的定位）",
+    "载体：终稿用 Word 还是 LaTeX，学校和学院的模板与章节要求",
+    "重采：#55 的 Train-Ticket 双层数据重采若改变现有数字，结果章必须最后写；重采计划待用户说明",
+    "范例文件只存在于本 worktree 的忽略目录，是否在仓库外另存一份备份",
+    "提交 25a8a50 的信息不符合 CLAUDE.md 的 `[Docs]: ...` 格式，是否修改待用户决定",
+    "用户与范例是否同校同模板未确认：格式部分先按通用习惯记录",
+    "TODO（绪论）：数据集章是否列入主要贡献——用户暂定不算，待后续再定；影响绪论「主要贡献」写法",
+    "TODO：系统（第 5 章）尚未开发，需排期；开发完成前该章只占位"
+  ],
+  "next_steps": [
+    "用户过目风电、完整性、本体三篇笔记，对格式/粒度提意见",
+    "用户说明本文情况后，写 reference-synthesis.md，逐条核对采纳/不采纳，规则进 AGREEMENT.md",
+    "起草章节大纲，写入 chapters",
+    "摘要、1.3、结论统一只写「研究内容」、共用「针对…问题，提出了…」句式（规则见 AGREEMENT.md 第 3 节术语，先按本体句式，用户事后微调）"
+  ]
+}
