@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "branch": "docs/thesis-202612",
-  "current_focus": "细化范例阅读规范：产出形态、阅读权重、措辞冲突处理已定；观察清单、阅读节奏、笔记引用尺度待定",
+  "current_focus": "风电笔记已产出（reference-notes/风电.md），待用户过目；之后按同格式读完整性、本体",
   "chapters": [],
   "reference_papers": [
     {
@@ -38,9 +38,9 @@
     "用户与范例是否同校同模板未确认：格式部分先按通用习惯记录"
   ],
   "next_steps": [
-    "用户确认 reading-protocol.md 定稿",
-    "精读风电全文，写 reference-notes/风电.md，交用户过目",
-    "按同一格式精读完整性、本体",
+    "用户过目风电笔记，对格式/粒度提意见",
+    "按同格式精读完整性全文，写 reference-notes/完整性.md",
+    "按同格式精读本体全文（重点创新点组织与论证链），写 reference-notes/本体.md",
     "用户说明本文情况后，写 reference-synthesis.md，逐条核对采纳/不采纳，规则进 AGREEMENT.md",
     "起草章节大纲，写入 chapters"
   ]
