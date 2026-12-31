@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r01/audit_formal.py", line 284, in <module>
+    main()
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r01/audit_formal.py", line 267, in main
+    tt, tt_alignment = collect_tt(args.outputs.resolve(), args.assets.resolve(), args.trio.resolve(),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r01/audit_formal.py", line 203, in collect_tt
+    return records, alignment(labels, fit_ids, cal_ids, test_ids)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r01/audit_formal.py", line 114, in alignment
+    frame.reset_index().to_json(orient="values", lines=True).splitlines()),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/u2024110110/miniconda3/envs/interface/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/u2024110110/miniconda3/envs/interface/lib/python3.12/site-packages/pandas/core/generic.py", line 2702, in to_json
+    return json.to_json(
+           ^^^^^^^^^^^^^
+  File "/home/u2024110110/miniconda3/envs/interface/lib/python3.12/site-packages/pandas/io/json/_json.py", line 171, in to_json
+    raise ValueError("'lines' keyword only valid when 'orient' is records")
+ValueError: 'lines' keyword only valid when 'orient' is records
+ERROR conda.cli.main_run:execute(149): `conda run python -B outputs/service/ch03-formal-audit-r01/audit_formal.py outputs/service ../../interface-health/outputs/service ../prior-trio-20261215.8IkFfd/evaluation outputs/service/ch03-tt-audit-r01/result.json outputs/service/ch03-formal-audit-r01/evidence/trio-detail-r01.json outputs/service/ch03-formal-audit-r01/result.json` failed. (See above for error)

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "arm": "A0",
+  "seed": 7,
+  "metrics": {
+    "auroc": 0.8149183397441911,
+    "ap": 0.9457987622069224,
+    "precision": 0.9871794871794872,
+    "recall": 0.3431372549019608,
+    "f1": 0.5092592592592593,
+    "tp": 1540,
+    "fp": 20,
+    "tn": 1120,
+    "fn": 2948,
+    "q99": 3.0586180424689804,
+    "normal_test_fpr": 0.017543859649122806,
+    "calibration_alarm_rate": 0.010526315789473684,
+    "calibration_rows": 1140,
+    "test_rows": 5628
+  },
+  "training_parameters": 6447,
+  "deployment_parameters": 6447,
+  "training_peak_cuda_bytes": 28377600,
+  "optimizer_steps": 450,
+  "batch_lock_sha256": "768dfb797445ca5a99d6b10c45cf62b885a2e8f7ad3594db28aeae9b3cda2039",
+  "hashes": {
+    "calibration.parquet": "e65dd17037a16346ce61c8b660be57d055eea46b1cc5b31c8df810bf9e1ccae3",
+    "checkpoint.pt": "fe3b5def4a7b39364cb82df1c233b50fe31fbff87e6b77bca21b16411f0adec9",
+    "history.json": "d56e7010e78c7a136150842ced8443183ef21301393b869c57c3d2f449a9465e",
+    "config.json": "c403e8999eaad6ce3071edec6b50a45abfcae5f92855c2999fd2445f8d969f98",
+    "scores.parquet": "31c81bfc1f2c125c536106238235b72c4b4ff65cd204cd3e8d6aa60f889b6cc0",
+    "history_ids.json": "2db290394fc4e50502219974dee35dc73cc13c098496e4b411027c46af56f74a",
+    "ids.json": "6adcdcf2425dd0178c6f2161f6f8f640b6ffdf87140c4e78022821bf360fa744"
+  }
+}

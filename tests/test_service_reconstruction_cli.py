@@ -72,11 +72,14 @@ def test_reconstruction_cli_publishes_calibrated_results(tmp_path, monkeypatch, 
                 str(output),
                 "--tracking-uri",
                 tracking,
+                "--seed",
+                "73",
             ]
         )
         == 0
     )
     assert service_cli.check_run(output)["status"] == "success"
+    assert json.loads((output / "run/config.json").read_text())["training"]["seed"] == 73
     report = json.loads((output / "evaluation/report.json").read_text())
     assert report["coverage"]["missing_ids"] == []
     assert batches == ([1, 1] if name == "timesnet" else [2, 2])

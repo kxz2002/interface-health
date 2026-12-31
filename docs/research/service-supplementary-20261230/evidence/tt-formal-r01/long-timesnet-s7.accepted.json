@@ -1,0 +1,32 @@
+{
+  "run_id": "ch03-tt-formal-r01-long-timesnet-s7",
+  "metrics": {
+    "auroc": 0.7396387892670474,
+    "ap": 0.5245159528925144,
+    "precision": 0.7485380116959064,
+    "recall": 0.4429065743944637,
+    "f1": 0.5565217391304348,
+    "tp": 128,
+    "fp": 43,
+    "tn": 2809,
+    "fn": 161,
+    "q99": 1.0102214360237125,
+    "normal_test_fpr": 0.015077138849929873,
+    "calibration_alarm_rate": 0.010164738871363477,
+    "calibration_rows": 2853,
+    "test_rows": 3141
+  },
+  "fit_rows": 1120,
+  "fit_candidate_rows": 10148,
+  "epochs": 3,
+  "optimizer_steps": 27,
+  "hashes": {
+    "manifest.json": "794d49e4c0ce005cbea3957fd4c3280ce1dcf86ba8da71dbfa482db113c03c8f",
+    "run/model.pt": "dd029cea0992ce04e28a45783c0f475b00787a8836d09c6c46cf82ce513a6cac",
+    "run/scores.parquet": "281b0eaf112071675d1495037ff5bc99d0ee9d8641b649356201b71eb5679984",
+    "run/calibration_scores.parquet": "e29e26f42ea7df3060b8b18c9d3b28f339e7b0d1413d8ca1712062a98586ee55",
+    "run/config.json": "9cae0f41a9325ecf7b195c116ee1ec37d4c4459a59cacff6a490722b0b08e29f",
+    "run/fit_ids.json": "e735045d54b372e80203a42b87e606b104e6025a742333355a3eca186f0d3a02",
+    "evaluation/report.json": "356b87e145972a6ec5b25a3ac57f76cf4d9b808ede0f93dcee4b968629c44b2c"
+  }
+}

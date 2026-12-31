@@ -1117,6 +1117,7 @@ def train_temporal(
     *,
     record_clip_rate=False,
     record_fit_gradients=False,
+    model_factory=None,
 ):
     indices = _fit_indices(prepared, inputs)
     if validation_ids is not None:
@@ -1130,7 +1131,11 @@ def train_temporal(
     set_seed(settings["seed"])
     device = torch.device(settings["device"])
     vocabulary = sorted(set(inputs["identity"].iloc[indices].canonical_service_id.astype(str)))
-    model = build_temporal_model(inputs, settings, vocabulary, fit_indices=indices).to(device)
+    model = (
+        build_temporal_model(inputs, settings, vocabulary, fit_indices=indices)
+        if model_factory is None
+        else model_factory()
+    ).to(device)
     paired = settings.get("paired_order") is True
     generator = paired_order_generator(settings["seed"], device) if paired else None
     fit_initial = prior_four_initial_sha256(model) if paired else None

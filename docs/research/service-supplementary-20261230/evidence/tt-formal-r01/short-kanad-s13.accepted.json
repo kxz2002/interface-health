@@ -1,0 +1,32 @@
+{
+  "run_id": "ch03-tt-formal-r01-short-kanad-s13",
+  "metrics": {
+    "auroc": 0.8068993045613593,
+    "ap": 0.5547280053237513,
+    "precision": 0.696969696969697,
+    "recall": 0.47750865051903113,
+    "f1": 0.5667351129363449,
+    "tp": 138,
+    "fp": 60,
+    "tn": 2792,
+    "fn": 151,
+    "q99": 0.004573148302733899,
+    "normal_test_fpr": 0.021037868162692847,
+    "calibration_alarm_rate": 0.010164738871363477,
+    "calibration_rows": 2853,
+    "test_rows": 3141
+  },
+  "fit_rows": 6249,
+  "fit_candidate_rows": 10148,
+  "epochs": 100,
+  "optimizer_steps": 4900,
+  "hashes": {
+    "manifest.json": "5a58ae5dea9d12064fb2896edd865cb1d7ad19206f5907c003aed8adda296d7a",
+    "run/model.pt": "682a723a432c3d80c0b5702fda371c01a4d1874f15857a9fdbdaab54063b4b17",
+    "run/scores.parquet": "f16da55faaf506d40a89b975208a503ea7e32018ca2f5b453f29901653f0a660",
+    "run/calibration_scores.parquet": "9b7968d1bbbab3ef20ca6c7c47107973cbb72533315f82350b750be7008779db",
+    "run/config.json": "023b73e9a5457c699d6891957b07c5598c52b50f2a2378604d132ba13ce8efc7",
+    "run/fit_ids.json": "0c225430ed76226ac41548afb3f1d93f910f1ef17c42b408049b32ff3f86395f",
+    "evaluation/report.json": "21ac738775a79006291f44910a64f8f23d26ebe8b534b81558a9a2e0476e7348"
+  }
+}

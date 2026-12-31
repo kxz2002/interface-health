@@ -1,0 +1,32 @@
+{
+  "run_id": "ch03-tt-smoke-r02-long-timesnet-s7",
+  "metrics": {
+    "auroc": 0.7376757402078067,
+    "ap": 0.5244881242093427,
+    "precision": 0.7383720930232558,
+    "recall": 0.43944636678200694,
+    "f1": 0.5509761388286334,
+    "tp": 127,
+    "fp": 45,
+    "tn": 2807,
+    "fn": 162,
+    "q99": 1.0339234781265263,
+    "normal_test_fpr": 0.015778401122019635,
+    "calibration_alarm_rate": 0.010164738871363477,
+    "calibration_rows": 2853,
+    "test_rows": 3141
+  },
+  "fit_rows": 1120,
+  "fit_candidate_rows": 10148,
+  "epochs": 1,
+  "optimizer_steps": 9,
+  "hashes": {
+    "manifest.json": "23ff7e4e106770916409048ebbea0922ffa25b583fe024ccbec7792784bed0fc",
+    "run/model.pt": "a86b9f70a454bf1d14b4a1e0d50f512ceffddc4cd4292e920531abcb9fd2a29c",
+    "run/scores.parquet": "8612f30ad684a6f47c38459d15dcf3e3f91542f79cf7d9c792591f9775b8314b",
+    "run/calibration_scores.parquet": "126b7358fb14e78b624a7cdc1fb09ce8180ad15b34377608e3ccfd2fb3589843",
+    "run/config.json": "171db388174601046b2d191497edbf71a94043790c78d509c042723317421720",
+    "run/fit_ids.json": "e735045d54b372e80203a42b87e606b104e6025a742333355a3eca186f0d3a02",
+    "evaluation/report.json": "83f8333a892b6c64c80e3484be45e794ed44c61dc7fbe3f0e2467c3b55edc723"
+  }
+}

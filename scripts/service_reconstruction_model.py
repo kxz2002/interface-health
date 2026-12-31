@@ -76,7 +76,7 @@ def validate_config(config):
         or not isinstance(training, dict)
         or set(training) != {"seed", "device", "epochs", "batch_size", "lr"}
         or type(training["seed"]) is not int
-        or training["seed"] not in {1, 2, 42}
+        or not 0 <= training["seed"] < 2**32
         or training["device"] not in {"cpu", "cuda"}
         or any(
             type(training[name]) is not int or training[name] < 1
@@ -126,7 +126,7 @@ def main(argv=None):
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--tracking-uri", required=True)
-    parser.add_argument("--seed", type=int, choices=[1, 2, 42])
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--bundle", type=Path)
     parser.add_argument("--acceptance", type=Path)
     args = parser.parse_args(argv)

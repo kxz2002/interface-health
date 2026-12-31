@@ -4,18 +4,19 @@ repos:
   hooks:
   - id: check-yaml
   - id: end-of-file-fixer
-    exclude: '^docs/research/service-prior-trio-20261215/evidence/(batch-status|report/audit)\.json$'
+    exclude: '^docs/research/(service-prior-trio-20261215/evidence/(batch-status|report/audit)\.json|service-supplementary-20261230/evidence/(sn-historical-audit\.json|(tt-formal-r01|tt-smoke-r02)/[^/]+\.cuda\.json))$'
   - id: trailing-whitespace
+    exclude: '^docs/research/service-supplementary-20261230/exhibits/(case-(cpu|diskio)|fig-3-1[34]-[a-z]+)\.svg$'
   - id: check-json
   - id: check-added-large-files
-    exclude: '^docs/research/service-prior-trio-20261215/evidence/evaluation/(comparisons|protocol|summary)\.json$'
+    exclude: '^docs/research/(service-prior-trio-20261215/evidence/evaluation/(comparisons|protocol|summary)|service-supplementary-20261230/evidence/(summary|tt-historical-r01))\.json$'
 
 - repo: https://github.com/PyCQA/isort
   rev: 5.13.2
   hooks:
     - id: isort
       args: ["--profile", "black"]
-      exclude: &frozen_audit_scripts '^docs/research/service-prior-trio-20261215/evidence/report/(external_audit|summarize_fit)\.py$'
+      exclude: &frozen_audit_scripts '^docs/research/(service-prior-trio-20261215/evidence/report/(external_audit|summarize_fit)|service-supplementary-20261230/(audit_(formal|trio|tt)|profile_cuda|q99|run_(sn|tt)|score_cases))\.py$'
 
 - repo: https://github.com/psf/black
   rev: 24.4.2

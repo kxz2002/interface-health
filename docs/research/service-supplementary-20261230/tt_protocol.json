@@ -1,0 +1,15 @@
+{
+  "seeds": [7, 13, 23, 37, 73],
+  "prepared": "model-task9-prepared-20261022-a",
+  "bundle": "tt-labels-a-v3-pool-dns-excluded-20261027-reviewed",
+  "arms": {
+    "patchad": {"config": "tt_patchad_neural_v1.json", "upstream": "patchad", "script": "service_patchad_model.py"},
+    "kanad": {"config": "tt_kanad_reconstruction_v1.json", "upstream": "tslib", "script": "service_reconstruction_model.py"},
+    "timesnet": {"config": "tt_timesnet_reconstruction_v1.json", "upstream": "tslib", "script": "service_reconstruction_model.py"}
+  },
+  "short_sequence_length": 12,
+  "short_patchad_sizes": [2, 3, 4],
+  "threshold_quantile": 0.99,
+  "threshold_rule": "strictly_greater",
+  "common_sample_rule": "Intersect finite scored IDs with A0 separately for main test and Normal calibration; verify matched labels and provenance, then recompute each model's threshold on shared calibration and metrics on shared main. Fit memberships are reported separately and are not harmonized by reevaluation."
+}

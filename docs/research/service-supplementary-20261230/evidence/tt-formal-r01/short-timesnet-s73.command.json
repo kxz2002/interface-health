@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/home/u2024110110/miniconda3/envs/interface/bin/python",
+    "-B",
+    "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/docs/research/service-supplementary-20261230/profile_cuda.py",
+    "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-tt-formal-r01/short-timesnet-s73.cuda.json",
+    "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/scripts/service_reconstruction_model.py",
+    "--config",
+    "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-tt-formal-r01/short-timesnet-s73.config.json",
+    "--prepared",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/model-task9-prepared-20261022-a",
+    "--upstream",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/neural-baseline-assets-f2c6899/tslib",
+    "--output",
+    "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-tt-formal-r01-short-timesnet-s73",
+    "--tracking-uri",
+    "sqlite:////home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-tt-formal-r01/short-timesnet-s73.db",
+    "--seed",
+    "73",
+    "--bundle",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v3-pool-dns-excluded-20261027-reviewed",
+    "--acceptance",
+    "/home/u2024110110/Code/Repos/interface-health/outputs/service/tt-labels-a-v3-pool-dns-excluded-20261027-reviewed-acceptance.json"
+  ],
+  "PYTHONPATH": "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments:/home/u2024110110/Code/Repos/interface-health/outputs/service/neural-baseline-assets-f2c6899/einops-0.8.0-py3-none-any.whl"
+}

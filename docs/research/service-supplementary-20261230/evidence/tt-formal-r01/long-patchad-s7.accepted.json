@@ -1,0 +1,32 @@
+{
+  "run_id": "ch03-tt-formal-r01-long-patchad-s7",
+  "metrics": {
+    "auroc": 0.47748256550371987,
+    "ap": 0.08613188089227335,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 18,
+    "tn": 2834,
+    "fn": 289,
+    "q99": 0.009522960148751735,
+    "normal_test_fpr": 0.006311360448807854,
+    "calibration_alarm_rate": 0.010164738871363477,
+    "calibration_rows": 2853,
+    "test_rows": 3141
+  },
+  "fit_rows": 840,
+  "fit_candidate_rows": 10148,
+  "epochs": 3,
+  "optimizer_steps": 21,
+  "hashes": {
+    "manifest.json": "86cd12770ada027bcb016b734b75046173df1267b2a6677863e11b3020c46374",
+    "run/model.pt": "db10fbb3a3ffcfcf291dfe27b121b0d85bdf881c699cbe96f070086b990afc07",
+    "run/scores.parquet": "eeee31aa739d985cfcfbc243678c4868bf429f1a5b5664df076fceb13523083a",
+    "run/calibration_scores.parquet": "cdb5ebf8c74456fd561efefd31b085e2a30f1051c0f003b520225816c5f3b23c",
+    "run/config.json": "d13fe3819945170364dc94726d46b8496f6b9cdab12b503eb8cae80e042a5aad",
+    "run/fit_ids.json": "60be95ed2e31c9e2cfc05d41098ca81048b320e51ce2028b96dca77f4534569e",
+    "evaluation/report.json": "568dfe3e98ce2c46a4f974c7a2e5311b49040ca04e440f4dfa3e633c28e9fb69"
+  }
+}

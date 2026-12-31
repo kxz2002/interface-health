@@ -1,0 +1,52 @@
+{
+  "scope": "chapter_03_spar_supplementary_20261230",
+  "approved_plan": "../PLAN.md",
+  "window_seconds": 15,
+  "split_unit": "case",
+  "formal_seeds": [7, 13, 23, 37, 73],
+  "formal_run_counts": {"tt_long": 15, "tt_short": 15, "sn_in_domain": 10},
+  "historical_reference_counts": {"tt_fixed_classical": 4, "tt_a0_and_l3_off": 10},
+  "protocol": {
+    "fit": "independent Normal only",
+    "calibration": "independent Normal only",
+    "threshold": {"quantile": 0.99, "method": "linear", "alert": "score > threshold"},
+    "test_labels": "Exclude Unknown. Fault runs are never used for fitting, calibration, or selection.",
+    "aggregate": "Mean and sample standard deviation across seeds; omit undefined metrics from aggregates and record the effective count. Single historical runs have no standard deviation.",
+    "paired_delta": "Per seed, subtract the frozen control metric from the matched contrast. Short minus long is a same-seed sensitivity contrast, not a controlled length-only effect. Do not pair historical singletons or report significance from seeds."
+  },
+  "tt": {
+    "dataset": "TT selected17",
+    "evaluation_version": "tt_normal_test_and_controlled_positive_v3_pool_dns_excluded",
+    "prepared_and_label_binding": "tt-historical-r01.json",
+    "frozen_config": "tt-formal-r01/frozen.json",
+    "sample_alignment": "summary.json#/alignment/tt",
+    "common_score_scope": "All arms cover the frozen calibration and main evaluation IDs. Shared-sample metrics equal the native formal metrics; actual fit memberships differ.",
+    "long_sequence_windows": {"PatchAD": 105, "KAN-AD": 64, "TimesNet": 100},
+    "short_sequence_windows": 12,
+    "short_patch_sizes": [2, 3, 4],
+    "inputs": "Neural baselines include the current closed window. Missing earlier contexts are left-padded; per-channel observation indicators and availability enter the model input. Fit requires a complete contiguous context; test scoring does not. A0 and SPAR predict from prior windows, so the comparison is not identical-input.",
+    "scores": "PatchAD last-window patch discrepancy or KAN-AD/TimesNet final-window valid-channel reconstruction error; larger is more anomalous. A0 and SPAR use prediction residuals."
+  },
+  "sn": {
+    "dataset": "Eadro SocialNetwork, Zenodo 10.5281/zenodo.7615394 (repository provenance)",
+    "label_version": "sn_role_proxy_v1",
+    "frozen_config": "sn-formal-r01/ch03-sn-formal-r01/frozen.json",
+    "sample_alignment": "summary.json#/alignment/sn",
+    "context_windows": 4,
+    "hidden_dim": 32,
+    "epochs": 50,
+    "checkpoint": "last",
+    "contrast": "A0 versus jointly trained three-step L3, correction removed before calibration and scoring, no fine-tuning",
+    "label_scope": "Controlled exposure proxy, not service-level state truth; not frozen TT-to-SN transfer.",
+    "limitations": "Time offset of -28800 seconds is alignment hypothesis, not confirmed timezone. CPU/memory source units are not established as TT-equivalent. Process count is masked, not substituted by traffic."
+  },
+  "audit": {
+    "gpu_b_worktree": "~/Code/Repos/interface-health-runs/supplementary-experiments",
+    "git_base": "a31679b9da879514ddc4b2625ce2c08c65a996f3",
+    "output_root": "outputs/service",
+    "result_mapping": "summary.json is byte-identical to ch03-formal-audit-r03/result.json",
+    "remote_receipt": "formal-audit-r03/remote.sha256",
+    "recomputation_script": "../audit_formal.py",
+    "status": "passed"
+  }
+}
