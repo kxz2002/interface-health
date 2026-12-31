@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r02/audit_formal.py", line 283, in <module>
+    main()
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r02/audit_formal.py", line 268, in main
+    sn, sn_alignment = collect_sn(args.outputs.resolve())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/u2024110110/Code/Repos/interface-health-runs/supplementary-experiments/outputs/service/ch03-formal-audit-r02/audit_formal.py", line 214, in collect_sn
+    labels = prepared.labels.set_index("sample_id", verify_integrity=True)[LABEL_KEYS]
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/u2024110110/miniconda3/envs/interface/lib/python3.12/site-packages/pandas/core/frame.py", line 4108, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/u2024110110/miniconda3/envs/interface/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 6200, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/u2024110110/miniconda3/envs/interface/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 6252, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['case_id', 'canonical_service_id', 'window_start_ms'] not in index"
+ERROR conda.cli.main_run:execute(149): `conda run python -B outputs/service/ch03-formal-audit-r02/audit_formal.py outputs/service ../../interface-health/outputs/service ../prior-trio-20261215.8IkFfd/evaluation outputs/service/ch03-tt-audit-r01/result.json outputs/service/ch03-formal-audit-r01/evidence/trio-detail-r01.json outputs/service/ch03-formal-audit-r02/result.json` failed. (See above for error)

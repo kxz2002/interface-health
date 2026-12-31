@@ -1,0 +1,1 @@
+docs/research/service-supplementary-20261230/run_tt.py ../../interface-health/outputs/service ../prior-trio-20261215.8IkFfd/evaluation outputs/service/ch03-tt-audit-r01/result.json outputs/service/ch03-tt-formal-r01 --smoke-receipt outputs/service/ch03-tt-smoke-r02/receipt.json

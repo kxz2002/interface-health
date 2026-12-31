@@ -1,0 +1,32 @@
+{
+  "run_id": "ch03-tt-smoke-r02-short-kanad-s7",
+  "metrics": {
+    "auroc": 0.6689665966213232,
+    "ap": 0.4702071883789152,
+    "precision": 0.6942675159235668,
+    "recall": 0.3771626297577855,
+    "f1": 0.48878923766816146,
+    "tp": 109,
+    "fp": 48,
+    "tn": 2804,
+    "fn": 180,
+    "q99": 0.6294723868370057,
+    "normal_test_fpr": 0.016830294530154277,
+    "calibration_alarm_rate": 0.010164738871363477,
+    "calibration_rows": 2853,
+    "test_rows": 3141
+  },
+  "fit_rows": 6249,
+  "fit_candidate_rows": 10148,
+  "epochs": 1,
+  "optimizer_steps": 49,
+  "hashes": {
+    "manifest.json": "37459b1b6193c80bbc0a31f4864514ccab26c807f827f30fe5d67b36fada7624",
+    "run/model.pt": "50ef3936eb2ced21727bcce91448919c33e9ddf61bd884fc8b4fcbb074bca01a",
+    "run/scores.parquet": "aa93dd1ec948ab446015df1e2a28c17155b4e3afa5f92e35203875f154d6bec4",
+    "run/calibration_scores.parquet": "ae761e5985a34f4b1a63837d3cf5d7fdd54ed4f3f3f1ed062483913db5aa0cb0",
+    "run/config.json": "75e321473dac2285e5af8311f08b5b1a0791a0f9f93bd41a0f352086c74e999a",
+    "run/fit_ids.json": "0c225430ed76226ac41548afb3f1d93f910f1ef17c42b408049b32ff3f86395f",
+    "evaluation/report.json": "c92d9748157147502f7c8c8409a177d045dea6def6606c1d5d58fb3a00f0eb90"
+  }
+}

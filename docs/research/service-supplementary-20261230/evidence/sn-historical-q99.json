@@ -1,0 +1,188 @@
+{
+  "records": {
+    "1": {
+      "run_id": "sn-prior-gru-seed1-20261029-v3",
+      "metrics": {
+        "auroc": 0.8168361244019138,
+        "ap": 0.9468103617233674,
+        "precision": 0.9904336734693877,
+        "recall": 0.3460338680926916,
+        "f1": 0.5128797886393659,
+        "tp": 1553,
+        "fp": 15,
+        "tn": 1125,
+        "fn": 2935,
+        "q99": 3.043634293079317,
+        "normal_test_fpr": 0.013157894736842105,
+        "calibration_alarm_rate": 0.010526315789473684,
+        "calibration_rows": 1140,
+        "test_rows": 5628
+      },
+      "historical_config": {
+        "schema_version": "service-temporal-prior-v1",
+        "context_windows": 4,
+        "window_ms": 15000,
+        "value_transform": "asinh_fit_normal_z",
+        "score": "masked_value_mse_plus_modality_bce",
+        "availability_prior": {
+          "source": "normal_fit_per_service",
+          "smoothing": 1.0,
+          "integration": "logit_offset"
+        },
+        "training": {
+          "seed": 1,
+          "device": "cpu",
+          "hidden_dim": 32,
+          "epochs": 50,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "gradient_clip": 1.0,
+          "checkpoint": "last"
+        },
+        "quantiles": [
+          0.95,
+          0.975,
+          0.99,
+          0.995
+        ]
+      },
+      "manifests": {
+        "manifest.json": "d3e6bd3812e832bb6e130790d6d734e1d4aeb559d3ae4050a60a5960d1eb721d",
+        "report.json": "88036cd0b1cd3dc504cce33d1bd03c4406f98cd33d0c844cc38c578dda819b89",
+        "run/scores.parquet": "2d0142723068bc231bf38bbbf894990c49aee17a92cb43b87f1d4673e62f8e81",
+        "run/calibration_scores.parquet": "96609a363fdd718372557a25931599929b5c7b13ccb2b37f1cf82cada7acf104"
+      },
+      "prepared_artifacts": {
+        "resource_windows.parquet": "4137a93cf5a0112d79148335f811461d8a105c0355398b1ea65e4e928ca31dbb",
+        "execution_windows.parquet": "c127511ab7abb5e18f4fb99656ed0c5d4766f4dc5264533ef54bcba9b8a55da2",
+        "log_windows.parquet": "1c2665b03e8facd89e9349a3b857fde43d2ac4de320a1f2d7a2f61a66f78228f",
+        "labels.parquet": "d20797d3848dbd95e0be87587fbe38b92b5184c8891daf16b42f5575470c87c1",
+        "splits.parquet": "4d8251259d9063bb2e031a857aefbb4ce68c7e23cc1a9c8eccb8e5ae4d8fe5bc"
+      }
+    },
+    "2": {
+      "run_id": "sn-prior-gru-seed2-20261029-v3",
+      "metrics": {
+        "auroc": 0.812947978234356,
+        "ap": 0.9453688278007556,
+        "precision": 0.9871794871794872,
+        "recall": 0.3431372549019608,
+        "f1": 0.5092592592592593,
+        "tp": 1540,
+        "fp": 20,
+        "tn": 1120,
+        "fn": 2948,
+        "q99": 3.0217904663085475,
+        "normal_test_fpr": 0.017543859649122806,
+        "calibration_alarm_rate": 0.010526315789473684,
+        "calibration_rows": 1140,
+        "test_rows": 5628
+      },
+      "historical_config": {
+        "schema_version": "service-temporal-prior-v1",
+        "context_windows": 4,
+        "window_ms": 15000,
+        "value_transform": "asinh_fit_normal_z",
+        "score": "masked_value_mse_plus_modality_bce",
+        "availability_prior": {
+          "source": "normal_fit_per_service",
+          "smoothing": 1.0,
+          "integration": "logit_offset"
+        },
+        "training": {
+          "seed": 2,
+          "device": "cpu",
+          "hidden_dim": 32,
+          "epochs": 50,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "gradient_clip": 1.0,
+          "checkpoint": "last"
+        },
+        "quantiles": [
+          0.95,
+          0.975,
+          0.99,
+          0.995
+        ]
+      },
+      "manifests": {
+        "manifest.json": "4669ef472ac63fb12507635f9c85cffa4c1b1ca02f9101e6a9f00a45fb42ae4e",
+        "report.json": "d1523354dd18574ba7f708d55dc834bfbe1c9e5ff241294fbc68e4024c422ed5",
+        "run/scores.parquet": "5796e513a2dee3ac8ddf6de3cce73aac3c2ab3e295bae5a1fc1bb78c9521dfa0",
+        "run/calibration_scores.parquet": "73f15a47cf62fadf30f62c182abd49090212b4670cf5f81600378b89f9cabf2e"
+      },
+      "prepared_artifacts": {
+        "resource_windows.parquet": "4137a93cf5a0112d79148335f811461d8a105c0355398b1ea65e4e928ca31dbb",
+        "execution_windows.parquet": "c127511ab7abb5e18f4fb99656ed0c5d4766f4dc5264533ef54bcba9b8a55da2",
+        "log_windows.parquet": "1c2665b03e8facd89e9349a3b857fde43d2ac4de320a1f2d7a2f61a66f78228f",
+        "labels.parquet": "d20797d3848dbd95e0be87587fbe38b92b5184c8891daf16b42f5575470c87c1",
+        "splits.parquet": "4d8251259d9063bb2e031a857aefbb4ce68c7e23cc1a9c8eccb8e5ae4d8fe5bc"
+      }
+    },
+    "42": {
+      "run_id": "sn-prior-gru-seed42-20261029-v3",
+      "metrics": {
+        "auroc": 0.8141423914063233,
+        "ap": 0.9458706083898337,
+        "precision": 0.9884836852207294,
+        "recall": 0.3442513368983957,
+        "f1": 0.510659395141299,
+        "tp": 1545,
+        "fp": 18,
+        "tn": 1122,
+        "fn": 2943,
+        "q99": 3.0096079492568504,
+        "normal_test_fpr": 0.015789473684210527,
+        "calibration_alarm_rate": 0.010526315789473684,
+        "calibration_rows": 1140,
+        "test_rows": 5628
+      },
+      "historical_config": {
+        "schema_version": "service-temporal-prior-v1",
+        "context_windows": 4,
+        "window_ms": 15000,
+        "value_transform": "asinh_fit_normal_z",
+        "score": "masked_value_mse_plus_modality_bce",
+        "availability_prior": {
+          "source": "normal_fit_per_service",
+          "smoothing": 1.0,
+          "integration": "logit_offset"
+        },
+        "training": {
+          "seed": 42,
+          "device": "cpu",
+          "hidden_dim": 32,
+          "epochs": 50,
+          "batch_size": 128,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "gradient_clip": 1.0,
+          "checkpoint": "last"
+        },
+        "quantiles": [
+          0.95,
+          0.975,
+          0.99,
+          0.995
+        ]
+      },
+      "manifests": {
+        "manifest.json": "591819fa735292c7f72416069a22edc855fe75e9ae571cf614069b77141070bf",
+        "report.json": "47d230ff8ecb6fba6e085734b0959dabdcad8239731ea2de5745e516960a94f5",
+        "run/scores.parquet": "e0d02b206fd201bd5488eb3b6cf9c2d8e53efe13ed57c7dfe4e5b3669c4fad10",
+        "run/calibration_scores.parquet": "a35cd82c54f1734d6e4f125cf901b75552cb730945b45d0dc3a38eb61d9513af"
+      },
+      "prepared_artifacts": {
+        "resource_windows.parquet": "4137a93cf5a0112d79148335f811461d8a105c0355398b1ea65e4e928ca31dbb",
+        "execution_windows.parquet": "c127511ab7abb5e18f4fb99656ed0c5d4766f4dc5264533ef54bcba9b8a55da2",
+        "log_windows.parquet": "1c2665b03e8facd89e9349a3b857fde43d2ac4de320a1f2d7a2f61a66f78228f",
+        "labels.parquet": "d20797d3848dbd95e0be87587fbe38b92b5184c8891daf16b42f5575470c87c1",
+        "splits.parquet": "4d8251259d9063bb2e031a857aefbb4ce68c7e23cc1a9c8eccb8e5ae4d8fe5bc"
+      }
+    }
+  },
+  "classification_status": "independent recomputation, not stored in original reports"
+}

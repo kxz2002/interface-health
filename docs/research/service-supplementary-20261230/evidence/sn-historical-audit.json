@@ -1,0 +1,40 @@
+{
+  "protocol": "sn_prior_gru_role_proxy_v1",
+  "runs": [
+    {
+      "run": "/home/kxz2002/Code/Repos/interface-health/outputs/service/sn-prior-gru-seed1-20261029-v3",
+      "seed": 1,
+      "proxy_metrics": {
+        "auroc": 0.8168361244019138,
+        "ap": 0.9468103617233674,
+        "rows": 5628,
+        "positive_prevalence": 0.7974413646055437,
+        "constant_score_ap_baseline": 0.7974413646055437
+      }
+    },
+    {
+      "run": "/home/kxz2002/Code/Repos/interface-health/outputs/service/sn-prior-gru-seed2-20261029-v3",
+      "seed": 2,
+      "proxy_metrics": {
+        "auroc": 0.812947978234356,
+        "ap": 0.9453688278007556,
+        "rows": 5628,
+        "positive_prevalence": 0.7974413646055437,
+        "constant_score_ap_baseline": 0.7974413646055437
+      }
+    },
+    {
+      "run": "/home/kxz2002/Code/Repos/interface-health/outputs/service/sn-prior-gru-seed42-20261029-v3",
+      "seed": 42,
+      "proxy_metrics": {
+        "auroc": 0.8141423914063233,
+        "ap": 0.9458706083898337,
+        "rows": 5628,
+        "positive_prevalence": 0.7974413646055437,
+        "constant_score_ap_baseline": 0.7974413646055437
+      }
+    }
+  ],
+  "frozen_ids_match": true,
+  "source_label_status": "all Unknown"
+}

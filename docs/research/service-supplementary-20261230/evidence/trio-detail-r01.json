@@ -1,0 +1,3051 @@
+{
+  "seeds": [
+    7,
+    13,
+    23,
+    37,
+    73
+  ],
+  "records": {
+    "7": {
+      "A0": {
+        "metrics": {
+          "auroc": 0.9909503195717689,
+          "ap": 0.9126044974949541,
+          "precision": 0.8786764705882353,
+          "recall": 0.8269896193771626,
+          "f1": 0.8520499108734403,
+          "tp": 239,
+          "fp": 33,
+          "tn": 2819,
+          "fn": 50,
+          "q99": 2.296497411727907,
+          "normal_test_fpr": 0.011570827489481066,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 25,
+            "recall": 0.6410256410256411
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 3,
+            "recall": 0.07894736842105263
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s7/run/checkpoint.pt",
+          "checkpoint_sha256": "3a3a7ef7eb37a5f0bf58de7b9e83a746fa47cf49e62e18936867859944d93f39",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s7/manifest.json",
+          "manifest_sha256": "4f922269f746e3a266080ebcb911870a56fac3c444f45247e8c8d8dde371d035"
+        },
+        "efficiency": null,
+        "main_sha256": "0b70b003e7755d2a2e6fd7c488af4874002f385d83b68755f5e1e19c7e9200f4",
+        "calibration_sha256": "c6bd0e0dc80692a7aef228f9f03520921cdbfef70f4bf69c6bfc893166f6a7f4"
+      },
+      "L1-Off": {
+        "metrics": {
+          "auroc": 0.9922290919502855,
+          "ap": 0.9225401955720666,
+          "precision": 0.8836363636363637,
+          "recall": 0.8408304498269896,
+          "f1": 0.8617021276595744,
+          "tp": 243,
+          "fp": 32,
+          "tn": 2820,
+          "fn": 46,
+          "q99": 2.306956901550294,
+          "normal_test_fpr": 0.011220196353436185,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 28,
+            "recall": 0.717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 4,
+            "recall": 0.10526315789473684
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s7/run/checkpoint.pt",
+          "checkpoint_sha256": "00be07895063577277e3450529d484cf997ce590f1ee391f38f113d4cdd63faa",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s7/manifest.json",
+          "manifest_sha256": "c79aeea462c8e93dfc4e659f72f156d2989ec59f5ea600f0a8b98ff68f45fd99"
+        },
+        "efficiency": null,
+        "main_sha256": "0f4df0c9bb7a2d2f0d85545c9043656bc147aab2772c3db740ae3e296d287ed8",
+        "calibration_sha256": "6b54ef8a9b2e5007a8a4355ee317d641c6a2de20a9cec6ee666e13a87b165e91"
+      },
+      "L3-Off": {
+        "metrics": {
+          "auroc": 0.992948553070267,
+          "ap": 0.9276651811875667,
+          "precision": 0.8771929824561403,
+          "recall": 0.8650519031141869,
+          "f1": 0.8710801393728222,
+          "tp": 250,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 39,
+          "q99": 2.303008642196656,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 31,
+            "recall": 0.7948717948717948
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 7,
+            "recall": 0.18421052631578946
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s7/run/checkpoint.pt",
+          "checkpoint_sha256": "1e7ab6cba496044c439dfd619efcc53b960bd60c44e8f192467a85b5874e5ea5",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s7/manifest.json",
+          "manifest_sha256": "4001b54c8c3dba253b90dfdad1049c012e300ebee45b07de98ced1426c76f068"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128803,
+            "p95_ms": 0.1405101,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 52.570758609101176,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "6027cbd117129bbc828fe61efba5bad5591c96b874f193165b7603e01fbc33f3",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "dc4edb4a02b79178fc2ec21e9a8905b406e503efc92385615024fc5e7081a131",
+        "calibration_sha256": "f14f883a5553a5e8d5e65bc53d928bbbaa403624caf23d6caa93fdd2adb527cd"
+      },
+      "A-Off": {
+        "metrics": {
+          "auroc": 0.9944117404407518,
+          "ap": 0.9471435958780448,
+          "precision": 0.8859934853420195,
+          "recall": 0.9411764705882353,
+          "f1": 0.912751677852349,
+          "tp": 272,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 17,
+          "q99": 2.264454574584962,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 26,
+            "recall": 0.6842105263157895
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s7/run/checkpoint.pt",
+          "checkpoint_sha256": "67948f4f127146ef4497c11c276d597a88eaaa964f613de7fa76ece849f693c8",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s7/manifest.json",
+          "manifest_sha256": "0f13d4826988d6f8e6bc041ea150be2659b59a9727e080d505f881a17e42ce56"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.12941249999999999,
+            "p95_ms": 0.14983825,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 33.65933361835778,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "47a74607ac3e455a1db1f0fd0181f31e10571430a76716334bc4c3b229740d91",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "ea4db98298e18693622aec601a8080461813e2529c4856f7a3c3f0bd299c7707",
+        "calibration_sha256": "46917f9eafc0cba331f4580051fd76bf97a2a2b93dbdad3edab0e2cf201be1d8"
+      },
+      "A-Single-Off": {
+        "metrics": {
+          "auroc": 0.9945439854020975,
+          "ap": 0.9469111558984489,
+          "precision": 0.8903225806451613,
+          "recall": 0.9550173010380623,
+          "f1": 0.9215358931552587,
+          "tp": 276,
+          "fp": 34,
+          "tn": 2818,
+          "fn": 13,
+          "q99": 2.3695491313934327,
+          "normal_test_fpr": 0.011921458625525946,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 30,
+            "recall": 0.7894736842105263
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s7/run/checkpoint.pt",
+          "checkpoint_sha256": "4622cd44f23d791623462d873418464f1ccf0c1170e3336f70c7c619a399d091",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s7/manifest.json",
+          "manifest_sha256": "b8e5c17fb435895f3a5970edec60d6c8179f60c3a3103a3de14bc4858f029850"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.1289835,
+            "p95_ms": 0.1443066,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 29.753916509449482,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "7fd4cc259fcbdb34820dde6b41056f55b0c40463d5c7dcde0117652815e178eb",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "f5af676705d4bda3dad8e9f77558afa0d05e6a0dc76de59808a85a282fd0848e",
+        "calibration_sha256": "d70a1eef7d393c460c775ab0c8aa13c79f3e85076b316c21c12bd556803fd91e"
+      }
+    },
+    "13": {
+      "A0": {
+        "metrics": {
+          "auroc": 0.9882204923880286,
+          "ap": 0.9010301489945847,
+          "precision": 0.8687258687258688,
+          "recall": 0.7785467128027682,
+          "f1": 0.8211678832116789,
+          "tp": 225,
+          "fp": 34,
+          "tn": 2818,
+          "fn": 64,
+          "q99": 2.286111764907837,
+          "normal_test_fpr": 0.011921458625525946,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 12,
+            "recall": 0.3076923076923077
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 1,
+            "recall": 0.02631578947368421
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s13/run/checkpoint.pt",
+          "checkpoint_sha256": "c0afb656b5cbc21d694987f88b9032d612585797b00e10ae5d2e81f05462f7cb",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s13/manifest.json",
+          "manifest_sha256": "cb6d2dd11c2a35a9a66a517bf28b6076c4948135e6be87eb9272d55ebd6c51cc"
+        },
+        "efficiency": null,
+        "main_sha256": "88da65e0e72074fbc9e75b30c54d06e14aed2a3e1a513fb8df8ec1efd953d1cf",
+        "calibration_sha256": "f2c5cce329a9d9e1a86d57c6911f98b938101e62d5297adf97735b4c896b3c0a"
+      },
+      "L1-Off": {
+        "metrics": {
+          "auroc": 0.9900258180988756,
+          "ap": 0.9102404946049717,
+          "precision": 0.8674242424242424,
+          "recall": 0.7923875432525952,
+          "f1": 0.8282097649186256,
+          "tp": 229,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 60,
+          "q99": 2.277204208374025,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 15,
+            "recall": 0.38461538461538464
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 2,
+            "recall": 0.05263157894736842
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s13/run/checkpoint.pt",
+          "checkpoint_sha256": "b32d146a6e74bdc894dbb3a921adef1c45b75be5b816e3ded18e86d887ef3a1e",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s13/manifest.json",
+          "manifest_sha256": "22e961b87c82b8405ed6508759cd6f0a8277ef3317518852f34906a49812490d"
+        },
+        "efficiency": null,
+        "main_sha256": "16b1972d85b2d89ab3d0a0465ce8e4dba3a995cf949e491c602f405d6e9995af",
+        "calibration_sha256": "bf120897a35049389ed5a2507d05ff562fd615ee73f8d8ddfad003b149e72051"
+      },
+      "L3-Off": {
+        "metrics": {
+          "auroc": 0.9911468671289984,
+          "ap": 0.9180679719895954,
+          "precision": 0.8689138576779026,
+          "recall": 0.8027681660899654,
+          "f1": 0.8345323741007195,
+          "tp": 232,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 57,
+          "q99": 2.287822628021241,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 16,
+            "recall": 0.41025641025641024
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 4,
+            "recall": 0.10526315789473684
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s13/run/checkpoint.pt",
+          "checkpoint_sha256": "4509fc63e1f19d1fa1be2f3c6bf1c6cdc7eede2261559f6588bc2474ebe23644",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s13/manifest.json",
+          "manifest_sha256": "b20e86f035279f704b782d383c8b4e30b5554d6431c4461fd5b77e8f5327c6de"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128421,
+            "p95_ms": 0.1336749,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 52.034362038597465,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "c3b7239c413a9d8525c6201163c4e99ffc8132c32ded9acdbaea036b1855eaed",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "232349e67da499684962fc264be4be531b56aff41d6af1bc11b7d56759c974d6",
+        "calibration_sha256": "350c0ab187b595bfcb02de303a473b39cc9eeece3c343c6e0463cc4d0e63cda0"
+      },
+      "A-Off": {
+        "metrics": {
+          "auroc": 0.9936267634683607,
+          "ap": 0.9387752120227183,
+          "precision": 0.8618421052631579,
+          "recall": 0.9065743944636678,
+          "f1": 0.8836424957841484,
+          "tp": 262,
+          "fp": 42,
+          "tn": 2810,
+          "fn": 27,
+          "q99": 2.1579951667785644,
+          "normal_test_fpr": 0.014726507713884993,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 32,
+            "recall": 0.8205128205128205
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 18,
+            "recall": 0.47368421052631576
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s13/run/checkpoint.pt",
+          "checkpoint_sha256": "3e4bd3b8ba7c1cc368dc473592f07949b69bc1f5d0bdbe499337ee053873df1a",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s13/manifest.json",
+          "manifest_sha256": "e7d46f6e16e9bb050bde57edeb53524523d7ff35cce6a9744e5e082a6dad8c06"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.1283155,
+            "p95_ms": 0.136759,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 36.87306984141469,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "a20a5b2d818cc4555cad1955b98ad074b2ff73fc680241cf969794728709f56a",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "9d9c0d5d17314b81956a41edfd099ab43e449eeee86e6911ae7b62439918284b",
+        "calibration_sha256": "c462be569bd0b27cccef8184abac6af1deab7e5fe34e34be4ffba1e2d4766951"
+      },
+      "A-Single-Off": {
+        "metrics": {
+          "auroc": 0.9933622735456694,
+          "ap": 0.9373840880786037,
+          "precision": 0.8758169934640523,
+          "recall": 0.9273356401384083,
+          "f1": 0.9008403361344538,
+          "tp": 268,
+          "fp": 38,
+          "tn": 2814,
+          "fn": 21,
+          "q99": 2.2035198307037356,
+          "normal_test_fpr": 0.01332398316970547,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 22,
+            "recall": 0.5789473684210527
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s13/run/checkpoint.pt",
+          "checkpoint_sha256": "5cd11eef55d95f88cafbff471470dd44fb1e09468cbe775cb51fa5766eb15da8",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s13/manifest.json",
+          "manifest_sha256": "5ee13350f681a6322e0de21e64db4e8d6e582ebc950caf57e883275ad305cab9"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.1282955,
+            "p95_ms": 0.1360901,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 29.20919549651444,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "4eb21e391089096ecb469aeae965895f9728c2f4243264db754509f4d7a217cd",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "6d59b28f19ba2d6579ab99346b16a527ed0dd6ba1c57f48bce2413534399a93c",
+        "calibration_sha256": "7a4800f2518caab1e15150072fd5880d4ae3103afae720f860234c89a5a70e4d"
+      }
+    },
+    "23": {
+      "A0": {
+        "metrics": {
+          "auroc": 0.9918723945316101,
+          "ap": 0.918493871826834,
+          "precision": 0.868421052631579,
+          "recall": 0.7993079584775087,
+          "f1": 0.8324324324324325,
+          "tp": 231,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 58,
+          "q99": 2.321349411010743,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 136,
+            "recall": 0.9855072463768116
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 17,
+            "recall": 0.4358974358974359
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 4,
+            "recall": 0.10526315789473684
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s23/run/checkpoint.pt",
+          "checkpoint_sha256": "b460f8d95e764e69b4e66b34bb5245984d599eb5348d7a06bb2af8abaab52719",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s23/manifest.json",
+          "manifest_sha256": "6f09ecd1c00d9e1c027e4385a8fc76bd664eb2fda63ede82060fa9a309a70387"
+        },
+        "efficiency": null,
+        "main_sha256": "244860b3fe413d8c8fe985015d1658837330a0e0b14746efd7c68778b0679b0f",
+        "calibration_sha256": "15857d258d15b3beb2d13618ee7ad45bde4c90d5da989c5ae100391c0fe4ed40"
+      },
+      "L1-Off": {
+        "metrics": {
+          "auroc": 0.9915484550391397,
+          "ap": 0.9186000944417992,
+          "precision": 0.8676470588235294,
+          "recall": 0.8166089965397924,
+          "f1": 0.8413547237076648,
+          "tp": 236,
+          "fp": 36,
+          "tn": 2816,
+          "fn": 53,
+          "q99": 2.292824935913086,
+          "normal_test_fpr": 0.012622720897615708,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 17,
+            "recall": 0.4358974358974359
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 8,
+            "recall": 0.21052631578947367
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s23/run/checkpoint.pt",
+          "checkpoint_sha256": "ae001f37d8432325f6819b47cd93a6a71e19a528029d5dcc5b5162c9427db8ac",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s23/manifest.json",
+          "manifest_sha256": "7753bc5ca97d2c955b25040469a992bd44d8f7fc6768d63c0ccc3d929cdaeb25"
+        },
+        "efficiency": null,
+        "main_sha256": "a57f6db3fe2ff8017df19c6b9366dd7fbaa659868be86af00613102c6ae99e63",
+        "calibration_sha256": "6cf1bd9feaeb7d6e7f43dadd1ffa30f009739eca46d812559269cf2db0c2fddb"
+      },
+      "L3-Off": {
+        "metrics": {
+          "auroc": 0.9924195732248844,
+          "ap": 0.9257912794428312,
+          "precision": 0.8714285714285714,
+          "recall": 0.8442906574394463,
+          "f1": 0.8576449912126538,
+          "tp": 244,
+          "fp": 36,
+          "tn": 2816,
+          "fn": 45,
+          "q99": 2.290554924011231,
+          "normal_test_fpr": 0.012622720897615708,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 25,
+            "recall": 0.6410256410256411
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 8,
+            "recall": 0.21052631578947367
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s23/run/checkpoint.pt",
+          "checkpoint_sha256": "285c2f55215f6903f272581de6a40a473e1af694f0d82b14e7469c6371fd70b3",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s23/manifest.json",
+          "manifest_sha256": "dc11369039304b713b803839ce1898b0c1e30368a304cfcd115374acfece8481"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128508,
+            "p95_ms": 0.1345499,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 51.09632127918303,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "e04f36c313ed397517db4722e8d7e4becf7e18ad5cd93324a496fa92a9000186",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "b3d99d607eb6ed925a340c6b4655dac244bb19f9d25b55973ba7930bf8ad872e",
+        "calibration_sha256": "b18e0245e844f569b53f2a4ef8e6985d0f0f37451f2aef9dc137b8d4e0697544"
+      },
+      "A-Off": {
+        "metrics": {
+          "auroc": 0.992766564591351,
+          "ap": 0.9327993885461877,
+          "precision": 0.8725490196078431,
+          "recall": 0.9238754325259516,
+          "f1": 0.8974789915966387,
+          "tp": 267,
+          "fp": 39,
+          "tn": 2813,
+          "fn": 22,
+          "q99": 2.2835473251342773,
+          "normal_test_fpr": 0.01367461430575035,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 22,
+            "recall": 0.5789473684210527
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s23/run/checkpoint.pt",
+          "checkpoint_sha256": "4bf0a1be30bb5e578ee3250f3205017ec3cb1335f095e1428c347131f4fb8b45",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s23/manifest.json",
+          "manifest_sha256": "280a523617d0a007dba057c70d524e52e0fa2742e6a70a5b03aee8854938ba5e"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.12890800000000002,
+            "p95_ms": 0.13540180000000002,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 37.22435008734465,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "9b308d8c097cd640dc283434cdfa94feea9e52d328c4539efa6d041d122d864c",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "2d93626d88964959f392f9fb918dbeec5a2afe91b73b8a2a8a6b98e99ed3d2b7",
+        "calibration_sha256": "a1fb60d6aae40e3dddc40add3aac5f9626a1627b631266facd2bc162a018f090"
+      },
+      "A-Single-Off": {
+        "metrics": {
+          "auroc": 0.9933101035150468,
+          "ap": 0.937194962829018,
+          "precision": 0.8636363636363636,
+          "recall": 0.9204152249134948,
+          "f1": 0.8911222780569514,
+          "tp": 266,
+          "fp": 42,
+          "tn": 2810,
+          "fn": 23,
+          "q99": 2.240693798065186,
+          "normal_test_fpr": 0.014726507713884993,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 20,
+            "recall": 0.5263157894736842
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s23/run/checkpoint.pt",
+          "checkpoint_sha256": "ce931f4280322e82b34ce1ea4889ab30208e7c9c77ea8d36e0b14c97879f79f6",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s23/manifest.json",
+          "manifest_sha256": "cdb1a610f3f4159a867113ac22fff897077d1d7a1763dae94a51c542e7ec8f10"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.1290235,
+            "p95_ms": 0.13405015,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 29.15044417604804,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "c7427c2126aa1d29d4a6e08435da10f2d48de020871e6cc2787761bac123d57e",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "9fc97ab682769c4b1bbec8a8f282e42a7522d5fb7544b0a71ad2ee4ba51e2b26",
+        "calibration_sha256": "d6821712dc11b547477133cb2a5e935d203d809bac04e035c48351b88a6ed450"
+      }
+    },
+    "37": {
+      "A0": {
+        "metrics": {
+          "auroc": 0.9857223972007746,
+          "ap": 0.8925366690098743,
+          "precision": 0.8622047244094488,
+          "recall": 0.7577854671280276,
+          "f1": 0.8066298342541437,
+          "tp": 219,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 70,
+          "q99": 2.3596495723724367,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 135,
+            "recall": 0.9782608695652174
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 10,
+            "recall": 0.2564102564102564
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s37/run/checkpoint.pt",
+          "checkpoint_sha256": "7a266e7b13497c34a7c194a6795f63129c20de4a131ef3a3ecbd74270aa045e8",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s37/manifest.json",
+          "manifest_sha256": "9b93d7e7ef1a02934323b73f5f9184c84fb8f76dc096d17667c6edf259167a52"
+        },
+        "efficiency": null,
+        "main_sha256": "67f9cc176b19776918a8c31f7e4f7dd7818120b29b194d3d73fcc4031c45e21d",
+        "calibration_sha256": "00ec42ba69c4fa1e128179b9bbce78a24946e259580cddeb12ad95b81778be8d"
+      },
+      "L1-Off": {
+        "metrics": {
+          "auroc": 0.988624506811222,
+          "ap": 0.9126935742299792,
+          "precision": 0.8690909090909091,
+          "recall": 0.8269896193771626,
+          "f1": 0.8475177304964538,
+          "tp": 239,
+          "fp": 36,
+          "tn": 2816,
+          "fn": 50,
+          "q99": 2.3885369586944583,
+          "normal_test_fpr": 0.012622720897615708,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 22,
+            "recall": 0.5641025641025641
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 6,
+            "recall": 0.15789473684210525
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s37/run/checkpoint.pt",
+          "checkpoint_sha256": "5dcb6701a69b1d9097a543fd4242c9d6b38c001ae90ec6a12b2855a64411ef29",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s37/manifest.json",
+          "manifest_sha256": "e1219c2c491e3162c233822a30b742337224485ffd87fea47d1d6f3b7350b7d0"
+        },
+        "efficiency": null,
+        "main_sha256": "83d964df60832baccf4eef145b39c75f933cde3c5c4fd4bd415246066968b8b7",
+        "calibration_sha256": "87d81b2abde9ebd12741d27026ec77e7e4dc73bfd309f50e9149cef02057625a"
+      },
+      "L3-Off": {
+        "metrics": {
+          "auroc": 0.989906918959317,
+          "ap": 0.9197413718567006,
+          "precision": 0.8763250883392226,
+          "recall": 0.8581314878892734,
+          "f1": 0.8671328671328671,
+          "tp": 248,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 41,
+          "q99": 2.408062171936036,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 27,
+            "recall": 0.6923076923076923
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 10,
+            "recall": 0.2631578947368421
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s37/run/checkpoint.pt",
+          "checkpoint_sha256": "69772565d73f5219dacf54992b01e4204703658206c8dc72ed523d952050b3d0",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s37/manifest.json",
+          "manifest_sha256": "b4d72ce4f16a3a15b7dfa9a5aeece9c1b2a929da3be32893349a32df6b7cb3c2"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128862,
+            "p95_ms": 0.1370827,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 51.96630630455911,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "93c536e73a52ec4151bab60c57965fca3d348a5a4374555aadac2a6637814451",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "9812c207838a4511d9380a3376df9f48179b240683c9b28870b24c13a69f4e36",
+        "calibration_sha256": "da7cabce8cf2a8e43ef7ff7e42516ac9a2948654c404cb505275bd43fd9d1af7"
+      },
+      "A-Off": {
+        "metrics": {
+          "auroc": 0.9905038411701617,
+          "ap": 0.9343207701989171,
+          "precision": 0.8736842105263158,
+          "recall": 0.8615916955017301,
+          "f1": 0.867595818815331,
+          "tp": 249,
+          "fp": 36,
+          "tn": 2816,
+          "fn": 40,
+          "q99": 2.2728637504577636,
+          "normal_test_fpr": 0.012622720897615708,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 27,
+            "recall": 0.6923076923076923
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 10,
+            "recall": 0.2631578947368421
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s37/run/checkpoint.pt",
+          "checkpoint_sha256": "1812debb472346b746daec6a74e056a05788a31344be46613e237a34811bafe9",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s37/manifest.json",
+          "manifest_sha256": "110d65f1eebd11a290073acb679adcc643eabfd0da9d209941d72062da80df7b"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128915,
+            "p95_ms": 0.13505830000000002,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 35.19979279860854,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "1c2e37423f6d952eaf0b8ebcfaf01e6610ecf8602cf799f3ba50179c630c3597",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "32c6484d3b7a22e1fc8981252988a1499954bddfdeeacbacb559cf63faee0108",
+        "calibration_sha256": "cde72bb9ef7a8a6a91f380997c918e23d204a608b0e0c8161ff4629504234028"
+      },
+      "A-Single-Off": {
+        "metrics": {
+          "auroc": 0.990985504011026,
+          "ap": 0.9333629175418755,
+          "precision": 0.8721311475409836,
+          "recall": 0.9204152249134948,
+          "f1": 0.8956228956228957,
+          "tp": 266,
+          "fp": 39,
+          "tn": 2813,
+          "fn": 23,
+          "q99": 2.2827404212951663,
+          "normal_test_fpr": 0.01367461430575035,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 20,
+            "recall": 0.5263157894736842
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s37/run/checkpoint.pt",
+          "checkpoint_sha256": "22aaa0bbbd17462e24b708969b8f5222da1922efb7d5a5f67b922b2ce0123922",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s37/manifest.json",
+          "manifest_sha256": "36a857d46e496a5e2899baa457d63c2cead0a2eb3fdae63f2fd2aae49e325d17"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128647,
+            "p95_ms": 0.13362445,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 28.51841088756919,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "7373fd7470ad1fbfa349d4afde28e04b76b836a4dcd98063308e45c08b3fd63d",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "181de8b4d9eb8fa4704dcd63203b3bb05d06031ba1e4cd6ecb3056061d8062db",
+        "calibration_sha256": "1a463626b72fca156ff8ac5536e3dbf7d01154742cdd3c2ddfaf77107d21de66"
+      }
+    },
+    "73": {
+      "A0": {
+        "metrics": {
+          "auroc": 0.9898680947504817,
+          "ap": 0.9125092446217697,
+          "precision": 0.8741007194244604,
+          "recall": 0.8408304498269896,
+          "f1": 0.8571428571428571,
+          "tp": 243,
+          "fp": 35,
+          "tn": 2817,
+          "fn": 46,
+          "q99": 2.2945436573028566,
+          "normal_test_fpr": 0.012272089761570827,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 29,
+            "recall": 0.7435897435897436
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 3,
+            "recall": 0.07894736842105263
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s73/run/checkpoint.pt",
+          "checkpoint_sha256": "16343d6b9ab23751a4c8a708b3731771462bd87afae69c4388d651b1d879dc04",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A0-s73/manifest.json",
+          "manifest_sha256": "10ea61bcffc49528798b31e444b3a2387a39f5a13299c60cdf4aaf8c538a4653"
+        },
+        "efficiency": null,
+        "main_sha256": "89223091773a054c9f8b9c05d6defddde91568c55063c1b513c57529e90a5784",
+        "calibration_sha256": "6a1df195848694feec4d2f28f01aefb1e4a9fddac4196f8e1d7ba2bd12bd823f"
+      },
+      "L1-Off": {
+        "metrics": {
+          "auroc": 0.9895089708187541,
+          "ap": 0.9132889715588007,
+          "precision": 0.8657243816254417,
+          "recall": 0.8477508650519031,
+          "f1": 0.8566433566433567,
+          "tp": 245,
+          "fp": 38,
+          "tn": 2814,
+          "fn": 44,
+          "q99": 2.240701637268067,
+          "normal_test_fpr": 0.01332398316970547,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 32,
+            "recall": 0.8205128205128205
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 2,
+            "recall": 0.05263157894736842
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s73/run/checkpoint.pt",
+          "checkpoint_sha256": "d3cf0392078cd8ac40bde2c3e2e0524d3a9c5d9570c106a1d55456eff50f6e34",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L1-s73/manifest.json",
+          "manifest_sha256": "68c64d67218eb4bad7e57e6a8c363c71389b3c4eec8c7cd19e10950f4a01e534"
+        },
+        "efficiency": null,
+        "main_sha256": "aa13e5bad005a323e8ed3b4519e98a83d9a2c923d18ae956573d5c605cfea1da",
+        "calibration_sha256": "8d126f355f50af31669ba9bc184ac9bc194e9acba11d29f44e20aa8ed236888c"
+      },
+      "L3-Off": {
+        "metrics": {
+          "auroc": 0.9905705702790975,
+          "ap": 0.9233013634938351,
+          "precision": 0.8779661016949153,
+          "recall": 0.8961937716262975,
+          "f1": 0.886986301369863,
+          "tp": 259,
+          "fp": 36,
+          "tn": 2816,
+          "fn": 30,
+          "q99": 2.22980001449585,
+          "normal_test_fpr": 0.012622720897615708,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 137,
+            "recall": 0.9927536231884058
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 14,
+            "recall": 0.3684210526315789
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s73/run/checkpoint.pt",
+          "checkpoint_sha256": "90e2115253ca2047ad973aff025291132f107c76b7096b10429533df12659e34",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/L3-s73/manifest.json",
+          "manifest_sha256": "2103f719e201ad5cbc9c0fed97f4bf110102301b05889a1b6dc74ea86e3dd997"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.128652,
+            "p95_ms": 0.1454437,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 52.17157797701657,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "cc915a7929bb1eaecf504532a32e3dc0840de300d3f7ceda8115a35ef6e3437a",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "19225f5d4ea2752f9d4d52c32dea8d70ba68d0c55598571c4ee353ebc0a95f42",
+        "calibration_sha256": "568a1c2be82366a2b8acc88888c0893eeee7c1d1217864e1febec4e9bf6e5ede"
+      },
+      "A-Off": {
+        "metrics": {
+          "auroc": 0.9909745847022912,
+          "ap": 0.9355181237508605,
+          "precision": 0.8762214983713354,
+          "recall": 0.9307958477508651,
+          "f1": 0.9026845637583892,
+          "tp": 269,
+          "fp": 38,
+          "tn": 2814,
+          "fn": 20,
+          "q99": 2.325881805419922,
+          "normal_test_fpr": 0.01332398316970547,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 23,
+            "recall": 0.6052631578947368
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s73/run/checkpoint.pt",
+          "checkpoint_sha256": "1113c49f9a59f241bffbe5c84082912d667de84b7424fafce112cad8b2d0c837",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-off-20261214-bb810a5/prior-off-m3-20261214-s7-r2/train/A-split-s73/manifest.json",
+          "manifest_sha256": "abcdf258784e300d29cad72497e1e9da40a6af024b7b70cce7463925da7da011"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.1297305,
+            "p95_ms": 0.13327209999999998,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 35.29954205453396,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "6f2817124d65a2fcb6e59a53cf6d512c6a4f68c1fe62af51a410dfd91c3c965e",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "e80f1d9305d9ff188c2d4219205e98fa6310e11af252343da6c1bf50b08ffbf0",
+        "calibration_sha256": "06a7659471793f3e1c9e872e9734e13c6036be79f26495b21d681e589ef1e875"
+      },
+      "A-Single-Off": {
+        "metrics": {
+          "auroc": 0.9908120083277927,
+          "ap": 0.9446892573759834,
+          "precision": 0.8857142857142857,
+          "recall": 0.9653979238754326,
+          "f1": 0.9238410596026491,
+          "tp": 279,
+          "fp": 36,
+          "tn": 2816,
+          "fn": 10,
+          "q99": 2.283559980392457,
+          "normal_test_fpr": 0.012622720897615708,
+          "calibration_alarm_rate": 0.010164738871363477,
+          "calibration_rows": 2853,
+          "test_rows": 3141
+        },
+        "positive_coverage": {
+          "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+            "eligible": 156,
+            "scored": 138,
+            "detected": 138,
+            "recall": 1.0
+          },
+          "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+            "eligible": 39,
+            "scored": 39,
+            "detected": 34,
+            "recall": 0.8717948717948718
+          },
+          "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+            "eligible": 38,
+            "scored": 38,
+            "detected": 33,
+            "recall": 0.868421052631579
+          },
+          "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+            "eligible": 39,
+            "scored": 34,
+            "detected": 34,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+            "eligible": 3,
+            "scored": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+            "eligible": 5,
+            "scored": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+            "eligible": 4,
+            "scored": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "checkpoint": {
+          "checkpoint": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s73/run/checkpoint.pt",
+          "checkpoint_sha256": "0e3276eaef1f2a1676169635fee045454e0bfb1a99caea57ac70213cc3cbbe7a",
+          "manifest": "/home/u2024110110/Code/Repos/interface-health-runs/prior-trio-20261215.8IkFfd/run/A-Single-s73/manifest.json",
+          "manifest_sha256": "d065b7b76392cab157eeb5dad7744c5c0189af0b8c7d7e794cc479b800d05ea2"
+        },
+        "efficiency": {
+          "inference": {
+            "batch_size": 256,
+            "calibration_ids_sha256": "4b0ab45eb21421a22bea786d7544017c6ca6887e366847ece83e7eea40b811b8",
+            "median_ms": 0.1298385,
+            "p95_ms": 0.1501478,
+            "peak_above_resident_cuda_bytes": 11068416,
+            "peak_cuda_bytes": 30563840,
+            "repetitions": 100,
+            "status": "measured",
+            "warmup": 20
+          },
+          "training_elapsed_seconds": 28.583782397210598,
+          "training_time_scope": "historical training loop with diagnostics; not an isolated kernel benchmark",
+          "training_peak_cuda_bytes": null,
+          "training_history_sha256": "2ae382f1c388af3ce72edcf32d0a1dd874b19cefb826e0e3bab56939bffc68b1",
+          "training_parameters": 7758,
+          "inference_parameters": 6447
+        },
+        "main_sha256": "05bd598021ccd3bc335e2a2f2797cd13b54af3f35eb2bede6faa7022503789bb",
+        "calibration_sha256": "df31f0a16d2d7ff56862b888e88b139e3e7319a0bdc8f6b368ba9e8622ec09c1"
+      }
+    }
+  },
+  "summary": {
+    "A0": {
+      "auroc": {
+        "mean": 0.9893267396885328,
+        "sd": 0.0024302522183593284,
+        "n": 5,
+        "values": [
+          0.9909503195717689,
+          0.9882204923880286,
+          0.9918723945316101,
+          0.9857223972007746,
+          0.9898680947504817
+        ]
+      },
+      "ap": {
+        "mean": 0.9074348863896033,
+        "sd": 0.01046127013730421,
+        "n": 5,
+        "values": [
+          0.9126044974949541,
+          0.9010301489945847,
+          0.918493871826834,
+          0.8925366690098743,
+          0.9125092446217697
+        ]
+      },
+      "precision": {
+        "mean": 0.8704257671559185,
+        "sd": 0.0062464682049132815,
+        "n": 5,
+        "values": [
+          0.8786764705882353,
+          0.8687258687258688,
+          0.868421052631579,
+          0.8622047244094488,
+          0.8741007194244604
+        ]
+      },
+      "recall": {
+        "mean": 0.8006920415224914,
+        "sd": 0.03404394152594836,
+        "n": 5,
+        "values": [
+          0.8269896193771626,
+          0.7785467128027682,
+          0.7993079584775087,
+          0.7577854671280276,
+          0.8408304498269896
+        ]
+      },
+      "f1": {
+        "mean": 0.8338845835829105,
+        "sd": 0.02108062485335058,
+        "n": 5,
+        "values": [
+          0.8520499108734403,
+          0.8211678832116789,
+          0.8324324324324325,
+          0.8066298342541437,
+          0.8571428571428571
+        ]
+      }
+    },
+    "L1-Off": {
+      "auroc": {
+        "mean": 0.9903873685436554,
+        "sd": 0.0014790241488423564,
+        "n": 5,
+        "values": [
+          0.9922290919502855,
+          0.9900258180988756,
+          0.9915484550391397,
+          0.988624506811222,
+          0.9895089708187541
+        ]
+      },
+      "ap": {
+        "mean": 0.9154726660815234,
+        "sd": 0.004989946715554299,
+        "n": 5,
+        "values": [
+          0.9225401955720666,
+          0.9102404946049717,
+          0.9186000944417992,
+          0.9126935742299792,
+          0.9132889715588007
+        ]
+      },
+      "precision": {
+        "mean": 0.8707045911200972,
+        "sd": 0.007327113825125767,
+        "n": 5,
+        "values": [
+          0.8836363636363637,
+          0.8674242424242424,
+          0.8676470588235294,
+          0.8690909090909091,
+          0.8657243816254417
+        ]
+      },
+      "recall": {
+        "mean": 0.8249134948096886,
+        "sd": 0.021829495218806224,
+        "n": 5,
+        "values": [
+          0.8408304498269896,
+          0.7923875432525952,
+          0.8166089965397924,
+          0.8269896193771626,
+          0.8477508650519031
+        ]
+      },
+      "f1": {
+        "mean": 0.8470855406851351,
+        "sd": 0.013174980291469126,
+        "n": 5,
+        "values": [
+          0.8617021276595744,
+          0.8282097649186256,
+          0.8413547237076648,
+          0.8475177304964538,
+          0.8566433566433567
+        ]
+      }
+    },
+    "L3-Off": {
+      "auroc": {
+        "mean": 0.9913984965325129,
+        "sd": 0.0012667730436632006,
+        "n": 5,
+        "values": [
+          0.992948553070267,
+          0.9911468671289984,
+          0.9924195732248844,
+          0.989906918959317,
+          0.9905705702790975
+        ]
+      },
+      "ap": {
+        "mean": 0.9229134335941058,
+        "sd": 0.0040172149978183235,
+        "n": 5,
+        "values": [
+          0.9276651811875667,
+          0.9180679719895954,
+          0.9257912794428312,
+          0.9197413718567006,
+          0.9233013634938351
+        ]
+      },
+      "precision": {
+        "mean": 0.8743653203193504,
+        "sd": 0.003973189189579204,
+        "n": 5,
+        "values": [
+          0.8771929824561403,
+          0.8689138576779026,
+          0.8714285714285714,
+          0.8763250883392226,
+          0.8779661016949153
+        ]
+      },
+      "recall": {
+        "mean": 0.8532871972318339,
+        "sd": 0.03404394152594836,
+        "n": 5,
+        "values": [
+          0.8650519031141869,
+          0.8027681660899654,
+          0.8442906574394463,
+          0.8581314878892734,
+          0.8961937716262975
+        ]
+      },
+      "f1": {
+        "mean": 0.8634753346377851,
+        "sd": 0.019336907875825243,
+        "n": 5,
+        "values": [
+          0.8710801393728222,
+          0.8345323741007195,
+          0.8576449912126538,
+          0.8671328671328671,
+          0.886986301369863
+        ]
+      }
+    },
+    "A-Off": {
+      "auroc": {
+        "mean": 0.9924566988745832,
+        "sd": 0.0016805929812802633,
+        "n": 5,
+        "values": [
+          0.9944117404407518,
+          0.9936267634683607,
+          0.992766564591351,
+          0.9905038411701617,
+          0.9909745847022912
+        ]
+      },
+      "ap": {
+        "mean": 0.9377114180793457,
+        "sd": 0.005712545465360951,
+        "n": 5,
+        "values": [
+          0.9471435958780448,
+          0.9387752120227183,
+          0.9327993885461877,
+          0.9343207701989171,
+          0.9355181237508605
+        ]
+      },
+      "precision": {
+        "mean": 0.8740580638221344,
+        "sd": 0.00864264658753506,
+        "n": 5,
+        "values": [
+          0.8859934853420195,
+          0.8618421052631579,
+          0.8725490196078431,
+          0.8736842105263158,
+          0.8762214983713354
+        ]
+      },
+      "recall": {
+        "mean": 0.91280276816609,
+        "sd": 0.03127614266706345,
+        "n": 5,
+        "values": [
+          0.9411764705882353,
+          0.9065743944636678,
+          0.9238754325259516,
+          0.8615916955017301,
+          0.9307958477508651
+        ]
+      },
+      "f1": {
+        "mean": 0.8928307095613712,
+        "sd": 0.01758389127473037,
+        "n": 5,
+        "values": [
+          0.912751677852349,
+          0.8836424957841484,
+          0.8974789915966387,
+          0.867595818815331,
+          0.9026845637583892
+        ]
+      }
+    },
+    "A-Single-Off": {
+      "auroc": {
+        "mean": 0.9926027749603265,
+        "sd": 0.0016330845217217916,
+        "n": 5,
+        "values": [
+          0.9945439854020975,
+          0.9933622735456694,
+          0.9933101035150468,
+          0.990985504011026,
+          0.9908120083277927
+        ]
+      },
+      "ap": {
+        "mean": 0.9399084763447859,
+        "sd": 0.005667305796421221,
+        "n": 5,
+        "values": [
+          0.9469111558984489,
+          0.9373840880786037,
+          0.937194962829018,
+          0.9333629175418755,
+          0.9446892573759834
+        ]
+      },
+      "precision": {
+        "mean": 0.8775242742001693,
+        "sd": 0.010674123136860982,
+        "n": 5,
+        "values": [
+          0.8903225806451613,
+          0.8758169934640523,
+          0.8636363636363636,
+          0.8721311475409836,
+          0.8857142857142857
+        ]
+      },
+      "recall": {
+        "mean": 0.9377162629757786,
+        "sd": 0.02104762121210457,
+        "n": 5,
+        "values": [
+          0.9550173010380623,
+          0.9273356401384083,
+          0.9204152249134948,
+          0.9204152249134948,
+          0.9653979238754326
+        ]
+      },
+      "f1": {
+        "mean": 0.9065924925144417,
+        "sd": 0.015112620418477685,
+        "n": 5,
+        "values": [
+          0.9215358931552587,
+          0.9008403361344538,
+          0.8911222780569514,
+          0.8956228956228957,
+          0.9238410596026491
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "L1-Off minus A0": {
+      "auroc": {
+        "mean": 0.0010606288551226139,
+        "sd": 0.0014076521996645407,
+        "n": 5,
+        "values": [
+          0.0012787723785165905,
+          0.0018053257108470167,
+          -0.0003239394924704486,
+          0.0029021096104474564,
+          -0.0003591239317275452
+        ]
+      },
+      "ap": {
+        "mean": 0.008037779691920145,
+        "sd": 0.008176783231437168,
+        "n": 5,
+        "values": [
+          0.009935698077112476,
+          0.009210345610387027,
+          0.00010622261496529006,
+          0.020156905220104937,
+          0.0007797269370309889
+        ]
+      },
+      "precision": {
+        "mean": 0.00027882396417882037,
+        "sd": 0.006001826740008049,
+        "n": 5,
+        "values": [
+          0.004959893048128383,
+          -0.0013016263016263352,
+          -0.0007739938080495445,
+          0.0068861846814602945,
+          -0.008376337799018696
+        ]
+      },
+      "recall": {
+        "mean": 0.024221453287197225,
+        "sd": 0.025427229163839254,
+        "n": 5,
+        "values": [
+          0.01384083044982698,
+          0.01384083044982698,
+          0.01730103806228367,
+          0.06920415224913501,
+          0.00692041522491349
+        ]
+      },
+      "f1": {
+        "mean": 0.013200957102224598,
+        "sd": 0.015992997579083637,
+        "n": 5,
+        "values": [
+          0.009652216786134149,
+          0.007041881706946751,
+          0.008922291275232364,
+          0.04088789624231015,
+          -0.0004995004995004271
+        ]
+      }
+    },
+    "L3-Off minus L1-Off": {
+      "auroc": {
+        "mean": 0.001011127988857452,
+        "sd": 0.00021960043668423548,
+        "n": 5,
+        "values": [
+          0.000719461119981446,
+          0.0011210490301227782,
+          0.0008711181857447015,
+          0.0012824121480949913,
+          0.0010615994603433432
+        ]
+      },
+      "ap": {
+        "mean": 0.0074407675125823134,
+        "sd": 0.001756584701302853,
+        "n": 5,
+        "values": [
+          0.005124985615500122,
+          0.007827477384623749,
+          0.007191185001031997,
+          0.007047797626721364,
+          0.010012391935034337
+        ]
+      },
+      "precision": {
+        "mean": 0.0036607291992531766,
+        "sd": 0.006950257558616844,
+        "n": 5,
+        "values": [
+          -0.006443381180223362,
+          0.0014896152536602036,
+          0.0037815126050420034,
+          0.007234179248313488,
+          0.01224172006947355
+        ]
+      },
+      "recall": {
+        "mean": 0.02837370242214532,
+        "sd": 0.013710458654781287,
+        "n": 5,
+        "values": [
+          0.02422145328719727,
+          0.01038062283737018,
+          0.02768166089965396,
+          0.03114186851211076,
+          0.04844290657439443
+        ]
+      },
+      "f1": {
+        "mean": 0.016389793952650035,
+        "sd": 0.009428897825790284,
+        "n": 5,
+        "values": [
+          0.009378011713247814,
+          0.006322609182093819,
+          0.016290267504988964,
+          0.019615136636413233,
+          0.030342944726506338
+        ]
+      }
+    },
+    "L3-Off minus A0": {
+      "auroc": {
+        "mean": 0.002071756843980066,
+        "sd": 0.001532874984678061,
+        "n": 5,
+        "values": [
+          0.0019982334984980366,
+          0.002926374740969795,
+          0.0005471786932742528,
+          0.004184521758542448,
+          0.000702475528615798
+        ]
+      },
+      "ap": {
+        "mean": 0.015478547204502457,
+        "sd": 0.007566411509677385,
+        "n": 5,
+        "values": [
+          0.015060683692612598,
+          0.017037822995010776,
+          0.007297407615997287,
+          0.0272047028468263,
+          0.010792118872065326
+        ]
+      },
+      "precision": {
+        "mean": 0.003939553163431997,
+        "sd": 0.006082900380716513,
+        "n": 5,
+        "values": [
+          -0.0014834881320949789,
+          0.00018798895203386845,
+          0.003007518796992459,
+          0.014120363929773783,
+          0.0038653822704548535
+        ]
+      },
+      "recall": {
+        "mean": 0.05259515570934255,
+        "sd": 0.02899150182097364,
+        "n": 5,
+        "values": [
+          0.03806228373702425,
+          0.02422145328719716,
+          0.04498269896193763,
+          0.10034602076124577,
+          0.05536332179930792
+        ]
+      },
+      "f1": {
+        "mean": 0.02959075105487463,
+        "sd": 0.01836857196820515,
+        "n": 5,
+        "values": [
+          0.019030228499381963,
+          0.01336449088904057,
+          0.025212558780221328,
+          0.060503032878723384,
+          0.02984344422700591
+        ]
+      }
+    },
+    "L3-Off minus A-Off": {
+      "auroc": {
+        "mean": -0.0010582023420704135,
+        "sd": 0.0009126594298618099,
+        "n": 5,
+        "values": [
+          -0.0014631873704847864,
+          -0.0024798963393622975,
+          -0.0003469913664666535,
+          -0.0005969222108446193,
+          -0.0004040144231937104
+        ]
+      },
+      "ap": {
+        "mean": -0.01479798448523988,
+        "sd": 0.005572665092211441,
+        "n": 5,
+        "values": [
+          -0.019478414690478063,
+          -0.020707240033122853,
+          -0.007008109103356475,
+          -0.014579398342216554,
+          -0.01221676025702545
+        ]
+      },
+      "precision": {
+        "mean": 0.00030725649721610184,
+        "sd": 0.0058791959693947834,
+        "n": 5,
+        "values": [
+          -0.008800502885879191,
+          0.007071752414744781,
+          -0.0011204481792717047,
+          0.0026408778129067834,
+          0.0017446033235798408
+        ]
+      },
+      "recall": {
+        "mean": -0.05951557093425608,
+        "sd": 0.04000993638633154,
+        "n": 5,
+        "values": [
+          -0.07612456747404839,
+          -0.10380622837370246,
+          -0.0795847750865053,
+          -0.0034602076124566894,
+          -0.03460207612456756
+        ]
+      },
+      "f1": {
+        "mean": -0.029355374923586152,
+        "sd": 0.02045133454912508,
+        "n": 5,
+        "values": [
+          -0.04167153847952676,
+          -0.04911012168342899,
+          -0.03983400038398488,
+          -0.00046295168246390794,
+          -0.01569826238852623
+        ]
+      }
+    },
+    "L3-Off minus A-Single-Off": {
+      "auroc": {
+        "mean": -0.0012042784278136543,
+        "sd": 0.0007444258695154928,
+        "n": 5,
+        "values": [
+          -0.0015954323318305708,
+          -0.002215406416671062,
+          -0.0008905302901623946,
+          -0.0010785850517089912,
+          -0.00024143804869525276
+        ]
+      },
+      "ap": {
+        "mean": -0.01699504275068011,
+        "sd": 0.004254262544451093,
+        "n": 5,
+        "values": [
+          -0.019245974710882185,
+          -0.019316116089008295,
+          -0.011403683386186803,
+          -0.01362154568517493,
+          -0.021387893882148346
+        ]
+      },
+      "precision": {
+        "mean": -0.00315895388081886,
+        "sd": 0.008781894463547798,
+        "n": 5,
+        "values": [
+          -0.013129598189021041,
+          -0.00690313578614965,
+          0.007792207792207795,
+          0.004193940798238982,
+          -0.0077481840193703855
+        ]
+      },
+      "recall": {
+        "mean": -0.08442906574394464,
+        "sd": 0.024662324818277456,
+        "n": 5,
+        "values": [
+          -0.08996539792387537,
+          -0.12456747404844293,
+          -0.0761245674740485,
+          -0.06228373702422141,
+          -0.06920415224913501
+        ]
+      },
+      "f1": {
+        "mean": -0.04311715787665662,
+        "sd": 0.01531148314365304,
+        "n": 5,
+        "values": [
+          -0.0504557537824365,
+          -0.06630796203373435,
+          -0.03347728684429763,
+          -0.028490028490028574,
+          -0.036854758232786056
+        ]
+      }
+    }
+  },
+  "case_recall": {
+    "Lv_D_TRANSACTION_timeout_20261017T042021Z_3fe5039544954db2_em": {
+      "A0": {
+        "mean": 0.9898550724637681,
+        "sd": 0.00826214076158794,
+        "n": 5,
+        "values": [
+          0.9927536231884058,
+          1.0,
+          0.9855072463768116,
+          0.9782608695652174,
+          0.9927536231884058
+        ]
+      },
+      "L3-Off": {
+        "mean": 0.9956521739130435,
+        "sd": 0.003969004039892526,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          0.9927536231884058,
+          0.9927536231884058,
+          0.9927536231884058
+        ]
+      }
+    },
+    "Lv_P_CPU_preserve_20261017T154808Z_021eaa51bbcb4b60_em": {
+      "A0": {
+        "mean": 0.47692307692307695,
+        "sd": 0.21035019796916601,
+        "n": 5,
+        "values": [
+          0.6410256410256411,
+          0.3076923076923077,
+          0.4358974358974359,
+          0.2564102564102564,
+          0.7435897435897436
+        ]
+      },
+      "L3-Off": {
+        "mean": 0.6820512820512821,
+        "sd": 0.17634614219537845,
+        "n": 5,
+        "values": [
+          0.7948717948717948,
+          0.41025641025641024,
+          0.6410256410256411,
+          0.6923076923076923,
+          0.8717948717948718
+        ]
+      }
+    },
+    "Lv_P_DISKIO_preserve_20261018T013644Z_707c577ddacf4703_em": {
+      "A0": {
+        "mean": 0.05789473684210526,
+        "sd": 0.043241254539881535,
+        "n": 5,
+        "values": [
+          0.07894736842105263,
+          0.02631578947368421,
+          0.10526315789473684,
+          0.0,
+          0.07894736842105263
+        ]
+      },
+      "L3-Off": {
+        "mean": 0.2263157894736842,
+        "sd": 0.09775881905793005,
+        "n": 5,
+        "values": [
+          0.18421052631578946,
+          0.10526315789473684,
+          0.21052631578947367,
+          0.2631578947368421,
+          0.3684210526315789
+        ]
+      }
+    },
+    "Lv_P_NETLOSS_preserve_20261017T145542Z_8a5e5b4c67c64664_em": {
+      "A0": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "L3-Off": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Lv_S_HTTPABORT_preserve_20261017T072058Z_daa34643ee434ee4_em": {
+      "A0": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "L3-Off": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Lv_S_KILLPOD_gateway_20261017T093533Z_94814e0f78844917_em": {
+      "A0": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "L3-Off": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Lv_S_KILLPOD_order_20261018T144636Z_74933cf4bb0d48cc_em": {
+      "A0": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "L3-Off": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Lv_S_KILLPOD_preserve_20261018T022220Z_aa928eae7af646e3_em": {
+      "A0": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "L3-Off": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 5,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "protocol_sha256": "1a269a7142ad07d51dfe1e79b7be5ea870a9f7166a26b05c11a7f0ef154f74bf"
+}

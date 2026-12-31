@@ -1,0 +1,1 @@
+docs/research/service-supplementary-20261230/run_sn.py outputs/service/ch03-sn-input-r02 outputs/service/ch03-sn-formal-r01 --smoke-receipt outputs/service/ch03-sn-smoke-r01/receipt.json
